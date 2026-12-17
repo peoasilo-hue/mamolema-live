@@ -373,7 +373,8 @@ function W(path,fn,what){
 }
 function sync(){const el=$('#sync');let t='All saved',c='ok';
  if(!S.db){t=S.tried?'Offline':'Connecting…';c='mut'}
- else if(S.write!==true){t=S.stale?'Not reached yet':'Live';c=S.stale?'amb':'ok'}
+ else if(S.write!==true){t=S.stale?'Not reached yet':S.user?'Signed in · view only':'Live';c=S.stale?'amb':'ok'}
+ else if(!S.pend&&!S.stale){t='Committee · saved';c='ok'}
  else if(S.pend){t=S.slow?'Waiting for signal…':'Saving…';c='amb'}
  else if(S.stale){t='Not reached yet';c='amb'}
  el.textContent=t;el.className='sync '+c}
@@ -1025,10 +1026,13 @@ setInterval(tick,1000);
 /* ---------- committee sign in ---------- */
 const inApp=()=>/WhatsApp|FBAN|FBAV|Instagram|; wv\)/i.test(navigator.userAgent||'');
 const isOwner=()=>!!(S.admins&&S.meEmail&&S.admins.owner===S.meEmail);
+const authErrBox=()=>S.authErr?`<p class="note" style="margin:10px 0 0">${esc(S.authErr)}</p>`:'';
+const linkBox=()=>S.linkSent?`<p class="hint"><b>Check your email.</b> We sent a sign-in link to ${esc(S.linkSent)}. Open that email on this phone and tap the link. Look in Spam if it isn’t in your inbox after a minute.</p>`:`<form id="elf" class="adds" autocomplete="off" style="flex-wrap:wrap"><input name="email" type="email" inputmode="email" maxlength="100" placeholder="your Gmail address" aria-label="Your Gmail address" style="flex:1 1 200px"><button class="btn" type="submit">Email me a link</button></form>`;
 function acctCard(){
  if(!S.db)return '';
  const u=S.user;
- if(!u)return `<div class="sec"><h2>Committee sign in</h2><div class="card"><p class="hint" style="margin-top:0">Committee members sign in with their Google account to log matches and update the app. Fans don’t need to sign in.</p>${inApp()?'<p class="hint"><b>Open this page in Chrome to sign in.</b> Google sign in doesn’t work inside WhatsApp. Tap the three dots at the top, then Open in Chrome.</p>':''}<div class="adds"><button class="btn pri" type="button" data-gsign>Sign in with Google</button></div></div></div>`;
+ if(!u)return `<div class="sec"><h2>Committee sign in</h2><div class="card"><p class="hint" style="margin-top:0">Committee members sign in with their Google account to log matches and update the app. Fans don’t need to sign in.</p>${inApp()?'<p class="hint"><b>Open this page in Chrome to sign in with Google.</b> Google sign in doesn’t work inside WhatsApp. Tap the three dots at the top, then Open in Chrome. The email link below works anywhere.</p>':''}<div class="adds"><button class="btn pri" type="button" data-gsign>Sign in with Google</button></div>${authErrBox()}
+ <h3 style="margin:16px 0 6px">Or sign in with an email link</h3><p class="hint">Works on any phone. Type the Gmail address the committee list has for you, and we’ll email you a link that signs you in.</p>${linkBox()}</div></div>`;
  const who=`<b>${esc(u.displayName||S.meEmail)}</b> (${esc(S.meEmail)})`;
  if(S.checking)return `<div class="sec"><h2>Committee sign in</h2><div class="card"><p class="hint" style="margin-top:0">Signed in as ${who}. Checking committee access…</p></div></div>`;
  if(S.write!==true)return `<div class="sec"><h2>Committee sign in</h2><div class="card"><p class="hint" style="margin-top:0">Signed in as ${who}. This Google account isn’t on the committee list yet, so it can only view. Ask the app owner to add it.</p><div class="adds"><button class="btn" type="button" data-gout>Sign out</button></div></div></div>`;
@@ -1044,6 +1048,7 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-delad]');if(!b||!$('#view').contains(b)||!isOwner())return;const em=b.dataset.delad;
  if(!await ask('Remove this account?',`${em} will no longer be able to change the app or read the Committee chat.`,'Remove'))return;
  const list=(S.admins.emails||[]).filter(x=>x!==em);W('admins/list',()=>S.db.doc('admins/list').set({owner:S.admins.owner,emails:list}),'Not removed').then(ok=>ok&&toast(em+' removed'))});
+document.addEventListener('submit',e=>{const f=e.target;if(f.id!=='elf')return;e.preventDefault();const em=String(new FormData(f).get('email')||'').trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return void toast('Type your full email address, such as name@gmail.com');if(window.__elink)window.__elink(em)});
 document.addEventListener('submit',e=>{const f=e.target;if(f.id!=='adf')return;e.preventDefault();if(!isOwner())return;
  const em=String(new FormData(f).get('email')||'').trim().toLowerCase();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return void toast('Type a full email address, such as name@gmail.com');
@@ -1142,19 +1147,40 @@ render();
   b.commit().then(()=>toast('Teams, fixtures and committee are now in the shared database')).catch(()=>{seeding=false})}
  /* Google sign in for committee members */
  const gp=new firebase.auth.GoogleAuthProvider();gp.setCustomParameters({prompt:'select_account'});
+ const errText=e=>{const c=(e&&e.code)||'';const m={
+  'auth/popup-closed-by-user':'The Google window closed before sign in finished. On some phones Google sign in can’t finish, so use the email link below instead.',
+  'auth/cancelled-popup-request':'',
+  'auth/popup-blocked':'This browser blocked the Google sign-in window. Use the email link below instead.',
+  'auth/unauthorized-domain':'This web address isn’t on Firebase’s allowed list yet (Authentication, Settings, Authorized domains).',
+  'auth/operation-not-allowed':'That way of signing in isn’t switched on in Firebase yet.',
+  'auth/configuration-not-found':'That way of signing in isn’t switched on in Firebase yet.',
+  'auth/invalid-action-code':'That sign-in link has expired or was already used. Ask for a new one.',
+  'auth/expired-action-code':'That sign-in link has expired. Ask for a new one.',
+  'auth/invalid-email':'That email address doesn’t match the one the link was sent to.',
+  'auth/network-request-failed':'No connection reached Google. Check the signal and try again.',
+  'auth/too-many-requests':'Too many tries for now. Wait a few minutes and try again.',
+  'auth/web-storage-unsupported':'This browser blocks the storage sign in needs. Open the app in Chrome.'};
+  return c in m?m[c]:'Sign in didn’t work ('+(c||'unknown error')+'). Try the email link below.'};
+ const showErr=e=>{S.authErr=errText(e);if(S.authErr)toast(S.authErr);render()};
  window.__gsign=async()=>{
-  if(inApp()){toast('Open this page in Chrome to sign in. Google sign in doesn’t work inside WhatsApp.');return}
-  try{await auth.signInWithPopup(gp)}catch(e){const c=e&&e.code||'';
-   if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'){try{await auth.signInWithRedirect(gp)}catch(x){toast('Sign in didn’t work here. Open the app in Chrome and try again.')}}
-   else if(c==='auth/unauthorized-domain')toast('This web address isn’t allowed to sign in yet.');
-   else if(c==='auth/operation-not-allowed'||c==='auth/configuration-not-found')toast('Google sign in isn’t switched on for the app yet.');
-   else if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request')toast('Sign in didn’t work. Check the signal and try again.')}};
+  S.authErr='';S.linkSent='';
+  if(inApp()){S.authErr='Google sign in doesn’t work inside WhatsApp. Open the app in Chrome, or use the email link below.';render();return}
+  try{await auth.signInWithPopup(gp)}catch(e){showErr(e)}};
+ window.__elink=async em=>{S.authErr='';
+  const url=location.origin+location.pathname+'?signin=1';
+  try{await auth.sendSignInLinkToEmail(em,{url,handleCodeInApp:true});try{localStorage.setItem('mml-elink',em)}catch(x){}S.linkSent=em;render()}catch(e){showErr(e)}};
  window.__gout=()=>{auth.signOut().then(()=>toast('Signed out'))};
- auth.getRedirectResult().catch(()=>{});
+ auth.getRedirectResult().catch(showErr);
+ try{if(auth.isSignInWithEmailLink(location.href)){
+  let em='';try{em=localStorage.getItem('mml-elink')||''}catch(x){}
+  if(!em)em=(window.prompt('To finish signing in, type the email address the link was sent to.')||'').trim().toLowerCase();
+  const clean=()=>{try{history.replaceState(null,'',location.pathname+'#setup')}catch(x){}};
+  if(em)auth.signInWithEmailLink(em,location.href).then(()=>{try{localStorage.removeItem('mml-elink')}catch(x){}clean();toast('Signed in')}).catch(e=>{clean();location.hash='setup';showErr(e)});else clean();
+ }}catch(x){}
  let adUnsub=null;
  auth.onAuthStateChanged(async u=>{
   if(adUnsub){adUnsub();adUnsub=null}
-  stopPriv();S.user=u||null;S.write=false;S.admins=null;S.meEmail=u&&u.email?u.email.toLowerCase():'';S.meName=u?(u.displayName||''):'';
+  stopPriv();S.user=u||null;S.write=false;if(u){S.authErr='';S.linkSent=''}S.admins=null;S.meEmail=u&&u.email?u.email.toLowerCase():'';S.meName=u?(u.displayName||''):'';
   if(!u){S.checking=false;sync();render();return}
   S.checking=true;sync();render();
   const ref=db.doc('admins/list');let d=null;
