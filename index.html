@@ -278,6 +278,57 @@ form[data-type]:not([data-type=protest]) .pst{display:none}
 .rl .hint{padding:0 16px 12px}
 mark{background:rgba(247,197,58,.22);color:var(--gold);border-radius:4px;padding:0 5px;font-weight:700}
 
+
+/* ---------- broadcast look ---------- */
+.hdr{background:linear-gradient(180deg,#020C06 0%,#06190E 100%)}
+.hdr::before{content:"";display:block;height:4px;background:linear-gradient(90deg,var(--red) 0 22%,var(--gold) 22% 62%,#27B34B 62% 82%,#2F64DC 82%)}
+.wm b{font-size:29px;letter-spacing:1.2px}
+.logo{width:50px;height:50px}
+.nav button{font-size:13.5px;letter-spacing:.8px;border-bottom-width:4px}
+.nav button.on{color:var(--gold);border-bottom-color:var(--gold);background:linear-gradient(0deg,rgba(247,197,58,.14),transparent 80%)}
+.ticker{background:#020C06;border-bottom:2px solid rgba(247,197,58,.35)}
+.tkin{padding:8px 16px 10px 0;gap:8px}
+.tklab{position:sticky;left:0;z-index:2;flex:none;display:flex;align-items:center;padding:0 12px 0 16px;background:linear-gradient(90deg,#020C06 80%,transparent)}
+.tklab b{font-family:var(--disp);font-weight:400;font-size:15px;letter-spacing:1.2px;color:#0A2517;background:var(--gold);padding:6px 10px 5px;border-radius:4px;transform:skewX(-10deg);display:inline-block;line-height:1}
+.tklab b.lv{background:var(--red);color:#fff;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.6}}
+@media(prefers-reduced-motion:reduce){.tklab b.lv{animation:none}}
+.tk{width:176px;background:linear-gradient(180deg,#123A23,#0B2918);border-radius:8px;border-left:4px solid rgba(247,197,58,.55)}
+.tk.on{border-left-color:var(--gold)}
+.tkr{grid-template-columns:22px minmax(0,1fr) auto;font-size:14.5px}
+.tkr .crest{--s:22px!important}
+.tkr b{font-family:var(--disp);font-weight:400;font-size:18px;line-height:1}
+.sec>h2,.ch2{border-left:0;padding:7px 12px 6px 16px;position:relative;background:linear-gradient(90deg,rgba(247,197,58,.16),rgba(247,197,58,0) 75%);border-radius:4px;font-size:25px;letter-spacing:.9px}
+.sec>h2::before,.ch2::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--gold);transform:skewX(-12deg);transform-origin:bottom left;border-radius:2px}
+.panel2 .ch2{font-size:21px;margin:-4px -4px 12px}
+.panel2{background:linear-gradient(180deg,#0F3420,#0A2516);border:1px solid rgba(255,246,224,.1);box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.hero{padding:0;border:0;border-radius:18px;background:linear-gradient(115deg,color-mix(in srgb,var(--hc,#145232) 42%,#0B2F1B) 0 49.6%,#F7C53A 49.6% 50.4%,color-mix(in srgb,var(--ac,#145232) 42%,#0B2F1B) 50.4% 100%);box-shadow:0 20px 44px rgba(0,0,0,.45),inset 0 0 0 1px rgba(247,197,58,.45)}
+.hero::before{background:radial-gradient(circle at 50% 50%,rgba(2,12,6,.15),rgba(2,12,6,.7) 75%),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 44px,transparent 44px 88px)}
+.hero>.hl{padding:14px 16px 0}
+.hero .hm{padding:0 12px;margin:16px 0 14px}
+.ht .crest{--s:84px!important;box-shadow:0 0 0 4px var(--c),0 10px 26px rgba(0,0,0,.55)}
+.ht b{font-size:clamp(18px,5.2vw,26px);text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.hs{text-shadow:4px 5px 0 #5c3a06}
+.hs.ko{font-size:clamp(38px,10vw,52px);text-shadow:0 3px 12px rgba(0,0,0,.6)}
+.cdn{display:flex;justify-content:center;gap:8px;margin:0 16px 14px}
+.cdn span{min-width:62px;text-align:center;background:rgba(2,12,6,.72);border:1px solid rgba(247,197,58,.35);border-radius:8px;padding:6px 6px 5px}
+.cdn b{display:block;font-family:var(--disp);font-weight:400;font-size:28px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.cdn small{display:block;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin-top:3px}
+.hero .hf{background:rgba(2,12,6,.78);border-top:1px solid rgba(247,197,58,.3);padding:12px 16px;color:var(--ink)}
+.badge{border-radius:3px;transform:skewX(-10deg);padding:4px 10px}
+.rf{background:rgba(2,12,6,.35);border:1px solid var(--line);border-radius:10px;margin-bottom:8px;padding:10px 8px 8px}
+.rf:last-child{border-bottom:1px solid var(--line)}
+.rf .crest{--s:28px!important}
+.rf .s{font-size:22px;background:#020C06;border-radius:6px;padding:3px 8px}
+.rf .s.ko{font:400 18px var(--disp);color:var(--gold);letter-spacing:.5px}
+.fx{background:linear-gradient(180deg,#123A23,#0C2C1A);border-left:4px solid rgba(247,197,58,.5);padding:12px}
+.fxs{font-size:24px}
+.day h3{display:inline-block;background:var(--gold);color:#0A2517;padding:3px 10px;border-radius:3px;transform:skewX(-10deg)}
+tbody tr:nth-child(even) td{background:rgba(255,246,224,.03)}
+tr.lead td{background:rgba(247,197,58,.08)}
+td.pts{font-size:22px}
+.board{box-shadow:0 22px 48px rgba(0,0,0,.45),inset 0 0 0 1px rgba(247,197,58,.35)}
+.foot{border-top:4px solid var(--gold)}
 </style>
 </head>
 <body>
@@ -412,7 +463,7 @@ const FINES=[['Arriving under 30 minutes late','P30.00'],['Arriving 30 to 45 min
 let rq=0;function sched(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render()})}
 function tkRow(id,g,o,done){return `<span class="tkr${done&&g<o?' lose':''}">${crest(id,18)}<span>${esc(short(id))}</span><b>${g==null?'':g}</b></span>`}
 function ticker(){const L=mlist();if(!L.length)return '';const sel=S.cm||(cur()&&cur().id);
- return `<div class="tkin" aria-label="Scores">${L.map(m=>{const p=phase(m),[h,a]=score(m),st=m.stage||'group',pre=p==='pre';
+ return `<div class="tkin" aria-label="Scores"><div class="tklab" aria-hidden="true"><b class="${L.some(isLive)?'lv':''}">${L.some(isLive)?'Live':'Scores'}</b></div>${L.map(m=>{const p=phase(m),[h,a]=score(m),st=m.stage||'group',pre=p==='pre';
   const lab=isLive(m)?`<span class="lv">${p==='ht'?'HT':`<span data-min="${esc(m.id)}">${esc(minLabel(m))}’</span>`}</span>`:p==='ft'?'<span class="ftb">FT</span>':`<span>${esc(m.time||'TBC')}</span>`;
   return `<button type="button" class="tk${m.id===sel?' on':''}" data-pick="${esc(m.id)}"><span class="tkh"><span>${esc(st==='group'?fdate(m.date):STG[st])}</span>${lab}</span>${tkRow(m.home,pre?null:h,a,p==='ft')}${tkRow(m.away,pre?null:a,h,p==='ft')}</button>`}).join('')}</div>`}
 function render(){
@@ -439,6 +490,7 @@ function rfRow(m){const p=phase(m),[h,a]=score(m),st=m.stage||'group';
  const s=p==='pre'?`<span class="s ko">${esc(m.time||'TBC')}</span>`:`<span class="s">${h}–${a}</span>`;
  const d=[st!=='group'?STG[st]:'',fdate(m.date),isLive(m)?(p==='ht'?'Half time':'Live'):p==='ft'?'Full time':''].filter(Boolean).join(' · ');
  return `<button type="button" class="rf" data-open="${esc(m.id)}"><span class="r"><span>${esc(short(m.home))}</span>${crest(m.home,22)}</span>${s}<span class="l">${crest(m.away,22)}<span>${esc(short(m.away))}</span></span><span class="d">${esc(d)}</span></button>`}
+function cdnHtml(k){const ms=Math.max(0,k-Date.now()),t=Math.floor(ms/1000),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),mi=Math.floor(t%3600/60),se=t%60,pd=n=>String(n).padStart(2,'0');return `<span><b>${d}</b><small>${d===1?'Day':'Days'}</small></span><span><b>${pd(h)}</b><small>Hrs</small></span><span><b>${pd(mi)}</b><small>Min</small></span><span><b>${pd(se)}</b><small>Sec</small></span>`}
 function vHome(){
  const L=mlist();if(!L.length)return emptyFix();
  const live=L.find(isLive),next=L.find(x=>phase(x)==='pre'),done=L.filter(x=>phase(x)==='ft');
@@ -453,8 +505,9 @@ function vHome(){
  const top=Object.values(sc).sort((x,y)=>y.g-x.g||x.n.localeCompare(y.n)).slice(0,3);
  const cm=clist(),named=cm.filter(x=>String(x.name||'').trim());
  const first=L[0],last=L[L.length-1];
- return `<section class="hero" aria-label="Featured match"><div class="hl">${badge}<span>${esc([STG[st],p==='pre'?'':fdate(m.date)].filter(Boolean).join(' · '))}</span></div>
- <div class="hm">${ht(m.home)}${mid}${ht(m.away)}</div>
+ const kc=p==='pre'?kickoff(m):0,cdn=kc&&kc>Date.now()?`<div class="cdn" data-cdn="${esc(m.id)}">${cdnHtml(kc)}</div>`:'';
+ return `<section class="hero" aria-label="Featured match" style="--hc:${col(T(m.home)&&T(m.home).color)};--ac:${col(T(m.away)&&T(m.away).color)}"><div class="hl">${badge}<span>${esc([STG[st],p==='pre'?'':fdate(m.date)].filter(Boolean).join(' · '))}</span></div>
+ <div class="hm">${ht(m.home)}${mid}${ht(m.away)}</div>${cdn}
  <div class="hf"><span>${esc(mvenue(m))}${p==='pre'?` · <b>${esc(countdown(m))}</b>`:''}</span><button class="btn pri" type="button" data-open="${esc(m.id)}">Match centre</button></div></section>
  <div class="grid">
  <section class="panel2"><h2 class="ch2">Latest results<button class="more" type="button" data-go="fixtures">All</button></h2>${res.length?res.map(rfRow).join(''):`<p class="hint" style="margin:0">No results yet. The first match is on ${esc(fdate(first.date))}.</p>`}</section>
@@ -1020,6 +1073,7 @@ window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 function tick(){
  document.querySelectorAll('[data-clock]').forEach(el=>{const m=S.matches[el.dataset.clock];if(m)el.textContent=clockText(m)});
  document.querySelectorAll('[data-min]').forEach(el=>{const m=S.matches[el.dataset.min];if(m)el.textContent=minLabel(m)+'’'});
+ document.querySelectorAll('[data-cdn]').forEach(el=>{const m=S.matches[el.dataset.cdn],k=m&&kickoff(m);if(k)el.innerHTML=cdnHtml(k)});
 }
 setInterval(tick,1000);
 
