@@ -501,7 +501,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('#shareApp,
 const sharedDb=()=>!!S.db&&(typeof LDB==='undefined'||S.db!==LDB);
 const FT={question:'Question',comment:'Comment',complaint:'Complaint'},FST={new:'New',answered:'Answered',resolved:'Resolved'};
 /* Where fans' messages go while there is no shared database. Set in the app itself so every phone uses the same contact. */
-const FAN_CONTACT={wa:'',email:''};
+const FAN_CONTACT={wa:'26772828200',email:''};
 const waNum=()=>String(FAN_CONTACT.wa||'').replace(/[^\d]/g,''),fanMail=()=>String(FAN_CONTACT.email||'').trim();
 function vFans(){const sh=sharedDb(),adm=canW(),wa=waNum(),em=fanMail(),can=sh||wa||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);
  const form=`<form class="card" id="fanf" autocomplete="off"><div class="seg" role="radiogroup" aria-label="What is it about">${Object.entries(FT).map(([k,l],i)=>`<label><input type="radio" name="kind" value="${k}" ${i===0?'checked':''}><span>${l}</span></label>`).join('')}</div>
