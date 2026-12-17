@@ -456,7 +456,7 @@ function render(){
  if(r==='match')cur()&&(S.cm=cur().id);
  $('#ticker').innerHTML=ticker();
  $('#view').innerHTML=(note?`<div class="note">${esc(note)}</div>`:'')+body;
- $('#fv').textContent=venue();$('#hy').textContent='Football Tournament \u00b7 '+tyear();$('#fd').textContent=spanText(mlist());
+ $('#fv').textContent=venue();setTimeout(maybeRoll,0);$('#hy').textContent='Football Tournament \u00b7 '+tyear();$('#fd').textContent=spanText(mlist());
  const on=document.querySelector('.tk.on');if(on&&S.scrollChip){S.scrollChip=false;on.scrollIntoView({block:'nearest',inline:'center'})}
  tick();
 }
@@ -538,17 +538,17 @@ function nxRow(m,adm){const st=m.stage||'group';return `<div class="nx${adm?' ad
 function vNext(){
  const adm=canW(),open=drawOpen(),D=makeDraw();
  if(!D)return `<div class="pghead"><h1>Next <i>year</i></h1><p>Add at least two teams to draw the next tournament.</p></div>`;
- if(!open&&!adm)return `<div class="pghead"><h1>The ${D.year} <i>draw</i></h1><p>The ${D.year} fixtures appear here once the ${D.from} Grand Final has been played. They are drawn automatically, so there is no toss.</p></div>`;
+ if(!open&&!adm)return `<div class="pghead"><h1>The ${D.year} <i>draw</i></h1><p>The ${D.year} fixtures appear here once the ${D.from} Grand Final has been played, and become the fixtures on 1 January ${D.year}. They are drawn automatically, so there is no toss.</p></div>`;
  const g={};for(const m of D.matches)(g[m.date||'']=g[m.date||'']||[]).push({...m,year:D.year});
  const days=Object.keys(g).sort((a,b)=>(a||'9').localeCompare(b||'9'));
  const od=D.matches.filter(m=>m.stage==='group'&&m.date===days[0]);
  const anyAssumed=D.matches.some(m=>m.assumed);
- return `<div class="pghead"><h1>The ${D.year} <i>draw</i></h1><p>Drawn automatically and the same on every phone, so there is no toss. Every team plays every other team once, and home and away are shared out evenly.</p></div>
+ return `<div class="pghead"><h1>The ${D.year} <i>draw</i></h1><p>Drawn automatically and the same on every phone, so there is no toss. These become the fixtures on 1 January ${D.year}. Every team plays every other team once, and home and away are shared out evenly.</p></div>
  ${!open?`<div class="note sus"><b>Preview for admins.</b> Visitors see this page once the ${D.from} Grand Final is logged as played.</div>`:''}
  ${anyAssumed?`<div class="note"><b>Dates assumed:</b> the same calendar dates and kick-off times as ${D.from}, starting on ${esc(fdate(days[0]))} ${D.year}. The days of the week change, so check them. ${adm?'Change any date or time below.':'The committee will confirm the dates.'}</div>`:''}
  <div class="sec"><h2>Opening day</h2><div class="card"><p style="margin:0">${esc(fdate(days[0]))}: ${od.map(m=>esc(short(m.home))+' v '+esc(short(m.away))).join(', ')}.${D.rest.length?` ${esc(D.rest.map(short).join(', '))} ${D.rest.length>1?'rest':'rests'} on opening day.`:''}</p><p class="hint" style="margin:6px 0 0">Opening day rotates each year: the team that rested last year plays, and the team with the longest run of opening days rests.</p></div></div>
  <div class="sec"><h2>Calendar <small>${spanText(D.matches)}</small></h2>${calMini(D.matches)}${days.map(d=>`<div class="day"><h3>${esc(fdate(d))}</h3>${g[d].map(m=>nxRow(m,adm)).join('')}</div>`).join('')}</div>
- ${adm?`<div class="sec"><h2>Admin</h2><div class="card"><div class="adds"><button class="btn" type="button" data-redraw>Draw again</button>${D.edited?'<button class="btn" type="button" data-resetdates>Use the assumed dates</button>':''}<button class="btn pri" type="button" data-startnext ${open?'':'disabled'}>Start the ${D.year} tournament</button></div><p class="hint">Draw again gives a new fair draw, the same on every phone that shares the saved data. ${open?`Starting the ${D.year} tournament keeps the ${D.from} results as a record, then puts these fixtures in Fixtures and the match centre.`:`You can start the ${D.year} tournament once the ${D.from} Grand Final is played.`}</p></div></div>`:''}
+ ${adm?`<div class="sec"><h2>Admin</h2><div class="card"><div class="adds"><button class="btn" type="button" data-redraw>Draw again</button>${D.edited?'<button class="btn" type="button" data-resetdates>Use the assumed dates</button>':''}<button class="btn" type="button" data-startnext ${open?'':'disabled'}>Start ${D.year} now</button></div><p class="hint">Draw again gives a new fair draw, the same on every phone that shares the saved data. ${open?`On 1 January ${D.year} the app puts these fixtures in Fixtures by itself and keeps the ${D.from} results as a record. You only need Start now to switch early.`:`On 1 January ${D.year} the app switches to these fixtures by itself.`}</p></div></div>`:''}
  ${pastYears().length?`<div class="sec"><h2>Past tournaments</h2><div class="rowl">${pastYears().slice().reverse().map(p=>`<div class="sp" style="--c:var(--gold)"><span></span><span class="n"><b>${p.year}</b><small>${esc(p.champion?'Champions: '+(p.championName||tname(p.champion)):'Results kept')}</small></span><span></span></div>`).join('')}</div></div>`:''}`;
 }
 function nextSet(id,patch){const dd=drawDoc(),dates={...(dd.dates||{})};dates[id]={...(dates[id]||{}),...patch};W('meta/draw',()=>S.db.doc('meta/draw').set({year:dd.year,redo:Number(dd.redo)||0,dates}),'Date not saved')}
@@ -556,18 +556,30 @@ document.addEventListener('change',e=>{const el=e.target;if(!$('#view').contains
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-redraw],[data-resetdates],[data-startnext]');if(!b||!$('#view').contains(b))return;const dd=drawDoc();
  if(b.dataset.redraw!==undefined){if(!await ask('Draw again?','Every phone will show the new fixtures. Dates you changed stay with their slots.','Draw again'))return;W('meta/draw',()=>S.db.doc('meta/draw').set({year:dd.year,redo:(Number(dd.redo)||0)+1,dates:dd.dates||{}}),'Not drawn').then(ok=>ok&&toast('New draw made'))}
  else if(b.dataset.resetdates!==undefined){W('meta/draw',()=>S.db.doc('meta/draw').set({year:dd.year,redo:Number(dd.redo)||0,dates:{}}),'Not saved')}
- else if(b.dataset.startnext!==undefined){const D=makeDraw();if(!D||!drawOpen())return;if(!await ask(`Start the ${D.year} tournament?`,`The ${D.from} results are kept as a record under Past tournaments. Fixtures, scores, cards and match suspensions start fresh. Year-long bans stay.`,'Start '+D.year))return;
-  const L=mlist(),fin=L.find(m=>m.stage==='final'),[fh,fa]=fin?score(fin):[0,0],pen=fin&&fin.pens;let champ='';if(fin&&fin.home&&fin.away){champ=fh>fa?fin.home:fa>fh?fin.away:pen&&pen.h!==pen.a?(pen.h>pen.a?fin.home:fin.away):''}
-  const arc={past:true,year:D.from,matches:L.map(m=>{const [h,a]=score(m);return{id:m.id,home:m.home||'',away:m.away||'',stage:m.stage||'group',date:m.date||'',time:m.time||'',h,a,pens:m.pens||null}}),events:S.events.map(({id,...x})=>x),teams:Object.fromEntries(Object.entries(S.teams).map(([k,t])=>[k,t.name])),champion:champ,championName:champ?tname(champ):'',at:Date.now()};
-  if(!await W('meta/past-'+D.from,()=>S.db.doc('meta/past-'+D.from).set(arc),'Results not kept, so nothing was changed'))return;
+ else if(b.dataset.startnext!==undefined){const D=makeDraw();if(!D||!drawOpen())return;if(!await ask(`Start the ${D.year} tournament now?`,`This happens by itself on 1 January ${D.year}. The ${D.from} results are kept as a record under Past tournaments. Fixtures, scores, cards and match suspensions start fresh. Year-long bans stay.`,'Start '+D.year))return;if(await rollover(D)){toast(`The ${D.year} tournament is ready`);location.hash='fixtures'}}
+});
+/* On 1 January (Botswana time) the app moves to the new year's drawn fixtures by itself. */
+const bwToday=()=>{const d=new Date(Date.now()+2*3600e3);return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`};
+function rollDue(){const L=mlist();if(!L.length||!(S.got.m&&S.got.e))return false;const y=tyear(),t=bwToday();if(t<`${y+1}-01-01`)return false;return !L.some(m=>phase(m)!=='ft'&&m.date&&m.date>=t)}
+let rolling=false;
+async function rollover(D){
+ if(rolling)return false;rolling=true;
+ try{
+  const L=mlist(),fin=L.find(m=>m.stage==='final'),[fh,fa]=fin?score(fin):[0,0],pen=fin&&fin.pens;let champ='';if(fin&&fin.home&&fin.away&&phase(fin)==='ft'){champ=fh>fa?fin.home:fa>fh?fin.away:pen&&pen.h!==pen.a?(pen.h>pen.a?fin.home:fin.away):''}
+  const arc={past:true,year:D.from,matches:L.map(m=>{const [h,a]=score(m);return{id:m.id,home:m.home||'',away:m.away||'',stage:m.stage||'group',date:m.date||'',time:m.time||'',h,a,played:phase(m)==='ft',pens:m.pens||null}}),events:S.events.map(({id,...x})=>x),teams:Object.fromEntries(Object.entries(S.teams).map(([k,t])=>[k,t.name])),champion:champ,championName:champ?tname(champ):'',at:Date.now()};
+  if(!await W('meta/past-'+D.from,()=>S.db.doc('meta/past-'+D.from).set(arc),'Results not kept, so nothing was changed'))return false;
   const jobs=[];for(const ev of S.events)jobs.push(W('events/'+ev.id,()=>S.db.doc('events/'+ev.id).delete(),'Not cleared'));
   for(const x of Object.values(S.susp))if(!x.ban)jobs.push(W('suspensions/'+x.id,()=>S.db.doc('suspensions/'+x.id).delete(),'Not cleared'));
   for(const m of L)jobs.push(W('matches/'+m.id,()=>S.db.doc('matches/'+m.id).delete(),'Not cleared'));
   await Promise.all(jobs);
   const pad=n=>String(n).padStart(2,'0');const ws=D.matches.map((m,i)=>W('matches/m'+pad(i+1),()=>S.db.doc('matches/m'+pad(i+1)).set({home:m.home,away:m.away,stage:m.stage,date:m.date,time:m.time,venue:m.venue||'',clock:{phase:'pre',startedAt:null,adj:0}}),'Fixture not saved'));
   ws.push(W('meta/draw',()=>S.db.doc('meta/draw').delete(),'Not saved'));
-  const r=await Promise.all(ws);if(r.every(Boolean)){toast(`The ${D.year} tournament is ready`);location.hash='fixtures'}}
-});
+  return (await Promise.all(ws)).every(Boolean);
+ }finally{rolling=false}
+}
+let rollTried='';
+function maybeRoll(){if(rolling||!canW()||!rollDue())return;const D=makeDraw();if(!D)return;const k=D.from+'|'+bwToday();if(rollTried===k)return;rollTried=k;rollover(D).then(ok=>{if(ok)toast(`Happy new year! The ${D.year} fixtures are in.`)})}
+setInterval(maybeRoll,60000);
 /* ---------- suspensions ---------- */
 const teamMatches=team=>mlist().filter(m=>m.home===team||m.away===team);
 function suspensions(){
@@ -712,7 +724,7 @@ function vSetup(){
  const opts=sel=>`<option value="">To be decided</option>`+ts.map(t=>`<option value="${esc(t.id)}" ${t.id===sel?'selected':''}>${esc(t.name)}</option>`).join('');
  const L=mlist(),cm=clist();
  return `<div class="pghead"><h1>Tournament <i>admin</i></h1><p>Teams, fixtures, the committee and match settings.</p></div>
- <div class="sec"><h2>Next tournament</h2><div class="card"><p style="margin:0 0 10px">The ${tyear()+1} fixtures are drawn automatically, with no toss. Visitors see them after the Grand Final.</p><button class="btn" type="button" data-go="next">See the ${tyear()+1} draw</button></div></div>
+ <div class="sec"><h2>Next tournament</h2><div class="card"><p style="margin:0 0 10px">The ${tyear()+1} fixtures are drawn automatically, with no toss. Visitors see them after the Grand Final, and the app switches to them by itself on 1 January.</p><button class="btn" type="button" data-go="next">See the ${tyear()+1} draw</button></div></div>
  <div class="sec"><h2>Tournament</h2><div class="card"><label class="f">Venue<input ${dis} id="venueIn" value="${esc(venue())}" maxlength="60"></label><p class="hint">Shown on every match that has no venue of its own.</p></div></div>
  <div class="sec"><h2>Committee <small>${cm.length} ${cm.length===1?'member':'members'}</small></h2><div class="card">${cm.map(x=>`<div class="crow"><div class="pv">${avatar(x,52)}${canW()?`<button class="link" type="button" data-photo="${esc(x.id)}" style="min-height:32px;padding:0;font-size:12px">${x.photo?'Change':'Add photo'}</button>`:''}</div>
  <label class="f">Role<input ${dis} data-cf="role" data-id="${esc(x.id)}" value="${esc(x.role||'')}" maxlength="40"></label><label class="f">Name<input ${dis} data-cf="name" data-id="${esc(x.id)}" value="${esc(x.name||'')}" maxlength="60" placeholder="Name to be added"></label>
