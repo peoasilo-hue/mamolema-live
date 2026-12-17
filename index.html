@@ -287,8 +287,10 @@ mark{background:rgba(247,197,58,.22);color:var(--gold);border-radius:4px;padding
 .nav button{font-size:13.5px;letter-spacing:.8px;border-bottom-width:4px}
 .nav button.on{color:var(--gold);border-bottom-color:var(--gold);background:linear-gradient(0deg,rgba(247,197,58,.14),transparent 80%)}
 .ticker{background:#020C06;border-bottom:2px solid rgba(247,197,58,.35)}
-.tkin{padding:8px 16px 10px 0;gap:8px}
-.tklab{position:sticky;left:0;z-index:2;flex:none;display:flex;align-items:center;padding:0 12px 0 16px;background:linear-gradient(90deg,#020C06 80%,transparent)}
+.tkwrap{max-width:1080px;margin:0 auto;display:flex;align-items:stretch}
+.tkin{flex:1;margin:0;padding:8px 16px 10px 10px;gap:8px;scrollbar-width:none}
+.tkin::-webkit-scrollbar{display:none}
+.tklab{flex:none;display:flex;align-items:center;padding:0 4px 0 14px;box-shadow:8px 0 12px -6px rgba(0,0,0,.8);z-index:1}
 .tklab b{font-family:var(--disp);font-weight:400;font-size:15px;letter-spacing:1.2px;color:#0A2517;background:var(--gold);padding:6px 10px 5px;border-radius:4px;transform:skewX(-10deg);display:inline-block;line-height:1}
 .tklab b.lv{background:var(--red);color:#fff;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.6}}
@@ -463,9 +465,9 @@ const FINES=[['Arriving under 30 minutes late','P30.00'],['Arriving 30 to 45 min
 let rq=0;function sched(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render()})}
 function tkRow(id,g,o,done){return `<span class="tkr${done&&g<o?' lose':''}">${crest(id,18)}<span>${esc(short(id))}</span><b>${g==null?'':g}</b></span>`}
 function ticker(){const L=mlist();if(!L.length)return '';const sel=S.cm||(cur()&&cur().id);
- return `<div class="tkin" aria-label="Scores"><div class="tklab" aria-hidden="true"><b class="${L.some(isLive)?'lv':''}">${L.some(isLive)?'Live':'Scores'}</b></div>${L.map(m=>{const p=phase(m),[h,a]=score(m),st=m.stage||'group',pre=p==='pre';
+ return `<div class="tkwrap"><div class="tklab" aria-hidden="true"><b class="${L.some(isLive)?'lv':''}">${L.some(isLive)?'Live':'Scores'}</b></div><div class="tkin" aria-label="Scores">${L.map(m=>{const p=phase(m),[h,a]=score(m),st=m.stage||'group',pre=p==='pre';
   const lab=isLive(m)?`<span class="lv">${p==='ht'?'HT':`<span data-min="${esc(m.id)}">${esc(minLabel(m))}’</span>`}</span>`:p==='ft'?'<span class="ftb">FT</span>':`<span>${esc(m.time||'TBC')}</span>`;
-  return `<button type="button" class="tk${m.id===sel?' on':''}" data-pick="${esc(m.id)}"><span class="tkh"><span>${esc(st==='group'?fdate(m.date):STG[st])}</span>${lab}</span>${tkRow(m.home,pre?null:h,a,p==='ft')}${tkRow(m.away,pre?null:a,h,p==='ft')}</button>`}).join('')}</div>`}
+  return `<button type="button" class="tk${m.id===sel?' on':''}" data-pick="${esc(m.id)}"><span class="tkh"><span>${esc(st==='group'?fdate(m.date):STG[st])}</span>${lab}</span>${tkRow(m.home,pre?null:h,a,p==='ft')}${tkRow(m.away,pre?null:a,h,p==='ft')}</button>`}).join('')}</div></div>`}
 function render(){
  const a=document.activeElement;
  if(a&&$('#view').contains(a)&&a.matches('input,select,textarea')){S.dirty=true;return}
