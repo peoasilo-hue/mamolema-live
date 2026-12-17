@@ -1107,9 +1107,10 @@ render();
  try{firebase.initializeApp(FBCFG);db=firebase.firestore();auth=firebase.auth();try{await db.enablePersistence({synchronizeTabs:true})}catch(x){}}
  catch(x){S.tried=true;useSeed();sync();render();return}
  S.tried=true;S.db=db;S.write=false;S.empty={};sync();
- const timer=setTimeout(()=>{if(!(S.got.t&&S.got.m&&S.got.e)){S.stale=true;sync();render()}},10000);
+ const fallback=()=>{if(!Object.keys(S.teams).length)S.teams=keyed(SEED.teams);if(!Object.keys(S.matches).length)S.matches=keyed(SEED.matches);if(!Object.keys(S.committee).length)S.committee=keyed(SEED.committee)};
+ const timer=setTimeout(()=>{if(!(S.got.t&&S.got.m&&S.got.e)){S.stale=true;fallback();sync();render()}},10000);
  const ok=(k,snap)=>{if(!snap.metadata.fromCache){S.got[k]=1;if(S.got.t&&S.got.m&&S.got.e&&S.stale){S.stale=false;sync()}if(S.got.t&&S.got.m&&S.got.e)clearTimeout(timer)}};
- const fail=()=>{clearTimeout(timer);S.stale=true;sync();render()};
+ const fail=()=>{clearTimeout(timer);S.stale=true;fallback();sync();render()};
  const objOf=s=>{const o={};s.docs.forEach(d=>{o[d.id]={...d.data(),id:d.id}});return o};
  const withSeed=(name,s)=>{if(s.empty&&!s.metadata.fromCache){S.empty[name]=true;return keyed(SEED[name])}if(!s.empty)S.empty[name]=false;return s.empty?keyed(SEED[name]):objOf(s)};
  db.collection('teams').onSnapshot(s=>{S.teams=withSeed('teams',s);ok('t',s);maybeSeed();sched()},fail);
