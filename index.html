@@ -1202,7 +1202,7 @@ render();
   if(S.empty.committee)for(const[k,v]of Object.entries(SEED.committee))b.set(db.doc('committee/'+k),v);
   b.commit().then(()=>toast('Teams, fixtures and committee are now in the shared database')).catch(()=>{seeding=false})}
  /* one-off updates the committee asked for, applied once by the first committee phone */
- const PATCHES=[{id:'cm-2026-12-18',add:[['Tsogo Mooketsi','committee/tsogo-mooketsi.jpg'],['Kitso Dithebele','committee/kitso-dithebele.jpg']],photo:[['Koketso Marumo','committee/koketso-marumo.jpg']]},{id:'cm-2026-12-18b',add:[],photo:[['Peo Masilo','committee/peo-masilo.jpg']]}];
+ const PATCHES=[{id:'cm-2026-12-18',add:[['Kitso Dithebele','committee/kitso-dithebele.jpg']],photo:[['Koketso Marumo','committee/koketso-marumo.jpg']]},{id:'cm-2026-12-18b',add:[],photo:[['Peo Masilo','committee/peo-masilo.jpg']]},{id:'cm-2026-12-18c',add:[],del:['Tsogo Mooketsi'],rename:[['Motlamedi Mooketsi','Motlamedi (Tsogo) Mooketsi']],photo:[['Motlamedi Mooketsi','committee/tsogo-mooketsi.jpg']]}];
  const toData=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)}));
  let patching=false;
  async function applyPatches(){
@@ -1213,7 +1213,9 @@ render();
     const cs=await db.collection('committee').get();if(cs.empty)return;
     const byName={};let mx=0;cs.docs.forEach(d=>{const v=d.data();byName[String(v.name||'').trim().toLowerCase()]={id:d.id,...v};mx=Math.max(mx,Number(v.order)||0)});
     for(const[n,u]of P.add){if(byName[n.toLowerCase()])continue;const photo=await toData(u);mx++;await db.doc('committee/c'+Date.now().toString(36)+mx).set({role:'Role to be confirmed',name:n,phone:'',photo,order:mx})}
+    for(const n of P.del||[]){const m=byName[n.toLowerCase()];if(m&&byName['motlamedi mooketsi']){await db.doc('committee/'+m.id).delete()}}
     for(const[n,u]of P.photo){const m=byName[n.toLowerCase()];if(!m||m.photo)continue;await db.doc('committee/'+m.id).update({photo:await toData(u)})}
+    for(const[o,n]of P.rename||[]){const m=byName[o.toLowerCase()];if(m)await db.doc('committee/'+m.id).update({name:n})}
     done.push(P.id);await db.doc('meta/applied').set({ids:done});toast('Committee photos and members updated')}
   }catch(x){}finally{patching=false}}
  /* Google sign in for committee members */
