@@ -286,6 +286,8 @@ mark{background:rgba(247,197,58,.22);color:var(--gold);border-radius:4px;padding
 .logo{width:50px;height:50px}
 .nav button{font-size:13.5px;letter-spacing:.8px;border-bottom-width:4px}
 .nav button.on{color:var(--gold);border-bottom-color:var(--gold);background:linear-gradient(0deg,rgba(247,197,58,.14),transparent 80%)}
+.wabar{margin:14px 0 4px}.btn.wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#1FA855;border-color:#1FA855;color:#fff;text-decoration:none;font-weight:800;font-size:16px;min-height:50px}.btn.wa svg{flex:none}
+.nb{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;margin-left:6px;border-radius:99px;background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:0;vertical-align:1px}
 .ticker{background:#020C06;border-bottom:2px solid rgba(247,197,58,.35)}
 .tkwrap{max-width:1080px;margin:0 auto;display:flex;align-items:stretch}
 .tkin{flex:1;margin:0;padding:8px 16px 10px 10px;gap:8px;scrollbar-width:none}
@@ -352,6 +354,7 @@ td.pts{font-size:22px}
 /* ---------- shared live database ---------- */
 const SEED={"teams":{"magothong":{"color":"#2FD066","crest":"magothong","name":"Magothong","order":4,"short":"Magothong"},"mathasela":{"color":"#FF4A3D","crest":"mathasela","name":"Mathasela","order":2,"short":"Mathasela"},"mathathai":{"color":"#9BEF45","crest":"mathathai","name":"Mathathai","order":5,"short":"Mathathai"},"mogobewamanong":{"color":"#DCE6F2","crest":"mogobewamanong","name":"Mogobewamanong","order":1,"short":"Mogobe"},"mountain":{"color":"#4A9BFF","crest":"mountain","name":"Mountain","order":3,"short":"Mountain"}},"matches":{"m01":{"away":"mathasela","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-23","home":"mogobewamanong","stage":"group","time":"14:00","venue":""},"m02":{"away":"magothong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-23","home":"mountain","stage":"group","time":"16:00","venue":""},"m03":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-24","home":"mountain","stage":"group","time":"14:00","venue":""},"m04":{"away":"mogobewamanong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-24","home":"magothong","stage":"group","time":"16:00","venue":""},"m05":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-27","home":"mathasela","stage":"group","time":"16:00","venue":""},"m06":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-28","home":"mogobewamanong","stage":"group","time":"14:00","venue":""},"m07":{"away":"mountain","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-28","home":"mathasela","stage":"group","time":"16:00","venue":""},"m08":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-29","home":"magothong","stage":"group","time":"14:00","venue":""},"m09":{"away":"mountain","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-29","home":"mogobewamanong","stage":"group","time":"16:00","venue":""},"m10":{"away":"magothong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-30","home":"mathasela","stage":"group","time":"16:00","venue":""},"m11":{"away":"","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-31","home":"","stage":"third","time":"08:00","venue":""},"m12":{"away":"","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-31","home":"","stage":"final","time":"10:00","venue":"Agosi Grounds"}},"committee":{"c1":{"role":"Role to be confirmed","name":"Kabelo Tshekiso","phone":"","photo":"","order":1},"c2":{"role":"Role to be confirmed","name":"Otsogile Semadi","phone":"","photo":"","order":2},"c3":{"role":"Role to be confirmed","name":"Tshenolo Phillip","phone":"","photo":"","order":3},"c4":{"role":"Role to be confirmed","name":"Masilo Mashaba","phone":"","photo":"","order":4},"c5":{"role":"Role to be confirmed","name":"Kealeboga Molotlhanyi","phone":"","photo":"","order":5},"c6":{"role":"Role to be confirmed","name":"Peo Masilo","phone":"","photo":"","order":6},"c7":{"role":"Role to be confirmed","name":"Motlamedi Mooketsi","phone":"","photo":"","order":7},"c8":{"role":"Role to be confirmed","name":"Tshokolo Mmusi","phone":"","photo":"","order":8},"c9":{"role":"Role to be confirmed","name":"Koketso Marumo","phone":"","photo":"","order":9},"c10":{"role":"Role to be confirmed","name":"Letsweletse Stephen","phone":"","photo":"","order":10}},"events":{},"meta":{}};
 const FBCFG={"apiKey": "AIzaSyDpP3xYUYqIWAU2Lvl5FicjGsiNvbgIB9w", "authDomain": "mamolema-live.firebaseapp.com", "projectId": "mamolema-live", "storageBucket": "mamolema-live.firebasestorage.app", "messagingSenderId": "652926051487", "appId": "1:652926051487:web:d61fc740c9b47f58672eaa"};
+const BUILD="597712ea2e8a";
 
 {
 const $=s=>document.querySelector(s);
@@ -473,7 +476,7 @@ function render(){
  if(a&&$('#view').contains(a)&&a.matches('input,select,textarea')){S.dirty=true;return}
  S.dirty=false;
  const r=route();
- $('#nav').innerHTML=ROUTES.filter(([k])=>(k!=='next'||k===r||drawOpen())&&(k!=='cchat'||k===r||cchatOn())).map(([k,l])=>`<button type="button" data-go="${k}" class="${k===r?'on':''}" ${k===r?'aria-current="page"':''}>${l}</button>`).join('');
+ $('#nav').innerHTML=ROUTES.filter(([k])=>(k!=='next'||k===r||drawOpen())&&(k!=='cchat'||k===r||cchatOn())).map(([k,l])=>`<button type="button" data-go="${k}" class="${k===r?'on':''}" ${k===r?'aria-current="page"':''}>${l}${k==='cchat'&&ccUnread()?`<span class="nb">${ccUnread()}</span>`:''}</button>`).join('');
  let note='';
  if(S.tried&&!S.db)note='The live scores can’t be reached right now, so you’re seeing the fixtures only. Check the signal and reload.';
  else if(S.user&&S.write!==true&&!S.checking&&route()==='setup')note='This Google account isn’t on the committee list, so it can only view.';
@@ -511,6 +514,7 @@ function vHome(){
  return `<section class="hero" aria-label="Featured match" style="--hc:${col(T(m.home)&&T(m.home).color)};--ac:${col(T(m.away)&&T(m.away).color)}"><div class="hl">${badge}<span>${esc([STG[st],p==='pre'?'':fdate(m.date)].filter(Boolean).join(' · '))}</span></div>
  <div class="hm">${ht(m.home)}${mid}${ht(m.away)}</div>${cdn}
  <div class="hf"><span>${esc(mvenue(m))}${p==='pre'?` · <b>${esc(countdown(m))}</b>`:''}</span><button class="btn pri" type="button" data-open="${esc(m.id)}">Match centre</button></div></section>
+ ${fansWa()?`<div class="wabar">${waBtn(fansWa(),'Join the fans\u2019 WhatsApp group')}</div>`:''}
  <div class="grid">
  <section class="panel2"><h2 class="ch2">Latest results<button class="more" type="button" data-go="fixtures">All</button></h2>${res.length?res.map(rfRow).join(''):`<p class="hint" style="margin:0">No results yet. The first match is on ${esc(fdate(first.date))}.</p>`}</section>
  <section class="panel2"><h2 class="ch2">Coming up<button class="more" type="button" data-go="fixtures">Fixtures</button></h2>${up.length?up.map(rfRow).join(''):'<p class="hint" style="margin:0">No more matches to play.</p>'}</section>
@@ -541,7 +545,7 @@ function vFans(){need('feedback');const sh=sharedDb(),adm=canW(),wa=waNum(),em=f
  <p class="hint">${sh?'Only committee members can read messages sent here.':can?`This opens ${wa?'WhatsApp':'your email'} with your message ready, addressed to the committee. Messages are not stored in the app yet.`:'The committee hasn\u2019t set up where messages go yet, so this form can\u2019t send for now.'}${!sh&&!can&&adm?' To switch it on, the committee\u2019s WhatsApp number or email needs to be added to the app.':''}</p></form>`;
  const L=Object.values(S.feedback).sort((a,b)=>(b.at||0)-(a.at||0)),open=L.filter(x=>(x.status||'new')!=='resolved');
  const inbox=sh&&adm?`<div class="sec"><h2>Messages for the committee <small>${open.length} open</small></h2>${L.length?`<div class="rowl">${L.map(x=>`<div class="fb ${esc(x.status||'new')}"><div class="fbh"><b>${esc(x.name||'No name')}</b><small>${esc(FT[x.kind]||'Message')} \u00b7 ${new Date(x.at||0).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${x.phone?' \u00b7 '+esc(x.phone):''}</small></div><p>${esc(x.msg||'')}</p><div class="fbs">${Object.entries(FST).map(([k,l])=>`<button type="button" class="btn sm ${((x.status||'new')===k)?'pri':''}" data-fbst="${esc(x.id)}" data-v="${k}">${l}</button>`).join('')}</div></div>`).join('')}</div>`:'<p class="hint">No messages yet.</p>'}</div>`:'';
- return `<div class="pghead"><h1>Fans\u2019 <i>corner</i></h1><p>Ask the committee a question, leave a comment or lodge a complaint.</p></div><div class="sec">${form}</div>${inbox}`}
+ return `<div class="pghead"><h1>Fans\u2019 <i>corner</i></h1><p>Ask the committee a question, leave a comment or lodge a complaint.</p></div>${fansWa()?`<div class="wabar">${waBtn(fansWa(),'Join the fans\u2019 WhatsApp group')}</div>`:''}<div class="sec">${form}</div>${inbox}`}
 document.addEventListener('submit',e=>{const f=e.target;if(f.id!=='fanf')return;e.preventDefault();const d=new FormData(f),name=String(d.get('name')||'').trim().slice(0,60),phone=String(d.get('phone')||'').trim().slice(0,20),msg=String(d.get('msg')||'').trim().slice(0,1000),kind=FT[d.get('kind')]?d.get('kind'):'question';
  if(!name)return void toast('Add your name.');if(!msg)return void toast('Write your message.');
  if(sharedDb()){const r=S.db.collection('feedback').doc();W(r.path,()=>r.set({name,phone,kind,msg,status:'new',at:Date.now()}),'Message not sent').then(ok=>{if(ok){f.reset();toast('Sent. Thank you!')}});return}
@@ -560,18 +564,36 @@ function commentsBlock(where){if(!sharedDb())return `<div class="sec"><h2>Commen
 document.addEventListener('submit',e=>{const f=e.target;if(!f.classList||!f.classList.contains('cmf'))return;e.preventDefault();if(!sharedDb())return;const d=new FormData(f),name=String(d.get('name')||'').trim().slice(0,40),text=String(d.get('text')||'').trim().slice(0,500);if(!name)return void toast('Add your name.');if(!text)return void toast('Write a comment.');const last=Number(localStorage.getItem('mml-lastpost')||0);if(Date.now()-last<15000)return void toast('Please wait a few seconds before posting again.');try{localStorage.setItem('mml-lastpost',String(Date.now()));if(f.dataset.where==='chat')localStorage.setItem('mml-chatname',name)}catch(x){}const r=S.db.collection('comments').doc();W(r.path,()=>r.set({where:f.dataset.where||'',name,text,at:Date.now()}),'Comment not posted').then(ok=>{if(ok){toast('Comment posted');const a=document.activeElement;if(a&&a.blur)a.blur();f.reset();render()}})});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-delcm]');if(!b||!$('#view').contains(b))return;if(!await ask('Delete this comment?','It will be removed for everyone.','Delete'))return;const id=b.dataset.delcm;W('comments/'+id,()=>S.db.doc('comments/'+id).delete(),'Not deleted')});
 /* ---------- fans' chat ---------- */
-function vChat(){need('comments');const head=`<div class="pghead"><h1>Fans\u2019 <i>chat</i></h1><p>Talk about the tournament with other fans. Keep it friendly: the committee can remove messages.</p></div>`;
+function vChat(){need('comments');const head=`<div class="pghead"><h1>Fans\u2019 <i>chat</i></h1><p>Talk about the tournament with other fans. Keep it friendly: the committee can remove messages.</p></div>${fansWa()?`<div class="wabar">${waBtn(fansWa(),'Join the fans\u2019 WhatsApp group')}</div>`:''}`;
  if(!sharedDb())return head+`<div class="sec"><p class="hint">The chat opens once the app\u2019s shared database is switched on, so everyone sees the same messages.</p></div>`;
  const L=Object.values(S.comments).filter(c=>c.where==='chat'&&String(c.text||'').trim()).sort((a,b)=>(a.at||0)-(b.at||0)).slice(-200),adm=canW(),me=localStorage.getItem('mml-chatname')||'';
  return head+`<div class="chat" id="chatbox">${L.length?L.map(c=>`<div class="cb ${c.name===me?'me':''}"><small>${esc(c.name||'Fan')} \u00b7 ${new Date(c.at||0).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small><p>${esc(c.text)}</p>${adm?`<button class="link" type="button" data-delcm="${esc(c.id)}">Delete</button>`:''}</div>`).join(''):'<p class="hint">No messages yet. Start the conversation.</p>'}</div>
  <form class="card cmf chatf" data-where="chat" autocomplete="off"><input name="name" maxlength="40" placeholder="Your name" value="${esc(me)}" aria-label="Your name"><textarea name="text" maxlength="500" rows="2" placeholder="Write a message" aria-label="Message"></textarea><button class="btn pri" type="submit">Send</button></form>`}
 /* ---------- committee chat (committee members only) ---------- */
 const cchatOn=()=>sharedDb()&&S.write===true;
-function vCChat(){const head=`<div class="pghead"><h1>Committee <i>chat</i></h1><p>A private space for committee members. Fans can\u2019t see this page or its messages.</p></div>`;
+/* WhatsApp group buttons */
+const WARE=/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9_-]{10,}$/;
+const fansWa=()=>{const u=String(((S.meta||{}).links||{}).fans||'').trim();return WARE.test(u)?u:''};
+const cmWa=()=>{const u=String((S.admins||{}).waCommittee||'').trim();return cchatOn()&&WARE.test(u)?u:''};
+const WAI='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>';
+const waBtn=(u,label)=>u?`<a class="btn wa" href="${esc(u)}" target="_blank" rel="noopener">${WAI}<span>${esc(label)}</span></a>`:'';
+const ccMine=c=>(S.meEmail&&c.by===S.meEmail)||(!S.meEmail&&c.name===(localStorage.getItem('mml-cname')||''));
+const ccSeen=()=>Number(localStorage.getItem('mml-ccseen')||0);
+function ccUnread(){if(!cchatOn())return 0;const s=ccSeen();return Object.values(S.cchat||{}).filter(c=>(c.at||0)>s&&!ccMine(c)).length}
+function ccMarkSeen(){const mx=Math.max(0,...Object.values(S.cchat||{}).map(c=>c.at||0));if(mx>ccSeen())try{localStorage.setItem('mml-ccseen',String(mx))}catch(x){}}
+const alertsOn=()=>typeof Notification!=='undefined'&&Notification.permission==='granted';
+function vCChat(){const head=`<div class="pghead"><h1>Committee <i>chat</i></h1><p>A private space for committee members. Fans can\u2019t see this page or its messages.</p></div>${cmWa()?`<div class="wabar">${waBtn(cmWa(),'Open the committee WhatsApp group')}</div>`:''}`;
  if(!cchatOn())return head+`<div class="sec"><p class="hint">Only committee members who have signed in can open this chat. Sign in on the Admin page.</p></div>`;
- need('cchat');const L=Object.values(S.cchat||{}).filter(c=>String(c.text||'').trim()).sort((a,b)=>(a.at||0)-(b.at||0)).slice(-300),me=S.meName||localStorage.getItem('mml-cname')||'';
+ need('cchat');setTimeout(ccMarkSeen,0);const L=Object.values(S.cchat||{}).filter(c=>String(c.text||'').trim()).sort((a,b)=>(a.at||0)-(b.at||0)).slice(-300),me=S.meName||localStorage.getItem('mml-cname')||'';
  return head+`<div class="chat" id="chatbox">${L.length?L.map(c=>`<div class="cb ${(S.meEmail&&c.by===S.meEmail)||(!S.meEmail&&c.name===me)?'me':''}"><small>${esc(c.name||'Committee')} \u00b7 ${new Date(c.at||0).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small><p>${esc(c.text)}</p><button class="link" type="button" data-delcc="${esc(c.id)}">Delete</button></div>`).join(''):'<p class="hint">No messages yet. Only committee members can see what you write here.</p>'}</div>
- <form class="card cchf chatf" autocomplete="off"><input name="name" maxlength="40" placeholder="Your name" value="${esc(me)}" aria-label="Your name"><textarea name="text" maxlength="1000" rows="2" placeholder="Message the committee" aria-label="Message"></textarea><button class="btn pri" type="submit">Send</button></form>`}
+ <form class="card cchf chatf" autocomplete="off"><input name="name" maxlength="40" placeholder="Your name" value="${esc(me)}" aria-label="Your name"><textarea name="text" maxlength="1000" rows="2" placeholder="Message the committee" aria-label="Message"></textarea><button class="btn pri" type="submit">Send</button></form>
+ ${typeof Notification!=='undefined'&&!alertsOn()?`<div class="card" style="margin-top:12px"><p class="hint" style="margin-top:0">Turn on alerts so this phone shows a notice when a committee member writes here while the app is open.</p><div class="adds"><button class="btn" type="button" data-ccalerts>Turn on alerts</button></div></div>`:''}`}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-ccalerts]'))return;try{Notification.requestPermission().then(p=>{toast(p==='granted'?'Alerts are on for this phone':'Alerts stay off. You can allow them in the browser’s site settings.');render()})}catch(x){}});
+function ccAlert(c){const who=c.name||'A committee member',txt=String(c.text||'').slice(0,120);
+ if(navigator.vibrate)try{navigator.vibrate([120,60,120])}catch(x){}
+ if(document.visibilityState==='visible'&&route()!=='cchat')toast('Committee chat: '+who+' wrote a message','Open',()=>{location.hash='cchat'});
+ if(document.visibilityState!=='visible'&&alertsOn()){const opt={body:who+': '+txt,tag:'mml-cchat',renotify:true,icon:'icon-192.png',badge:'icon-192.png'};
+  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>{if(r)r.showNotification('Committee chat',opt);else new Notification('Committee chat',opt)}).catch(()=>{});else try{new Notification('Committee chat',opt)}catch(x){}}}
 document.addEventListener('submit',e=>{const f=e.target;if(!f.classList||!f.classList.contains('cchf'))return;e.preventDefault();if(!cchatOn())return;const d=new FormData(f),name=String(d.get('name')||'').trim().slice(0,40),text=String(d.get('text')||'').trim().slice(0,1000);if(!name)return void toast('Add your name.');if(!text)return void toast('Write a message.');try{localStorage.setItem('mml-cname',name)}catch(x){}const r=S.db.collection('cchat').doc();W(r.path,()=>r.set({name,text,at:Date.now(),by:S.meEmail||''}),'Message not sent').then(ok=>{if(ok){const a=document.activeElement;if(a&&a.blur)a.blur();f.reset();render();const b=$('#chatbox');if(b)b.scrollTop=b.scrollHeight}})});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-delcc]');if(!b||!$('#view').contains(b))return;if(!await ask('Delete this message?','It will be removed for every committee member.','Delete'))return;const id=b.dataset.delcc;W('cchat/'+id,()=>S.db.doc('cchat/'+id).delete(),'Not deleted')});
 /* ---------- gallery ---------- */
@@ -1079,6 +1101,15 @@ function tick(){
 }
 setInterval(tick,1000);
 
+/* ---------- always open the newest version ---------- */
+function checkUpdate(){if(!/^https?:$/.test(location.protocol)||BUILD.startsWith('__'))return;
+ fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.build||j.build===BUILD)return;
+  let n={};try{n=JSON.parse(sessionStorage.getItem('mml-upd')||'{}')}catch(x){}if(n[j.build])return;
+  const a=document.activeElement;if((a&&a.matches&&a.matches('input,textarea,select'))||!$('#sheet').hidden){S.updLater=true;return}
+  n[j.build]=1;try{sessionStorage.setItem('mml-upd',JSON.stringify(n))}catch(x){}location.reload()}).catch(()=>{})}
+let lastChk=0;const maybeCheck=()=>{if(Date.now()-lastChk>20000){lastChk=Date.now();checkUpdate()}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')maybeCheck()});
+window.addEventListener('focus',maybeCheck);setTimeout(maybeCheck,2000);setInterval(()=>{if(S.updLater){S.updLater=false;lastChk=0;maybeCheck()}},15000);
 /* ---------- committee sign in ---------- */
 const inApp=()=>/WhatsApp|FBAN|FBAV|Instagram|; wv\)/i.test(navigator.userAgent||'');
 const isOwner=()=>!!(S.admins&&S.meEmail&&S.admins.owner===S.meEmail);
@@ -1095,7 +1126,9 @@ function acctCard(){
  const em=(S.admins&&S.admins.emails)||[];
  return `<div class="sec"><h2>Committee sign in <small>Signed in</small></h2><div class="card"><p class="hint" style="margin-top:0">Signed in as ${who}. You can log matches, change the app and use the Committee chat.</p><div class="adds"><button class="btn" type="button" data-gout>Sign out</button></div>
  ${isOwner()?`<h3 style="margin:16px 0 6px">Committee Google accounts <small>${em.length}</small></h3><p class="hint">Only these Google accounts can change the app and read the Committee chat.</p><div class="rowl">${em.map(e=>`<div class="mrow" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="word-break:break-all">${esc(e)}${e===S.admins.owner?' <small>(owner)</small>':''}</span>${e===S.admins.owner?'':`<button class="btn sm dan" type="button" data-delad="${esc(e)}">Remove</button>`}</div>`).join('')}</div>
- <form id="adf" class="adds" autocomplete="off" style="flex-wrap:wrap"><input name="email" type="email" inputmode="email" maxlength="100" placeholder="name@gmail.com" aria-label="Gmail address to add" style="flex:1 1 200px"><button class="btn pri" type="submit">Add</button></form>`:''}
+ <form id="adf" class="adds" autocomplete="off" style="flex-wrap:wrap"><input name="email" type="email" inputmode="email" maxlength="100" placeholder="name@gmail.com" aria-label="Gmail address to add" style="flex:1 1 200px"><button class="btn pri" type="submit">Add</button></form>
+ <h3 style="margin:16px 0 6px">WhatsApp group links</h3><p class="hint">In WhatsApp, open the group, tap its name, then Invite via link, and copy the link. Paste it here. Fans see a button for the fans’ group. Only committee members see the committee group’s button, and its link is kept where fans can’t read it.</p>
+ <form id="waf" autocomplete="off"><label class="f">Fans’ group link<input name="fans" inputmode="url" maxlength="120" placeholder="https://chat.whatsapp.com/…" value="${esc(((S.meta||{}).links||{}).fans||'')}"></label><label class="f">Committee group link<input name="cm" inputmode="url" maxlength="120" placeholder="https://chat.whatsapp.com/…" value="${esc((S.admins||{}).waCommittee||'')}"></label><div class="adds"><button class="btn pri" type="submit">Save links</button></div></form>`:''}
  </div></div>`;
 }
 document.addEventListener('click',async e=>{
@@ -1103,13 +1136,20 @@ document.addEventListener('click',async e=>{
  if(e.target.closest('[data-gout]')){if(window.__gout)window.__gout();return}
  const b=e.target.closest('[data-delad]');if(!b||!$('#view').contains(b)||!isOwner())return;const em=b.dataset.delad;
  if(!await ask('Remove this account?',`${em} will no longer be able to change the app or read the Committee chat.`,'Remove'))return;
- const list=(S.admins.emails||[]).filter(x=>x!==em);W('admins/list',()=>S.db.doc('admins/list').set({owner:S.admins.owner,emails:list}),'Not removed').then(ok=>ok&&toast(em+' removed'))});
+ const list=(S.admins.emails||[]).filter(x=>x!==em);W('admins/list',()=>S.db.doc('admins/list').set({...S.admins,emails:list}),'Not removed').then(ok=>ok&&toast(em+' removed'))});
+document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='waf')return;e.preventDefault();if(!isOwner())return;
+ const d=new FormData(f),fans=String(d.get('fans')||'').trim(),cm=String(d.get('cm')||'').trim();
+ for(const u of [fans,cm])if(u&&!WARE.test(u))return void toast('Paste a WhatsApp group invite link. It starts with https://chat.whatsapp.com/');
+ const a=document.activeElement;if(a&&a.blur)a.blur();
+ const ok1=await W('meta/links',()=>S.db.doc('meta/links').set({fans}),'Fans’ link not saved');
+ const ok2=await W('admins/list',()=>S.db.doc('admins/list').set({...S.admins,waCommittee:cm}),'Committee link not saved');
+ if(ok1&&ok2)toast('WhatsApp links saved');render()});
 document.addEventListener('submit',e=>{const f=e.target;if(f.id!=='elf')return;e.preventDefault();const em=String(new FormData(f).get('email')||'').trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return void toast('Type your full email address, such as name@gmail.com');if(window.__elink)window.__elink(em)});
 document.addEventListener('submit',e=>{const f=e.target;if(f.id!=='adf')return;e.preventDefault();if(!isOwner())return;
  const em=String(new FormData(f).get('email')||'').trim().toLowerCase();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return void toast('Type a full email address, such as name@gmail.com');
  const list=S.admins.emails||[];if(list.includes(em))return void toast(em+' is already on the list.');
- W('admins/list',()=>S.db.doc('admins/list').set({owner:S.admins.owner,emails:[...list,em]}),'Not added').then(ok=>{if(ok){toast(em+' added');const a=document.activeElement;if(a&&a.blur)a.blur();f.reset();render()}})});
+ W('admins/list',()=>S.db.doc('admins/list').set({...S.admins,emails:[...list,em]}),'Not added').then(ok=>{if(ok){toast(em+' added');const a=document.activeElement;if(a&&a.blur)a.blur();f.reset();render()}})});
 function webDump(){const ob=o=>{const r={};for(const[k,v]of Object.entries(o||{})){const c={...v};delete c.id;r[k]=c}return r};const ev={};for(const x of S.events){const c={...x};delete c.id;ev[x.id]=c}
  return {app:'mamolema-live',format:1,exportedAt:new Date().toISOString(),teams:ob(S.teams),matches:ob(S.matches),events:ev,meta:ob(S.meta),committee:ob(S.committee),suspensions:ob(S.susp),players:ob(S.players),officials:ob(S.officials),docs:ob(S.docs),gallery:ob(S.gallery)}}
 
@@ -1185,7 +1225,9 @@ render();
  LAZY.players=()=>db.collection('players').onSnapshot(s=>{S.players=objOf(s);sched()},()=>{});
  /* committee-only lists start after sign in and stop at sign out */
  const UNS={};
- const priv=(k)=>()=>{if(S.write!==true){STARTED.delete(k);return}if(UNS[k])UNS[k]();UNS[k]=db.collection(k).onSnapshot(s=>{S[k]=objOf(s);sched()},()=>{STARTED.delete(k)})};
+ const priv=(k)=>()=>{if(S.write!==true){STARTED.delete(k);return}if(UNS[k])UNS[k]();let first=true;UNS[k]=db.collection(k).onSnapshot(s=>{const prev=S[k]||{};S[k]=objOf(s);
+   if(k==='cchat'&&!first)for(const ch of s.docChanges())if(ch.type==='added'&&!prev[ch.doc.id]){const c=ch.doc.data();if(!ccMine(c)&&(c.at||0)>ccSeen())ccAlert(c)}
+   first=false;if(k==='cchat'&&route()==='cchat'&&document.visibilityState==='visible')ccMarkSeen();sched()},()=>{STARTED.delete(k)})};
  LAZY.feedback=priv('feedback');LAZY.cchat=priv('cchat');
  const stopPriv=()=>{for(const k of Object.keys(UNS)){try{UNS[k]()}catch(x){}delete UNS[k];STARTED.delete(k)}S.feedback={};S.cchat={}};
  for(const k of NEED)need(k);
@@ -1264,7 +1306,7 @@ render();
   if(d&&d.exists&&(d.data().emails||[]).includes(S.meEmail)){
    S.write=true;S.admins=d.data();
    adUnsub=ref.onSnapshot(x=>{S.admins=x.exists?x.data():null;const still=!!(S.admins&&(S.admins.emails||[]).includes(S.meEmail));if(!still&&S.write===true){S.write=false;stopPriv();toast('This account was taken off the committee list.')}sync();render()},()=>{});
-   toast('Signed in as a committee member');maybeSeed();setTimeout(applyPatches,2500);
+   toast('Signed in as a committee member');maybeSeed();need('cchat');setTimeout(applyPatches,2500);
   }
   sync();render();
  });
