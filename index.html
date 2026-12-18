@@ -1201,6 +1201,21 @@ render();
   for(const[k,v]of Object.entries(SEED.matches))b.set(db.doc('matches/'+k),v);
   if(S.empty.committee)for(const[k,v]of Object.entries(SEED.committee))b.set(db.doc('committee/'+k),v);
   b.commit().then(()=>toast('Teams, fixtures and committee are now in the shared database')).catch(()=>{seeding=false})}
+ /* one-off updates the committee asked for, applied once by the first committee phone */
+ const PATCHES=[{id:'cm-2026-12-18',add:[['Tsogo Mooketsi','committee/tsogo-mooketsi.jpg'],['Kitso Dithebele','committee/kitso-dithebele.jpg']],photo:[['Koketso Marumo','committee/koketso-marumo.jpg']]}];
+ const toData=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)}));
+ let patching=false;
+ async function applyPatches(){
+  if(patching||S.write!==true)return;patching=true;
+  try{
+   const ap=await db.doc('meta/applied').get(),done=(ap.exists&&ap.data().ids)||[];
+   for(const P of PATCHES){if(done.includes(P.id))continue;
+    const cs=await db.collection('committee').get();if(cs.empty)return;
+    const byName={};let mx=0;cs.docs.forEach(d=>{const v=d.data();byName[String(v.name||'').trim().toLowerCase()]={id:d.id,...v};mx=Math.max(mx,Number(v.order)||0)});
+    for(const[n,u]of P.add){if(byName[n.toLowerCase()])continue;const photo=await toData(u);mx++;await db.doc('committee/c'+Date.now().toString(36)+mx).set({role:'Role to be confirmed',name:n,phone:'',photo,order:mx})}
+    for(const[n,u]of P.photo){const m=byName[n.toLowerCase()];if(!m||m.photo)continue;await db.doc('committee/'+m.id).update({photo:await toData(u)})}
+    done.push(P.id);await db.doc('meta/applied').set({ids:done});toast('Committee photos and members updated')}
+  }catch(x){}finally{patching=false}}
  /* Google sign in for committee members */
  const gp=new firebase.auth.GoogleAuthProvider();gp.setCustomParameters({prompt:'select_account'});
  const errText=e=>{const c=(e&&e.code)||'';const m={
@@ -1247,7 +1262,7 @@ render();
   if(d&&d.exists&&(d.data().emails||[]).includes(S.meEmail)){
    S.write=true;S.admins=d.data();
    adUnsub=ref.onSnapshot(x=>{S.admins=x.exists?x.data():null;const still=!!(S.admins&&(S.admins.emails||[]).includes(S.meEmail));if(!still&&S.write===true){S.write=false;stopPriv();toast('This account was taken off the committee list.')}sync();render()},()=>{});
-   toast('Signed in as a committee member');maybeSeed();
+   toast('Signed in as a committee member');maybeSeed();setTimeout(applyPatches,2500);
   }
   sync();render();
  });
