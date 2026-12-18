@@ -1202,7 +1202,7 @@ render();
   if(S.empty.committee)for(const[k,v]of Object.entries(SEED.committee))b.set(db.doc('committee/'+k),v);
   b.commit().then(()=>toast('Teams, fixtures and committee are now in the shared database')).catch(()=>{seeding=false})}
  /* one-off updates the committee asked for, applied once by the first committee phone */
- const PATCHES=[{id:'cm-2026-12-18',add:[['Kitso Dithebele','committee/kitso-dithebele.jpg']],photo:[['Koketso Marumo','committee/koketso-marumo.jpg']]},{id:'cm-2026-12-18b',add:[],photo:[['Peo Masilo','committee/peo-masilo.jpg']]},{id:'cm-2026-12-18c',add:[],del:['Tsogo Mooketsi'],rename:[['Motlamedi Mooketsi','Motlamedi (Tsogo) Mooketsi']],photo:[['Motlamedi Mooketsi','committee/tsogo-mooketsi.jpg']]},{id:'cm-2026-12-18d',add:[],photo:[['Kabelo Tshekiso','committee/kabelo-tshekiso.jpg'],['Otsogile Semadi','committee/otsogile-semadi.jpg']]}];
+ const PATCHES=[{id:'cm-2026-12-18',add:[['Kitso Dithebele','committee/kitso-dithebele.jpg']],photo:[['Koketso Marumo','committee/koketso-marumo.jpg']]},{id:'cm-2026-12-18b',add:[],photo:[['Peo Masilo','committee/peo-masilo.jpg']]},{id:'cm-2026-12-18c',add:[],del:['Tsogo Mooketsi'],rename:[['Motlamedi Mooketsi','Tsogo Mooketsi']],photo:[['Motlamedi Mooketsi','committee/tsogo-mooketsi.jpg']]},{id:'cm-2026-12-18d',add:[],photo:[['Kabelo Tshekiso','committee/kabelo-tshekiso.jpg'],['Otsogile Semadi','committee/otsogile-semadi.jpg']]},{id:'cm-2026-12-18e',add:[],photo:[],rename:[['Motlamedi (Tsogo) Mooketsi','Tsogo Mooketsi']]}];
  const toData=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)}));
  let patching=false;
  async function applyPatches(){
