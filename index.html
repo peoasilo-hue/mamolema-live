@@ -1202,7 +1202,7 @@ render();
   if(S.empty.committee)for(const[k,v]of Object.entries(SEED.committee))b.set(db.doc('committee/'+k),v);
   b.commit().then(()=>toast('Teams, fixtures and committee are now in the shared database')).catch(()=>{seeding=false})}
  /* one-off updates the committee asked for, applied once by the first committee phone */
- const PATCHES=[{id:'cm-2026-12-18',add:[['Tsogo Mooketsi','committee/tsogo-mooketsi.jpg'],['Kitso Dithebele','committee/kitso-dithebele.jpg']],photo:[['Koketso Marumo','committee/koketso-marumo.jpg']]}];
+ const PATCHES=[{id:'cm-2026-12-18',add:[['Tsogo Mooketsi','committee/tsogo-mooketsi.jpg'],['Kitso Dithebele','committee/kitso-dithebele.jpg']],photo:[['Koketso Marumo','committee/koketso-marumo.jpg']]},{id:'cm-2026-12-18b',add:[],photo:[['Peo Masilo','committee/peo-masilo.jpg']]}];
  const toData=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)}));
  let patching=false;
  async function applyPatches(){
