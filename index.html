@@ -388,7 +388,7 @@ td.pts{font-size:var(--fs-2xl)}
 /* ---------- shared live database ---------- */
 const SEED={"teams":{"magothong":{"color":"#2FD066","crest":"magothong","name":"Magothong","order":4,"short":"Magothong"},"mathasela":{"color":"#FF4A3D","crest":"mathasela","name":"Mathasela","order":2,"short":"Mathasela"},"mathathai":{"color":"#9BEF45","crest":"mathathai","name":"Mathathai","order":5,"short":"Mathathai"},"mogobewamanong":{"color":"#DCE6F2","crest":"mogobewamanong","name":"Mogobewamanong","order":1,"short":"Mogobe"},"mountain":{"color":"#4A9BFF","crest":"mountain","name":"Mountain","order":3,"short":"Mountain"}},"matches":{"m01":{"away":"mathasela","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-23","home":"mogobewamanong","stage":"group","time":"14:00","venue":""},"m02":{"away":"magothong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-23","home":"mountain","stage":"group","time":"16:00","venue":""},"m03":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-24","home":"mountain","stage":"group","time":"14:00","venue":""},"m04":{"away":"mogobewamanong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-24","home":"magothong","stage":"group","time":"16:00","venue":""},"m05":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-27","home":"mathasela","stage":"group","time":"16:00","venue":""},"m06":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-28","home":"mogobewamanong","stage":"group","time":"14:00","venue":""},"m07":{"away":"mountain","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-28","home":"mathasela","stage":"group","time":"16:00","venue":""},"m08":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-29","home":"magothong","stage":"group","time":"14:00","venue":""},"m09":{"away":"mountain","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-29","home":"mogobewamanong","stage":"group","time":"16:00","venue":""},"m10":{"away":"magothong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-30","home":"mathasela","stage":"group","time":"16:00","venue":""},"m11":{"away":"","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-31","home":"","stage":"third","time":"08:00","venue":""},"m12":{"away":"","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-31","home":"","stage":"final","time":"10:00","venue":"Agosi Grounds"}},"committee":{"c1":{"role":"Role to be confirmed","name":"Kabelo Tshekiso","phone":"","photo":"","order":1},"c2":{"role":"Role to be confirmed","name":"Otsogile Semadi","phone":"","photo":"","order":2},"c3":{"role":"Role to be confirmed","name":"Tshenolo Phillip","phone":"","photo":"","order":3},"c4":{"role":"Role to be confirmed","name":"Masilo Mashaba","phone":"","photo":"","order":4},"c5":{"role":"Role to be confirmed","name":"Kealeboga Molotlhanyi","phone":"","photo":"","order":5},"c6":{"role":"Role to be confirmed","name":"Peo Masilo","phone":"","photo":"","order":6},"c7":{"role":"Role to be confirmed","name":"Motlamedi Mooketsi","phone":"","photo":"","order":7},"c8":{"role":"Role to be confirmed","name":"Tshokolo Mmusi","phone":"","photo":"","order":8},"c9":{"role":"Role to be confirmed","name":"Koketso Marumo","phone":"","photo":"","order":9},"c10":{"role":"Role to be confirmed","name":"Letsweletse Stephen","phone":"","photo":"","order":10}},"events":{},"meta":{}};
 const FBCFG={"apiKey": "AIzaSyDpP3xYUYqIWAU2Lvl5FicjGsiNvbgIB9w", "authDomain": "mamolema-live.firebaseapp.com", "projectId": "mamolema-live", "storageBucket": "mamolema-live.firebasestorage.app", "messagingSenderId": "652926051487", "appId": "1:652926051487:web:d61fc740c9b47f58672eaa"};
-const BUILD="24a4b215803d";
+const BUILD="b3052a2219a7";
 const FANS_WA="https://chat.whatsapp.com/G7Bj2LX9cjQLBy7KBKpHCR";
 
 {
@@ -411,7 +411,7 @@ const TL={goal:'Goal',yellow:'Yellow card',red:'Red card',protest:'Protest'};
 const STG={group:'Round robin',third:'Losers Final',final:'Grand Final',ko:'Knockout'};
 const PH={pre:'Not started',h1:'1st half',ht:'Half time',h2:'2nd half',ft:'Full time'};
 const PST={lodged:'Lodged',upheld:'Upheld',dismissed:'Dismissed'};
-const ROUTES=[['home','Home'],['match','Match centre'],['fixtures','Fixtures'],['table','Table'],['stats','Stats'],['squads','Team lists'],['fans','Fans\u2019 corner'],['gallery','Gallery'],['awards','Awards'],['susp','Suspended'],['rules','Rules'],['committee','Committee'],['docs','Documents'],['next','Next year'],['cchat','Committee chat'],['setup','Admin']];
+const ROUTES=[['home','Home'],['match','Match centre'],['fixtures','Fixtures'],['table','Table'],['stats','Stats'],['squads','Team lists'],['reps','Team reps'],['fans','Fans\u2019 corner'],['gallery','Gallery'],['awards','Awards'],['susp','Suspended'],['rules','Rules'],['committee','Committee'],['docs','Documents'],['next','Next year'],['cchat','Committee chat'],['setup','Admin']];
 const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const S={scrollChip:true,db:null,tried:false,teams:{},matches:{},events:[],committee:{},susp:{},players:{},officials:{},docs:{},repoDocs:null,feedback:{},gallery:{},repoGal:null,comments:{},fanchat:{},pubfiles:{},cfiles:{},gphotos:{},gBusy:'',docTab:'fans',cfOk:null,fileBusy:'',fcN:80,fcDraft:'',fcEmo:false,fcSel:null,fcRe:null,fcRen:false,fcPriv:false,sqTeam:null,settings:{},meta:{},sel:null,write:null,got:{},pend:0,slow:false,stale:false,dirty:false,cm:null};
 try{S.sel=localStorage.getItem('mml-sel')}catch(e){}
@@ -523,7 +523,7 @@ function render(){for(const k in TMFB){const t=S.teams[k];if(t&&fbOn(TMFB[k][0])
  else if(S.user&&S.write!==true&&!S.checking&&route()==='setup')note='This Google account isn’t on the committee list, so it can only view.';
  else if(S.stale)note='The saved match data can’t be reached yet, so what you see may be out of date.';
  const loading=!S.tried||(S.db&&!(S.got.t&&S.got.m)&&!S.stale);
- const views={home:vHome,match:vLive,fixtures:vFix,table:vTable,squads:vSquads,stats:vStats,susp:vSusp,next:vNext,awards:vAwards,gallery:vGallery,cchat:vCChat,fans:vFans,committee:vCommittee,docs:vDocs,rules:vRules,setup:vSetup};
+ const views={home:vHome,match:vLive,fixtures:vFix,table:vTable,squads:vSquads,reps:vReps,stats:vStats,susp:vSusp,next:vNext,awards:vAwards,gallery:vGallery,cchat:vCChat,fans:vFans,committee:vCommittee,docs:vDocs,rules:vRules,setup:vSetup};
  const body=loading&&!Object.keys(S.matches).length?`<div class="empty"><h2>Loading</h2><p>Getting the match data…</p></div>`:views[r]();
  if(r==='match')cur()&&(S.cm=cur().id);
  $('#ticker').innerHTML=ticker();
@@ -900,9 +900,10 @@ function sheetBox(id,adm,rm){if(!sharedDb()||!window.firebase)return '';
  return `<div class="card sqs"><h3 style="margin:0 0 6px">Signed team sheet</h3><p class="hint" style="margin:0 0 8px">Only the committee and ${esc(tname(id))}\u2019s rep can see this. The committee checks the typed names against it.</p>
  ${L.map(x=>`<div class="doc fdoc"><span class="dic" aria-hidden="true">${ficon(x.type)}</span><div><b>${esc(x.name)}</b><small>${new Date(x.at||0).toLocaleDateString('en-GB',{day:'numeric',month:'short'})} \u00b7 ${fsize(x['size']||0)}</small></div><div class="dacts"><button class="btn sm" type="button" data-shopen="${esc(x.id)}">${S.shBusy===x.id?'Opening\u2026':'Open'}</button>${adm||(rm&&x.by===S.meEmail)?`<button class="btn sm dan" type="button" data-shdel="${esc(x.id)}">Remove</button>`:''}</div></div>`).join('')||'<p class="hint">No team sheet attached yet.</p>'}
  <form class="shf" data-team="${esc(id)}"><label class="f">Photo or PDF of the signed team sheet<input type="file" name="file" accept="image/*,application/pdf"></label><div class="adds"><button class="btn" type="submit" ${S.shBusy&&S.shBusy.startsWith('up:')?'disabled':''}>${S.shBusy&&S.shBusy.startsWith('up:')?esc(S.shBusy.slice(3)):'Attach team sheet'}</button></div><p class="hint" style="margin:6px 0 0">Photos are made smaller so they fit the free plan. PDFs can be up to 3 MB.</p></form></div>`}
-function vSquads(){need('players');
+function vSquads(only){need('players');
  const tms=Object.values(S.teams).sort((a,b)=>(a.order??99)-(b.order??99)||String(a.name).localeCompare(String(b.name)));
  if(!tms.length)return emptyFix();
+ if(only&&T(only))S.sqTeam=only;
  if(!T(S.sqTeam))S.sqTeam=(S.rep&&T(S.rep.team))?S.rep.team:tms[0].id;
  const id=S.sqTeam,L=squad(id),adm=canW(),rm=!adm&&!!S.rep&&S.rep.team===id,todo=L.filter(p=>!isVer(p)),done=L.filter(isVer),y=tyear();
  const allTodo=tms.map(t=>[t,squad(t.id).filter(p=>!isVer(p)).length]).filter(x=>x[1]);
@@ -916,10 +917,10 @@ const vtag=p=>isVer(p)?`<small class="vok">\u2713 Verified ${esc(p.vy)}${p.vby?'
   :`<div class="sqr ${isVer(p)?'':'new'}"><b class="sqn">${hasNum(p)?esc(p.num):'\u2013'}</b><span>${esc(p.name)}<br>${vtag(p)}${nrtag(p)}</span><small>${p.pos?esc(POS[p.pos]||p.pos):''}</small></div>`;
  const add=adm||rm?`<form class="card sqf" data-team="${esc(id)}" autocomplete="off"><h3 style="margin:0 0 8px">Add a player to ${esc(tname(id))}</h3><div class="sqr ed"><input name="num" inputmode="numeric" maxlength="3" placeholder="No." aria-label="Shirt number"><input name="name" maxlength="60" placeholder="Player name" aria-label="Player name"><select name="pos" aria-label="Position">${Object.entries(POS).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select><button class="btn pri sm" type="submit">Add</button></div><label class="nrchk"><input type="checkbox" name="nr"> New registration</label><p class="hint" style="margin:6px 0 0">New players start as \u201cTo be checked\u201d until the committee verifies them.</p></form>
  <form class="card sqp" data-team="${esc(id)}" autocomplete="off"><h3 style="margin:0 0 8px">Paste a list of names</h3><label class="f">One player per line<textarea name="list" rows="6" maxlength="4000" placeholder="Kago Makubati&#10;Thato Koka"></textarea></label><div class="sqr ed" style="grid-template-columns:minmax(0,1fr) auto"><select name="pos" aria-label="Position for these players">${Object.entries(POS).map(([v,l])=>`<option value="${v}">${v?l:'Position (optional)'}</option>`).join('')}</select><button class="btn pri sm" type="submit" ${S.plBusy?'disabled':''}>${S.plBusy?esc(S.plBusy):'Add these players'}</button></div><label class="nrchk"><input type="checkbox" name="nr"> All new registrations</label><p class="hint" style="margin:6px 0 0">Names already on the list are skipped. You can set each player\u2019s position after adding.</p></form>${sheetBox(id,adm,rm)}`:'';
- return `<div class="pghead"><h1>Team <i>lists</i></h1><p>The players each team has handed in. Players stay on the list every year, and once the committee verifies a player they stay verified, so each year only new players need checking.</p></div>
+ return `${only?'':`<div class="pghead"><h1>Team <i>lists</i></h1><p>The players each team has handed in. Players stay on the list every year, and once the committee verifies a player they stay verified, so each year only new players need checking.</p></div>
  ${allTodo.length?`<div class="note sus"><b>Still to be checked:</b> ${allTodo.map(([t,n])=>`${esc(short(t.id))} ${n}`).join(', ')}.</div>`:''}
- ${tabs}
- ${S.rep&&!adm?`<div class="note" style="margin-top:12px">You\u2019re the team rep for <b>${esc(tname(S.rep.team))}</b>. Add your players below. They show as \u201cTo be checked\u201d until the committee verifies them.</div>`:''}
+ ${tabs}`}
+ ${S.rep&&!adm&&!only?`<div class="note" style="margin-top:12px">You\u2019re the team rep for <b>${esc(tname(S.rep.team))}</b>. Add your players below. They show as \u201cTo be checked\u201d until the committee verifies them.</div>`:''}
  <div class="sec"><h2>${crest(id,26)} ${esc(tname(id))} <small>${L.length} ${L.length===1?'player':'players'}${L.length?`, ${done.length} verified`:''}</small></h2>${repNames(id).length?`<p class="hint" style="margin:-4px 0 10px">Team rep: ${repNames(id).map(esc).join(', ')}</p>`:''}
  ${!L.length?`<p class="hint">${esc(tname(id))} hasn\u2019t handed in its team list yet.</p>`:''}
  ${todo.length?`<h3 class="sqh">To be checked <small>${todo.length}</small></h3><div class="rowl sql">${todo.map(row).join('')}</div>`:''}
@@ -1211,12 +1212,12 @@ function vStats(){
 }
 
 function repsAdmin(ts){
- if(S.rep&&!canW())return `<div class="sec"><h2>Team rep</h2><div class="card"><p style="margin:0 0 10px">You\u2019re signed in as the team rep for <b>${esc(tname(S.rep.team))}</b>. Add your team\u2019s players and attach the signed team sheet on Team lists. Players show as \u201cTo be checked\u201d until the committee verifies them.</p><button class="btn pri" type="button" data-go="squads">Open Team lists</button></div></div>`;
+ if(S.rep&&!canW())return `<div class="sec"><h2>Team rep</h2><div class="card"><p style="margin:0 0 10px">You\u2019re signed in as the team rep for <b>${esc(tname(S.rep.team))}</b>. Add your team\u2019s players and attach the signed team sheet on the Team reps tab. Players show as \u201cTo be checked\u201d until the committee verifies them.</p><button class="btn pri" type="button" data-go="reps">Open Team reps</button></div></div>`;
  if(!canW()||!sharedDb()||!window.firebase)return '';
  if(S.repsOk==null&&window.repsCheck)repsCheck();
  if(S.repsOk!==true)return `<div class="sec"><h2>Team reps</h2><div class="card"><p class="hint" style="margin:0">${S.repsOk===false?'Team reps can be added once the updated security rules are published in Firebase. That keeps reps\u2019 Gmail addresses private and lets each rep change only their own team.':'Checking the security rules\u2026'}</p></div></div>`;
  need('reps');const R2=Object.values(S.reps||{}).filter(r=>r&&r.email).sort((a,b)=>tname(a.team).localeCompare(tname(b.team))||String(a.name).localeCompare(String(b.name)));
- return `<div class="sec"><h2>Team reps <small>${R2.length}</small></h2><div class="card"><p class="hint" style="margin:0 0 8px">A team rep signs in on this Admin page with the Gmail you enter here. They can add, fix and remove their own team\u2019s unchecked players and attach the signed team sheet. They can\u2019t touch other teams or verified players.</p>
+ return `<div class="sec"><h2>Team reps <small>${R2.length}</small></h2><div class="card"><p class="hint" style="margin:0 0 8px">A team rep signs in on the Team reps tab with the Gmail you enter here. They can add, fix and remove their own team\u2019s unchecked players and attach the signed team sheet. They can\u2019t touch other teams or verified players.</p>
  ${R2.map(r=>`<div class="repl"><div><b>${esc(r.name)}</b><small>${esc(tname(r.team))} \u00b7 ${esc(r.email)}</small></div><button class="btn sm dan" type="button" data-delrep="${esc(r.email)}">Remove</button></div>`).join('')||'<p class="hint">No team reps yet.</p>'}
  <form id="repf" autocomplete="off" style="margin-top:10px"><label class="f">Rep\u2019s name<input name="name" maxlength="60" placeholder="e.g. Kago Makubati"></label><label class="f">Gmail they sign in with<input name="email" type="email" maxlength="100" inputmode="email" placeholder="name@gmail.com"></label><label class="f">Team<select name="team"><option value="">Pick the team</option>${ts.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('')}</select></label><div class="adds"><button class="btn pri" type="submit">Add team rep</button></div></form></div></div>`}
 const repTeamNames=(team,skip,add)=>{const L=Object.values(S.reps||{}).filter(r=>r&&r.team===team&&r.email!==skip).map(r=>r.name);if(add)L.push(add);return [...new Set(L.map(x=>String(x).trim()).filter(Boolean))]};
@@ -1227,6 +1228,15 @@ document.addEventListener('submit',e=>{const f=e.target;if(f.id!=='repf')return;
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-delrep]');if(!b||!$('#view').contains(b))return;const em=b.dataset.delrep,r=(S.reps||{})[em];if(!r)return;
  if(!await ask('Remove this team rep?',`${r.name} will no longer be able to change the ${tname(r.team)} team list.`,'Remove'))return;
  W('reps/'+em,async()=>{await S.db.doc('reps/'+em).delete();if(T(r.team))await S.db.doc('teams/'+r.team).update({reps:repTeamNames(r.team,em)})},'Not removed').then(k=>{if(k)toast(r.name+' removed as team rep')})});
+function vReps(){
+ const head=`<div class="pghead"><h1>Team <i>reps</i></h1><p>Each team\u2019s rep hands in the team list here: the players\u2019 names and a photo or PDF of the signed team sheet. The committee checks every name.</p></div>`;
+ if(!sharedDb()||!window.firebase)return head+`<div class="sec"><p class="hint">Team reps sign in on the live app to hand in their team list.</p></div>`;
+ if(!S.authReady)return head+`<div class="sec"><div class="card"><p class="hint" style="margin:0">Checking your sign in\u2026</p></div></div>`;
+ if(S.rep&&!canW())return head+`<div class="note" style="margin-top:12px">You\u2019re signed in as the team rep for <b>${esc(tname(S.rep.team))}</b>. Add your players below, or paste the whole list. Everything you add shows as \u201cTo be checked\u201d until the committee verifies it.</div>${vSquads(S.rep.team)}<div class="adds" style="margin-top:12px"><button class="btn" type="button" data-gout>Sign out</button></div>`;
+ if(canW()){if(S.repsOk==null&&window.repsCheck)repsCheck();if(S.repsOk===true)need('reps');const R2=Object.values(S.reps||{}).filter(r=>r&&r.email);
+  return head+`<div class="sec"><div class="card"><p style="margin:0 0 10px">You\u2019re signed in as a committee member. You add and remove team reps on Admin, and you check each team\u2019s names and signed sheet on Team lists.</p>${R2.length?`<div class="rowl" style="margin-bottom:10px">${R2.sort((a,b)=>tname(a.team).localeCompare(tname(b.team))).map(r=>`<div class="repl"><div><b>${esc(r.name)}</b><small>${esc(tname(r.team))}</small></div></div>`).join('')}</div>`:''}<div class="adds"><button class="btn pri" type="button" data-go="setup">Manage team reps</button><button class="btn" type="button" data-go="squads">Check team lists</button></div></div></div>`}
+ if(S.user)return head+`<div class="sec"><div class="card"><p style="margin:0 0 10px">Signed in as <b>${esc(S.meEmail)}</b>, but this Gmail isn\u2019t set up as a team rep. Ask the committee to add it as your team\u2019s rep, then open this tab again.</p><div class="adds"><button class="btn" type="button" data-gout>Sign out</button></div></div></div>`;
+ return head+`<div class="sec"><div class="card"><p style="margin:0 0 10px">Team reps sign in with the Gmail the committee added for them. Fans don\u2019t need to sign in.</p><div class="adds"><button class="btn pri" type="button" data-gsign>Sign in with Google</button></div>${typeof authErrBox==='function'?authErrBox():''}${typeof linkBox==='function'?`<h3 style="margin:16px 0 6px">Or sign in with an email link</h3><p class="hint">Type the Gmail the committee added for you, and we\u2019ll email you a link that signs you in.</p>${linkBox()}`:''}</div></div>`}
 function vSetup(){need('officials','players');
  const ts=Object.values(S.teams).sort((a,b)=>(a.order??99)-(b.order??99)||String(a.name).localeCompare(String(b.name)));
  const dis=canW()?'':'disabled',cmDis=cmEdit()?'':'disabled';
@@ -1395,6 +1405,7 @@ function seenList(){if(!S.seen)return '<p class="hint">Loading…</p>';const em=
 function acctCard(){
  if(!S.db)return '';
  const u=S.user;
+ if(!u&&!S.authReady)return `<div class="sec"><h2>Committee sign in</h2><div class="card"><p class="hint" style="margin:0">Checking your sign in…</p></div></div>`;
  if(!u)return `<div class="sec"><h2>Committee sign in</h2><div class="card"><p class="hint" style="margin-top:0">Committee members sign in with their Google account to log matches and update the app. Fans don’t need to sign in.</p>${inApp()?'<p class="hint"><b>Open this page in Chrome to sign in with Google.</b> Google sign in doesn’t work inside WhatsApp. Tap the three dots at the top, then Open in Chrome. The email link below works anywhere.</p>':''}<div class="adds"><button class="btn pri" type="button" data-gsign>Sign in with Google</button></div>${authErrBox()}
  <h3 style="margin:16px 0 6px">Or sign in with an email link</h3><p class="hint">Works on any phone. Type the Gmail address the committee list has for you, and we’ll email you a link that signs you in.</p>${linkBox()}</div></div>`;
  const who=`<b>${esc(u.displayName||S.meEmail)}</b> (${esc(S.meEmail)})`;
@@ -1494,7 +1505,7 @@ try{(function(){const n=document.getElementById('nav'),L=document.getElementById
  const useSeed=()=>{S.teams=keyed(SEED.teams);S.matches=keyed(SEED.matches);S.committee=keyed(SEED.committee);S.got={t:1,m:1,e:1}};
  if(!(window.firebase&&firebase.firestore&&firebase.auth)){S.tried=true;useSeed();sync();render();return}
  let db,auth;
- try{firebase.initializeApp(FBCFG);db=firebase.firestore();auth=firebase.auth();try{await db.enablePersistence({synchronizeTabs:true})}catch(x){}}
+ try{firebase.initializeApp(FBCFG);db=firebase.firestore();auth=firebase.auth();try{const P=firebase.auth.Auth&&firebase.auth.Auth.Persistence;if(P&&auth.setPersistence)auth.setPersistence(P.LOCAL).catch(()=>{})}catch(x){}try{await db.enablePersistence({synchronizeTabs:true})}catch(x){}}
  catch(x){S.tried=true;useSeed();sync();render();return}
  S.tried=true;S.db=db;S.write=false;S.empty={};sync();
  const fallback=()=>{if(!Object.keys(S.teams).length)S.teams=keyed(SEED.teams);if(!Object.keys(S.matches).length)S.matches=keyed(SEED.matches);if(!Object.keys(S.committee).length)S.committee=keyed(SEED.committee)};
@@ -1607,19 +1618,19 @@ try{(function(){const n=document.getElementById('nav'),L=document.getElementById
   try{await auth.signInWithPopup(gp)}catch(e){showErr(e)}};
  window.__elink=async em=>{S.authErr='';
   const url=location.origin+location.pathname+'?signin=1';
-  try{await auth.sendSignInLinkToEmail(em,{url,handleCodeInApp:true});try{localStorage.setItem('mml-elink',em)}catch(x){}S.linkSent=em;render()}catch(e){showErr(e)}};
+  try{await auth.sendSignInLinkToEmail(em,{url,handleCodeInApp:true});try{localStorage.setItem('mml-elink',em);localStorage.setItem('mml-after',route())}catch(x){}S.linkSent=em;render()}catch(e){showErr(e)}};
  window.__gout=()=>{auth.signOut().then(()=>toast('Signed out'))};
  auth.getRedirectResult().catch(showErr);
  try{if(auth.isSignInWithEmailLink(location.href)){
   let em='';try{em=localStorage.getItem('mml-elink')||''}catch(x){}
   if(!em)em=(window.prompt('To finish signing in, type the email address the link was sent to.')||'').trim().toLowerCase();
   const clean=()=>{try{history.replaceState(null,'',location.pathname+'#setup')}catch(x){}};
-  if(em)auth.signInWithEmailLink(em,location.href).then(()=>{try{localStorage.removeItem('mml-elink')}catch(x){}clean();toast('Signed in')}).catch(e=>{clean();location.hash='setup';showErr(e)});else clean();
+  if(em)auth.signInWithEmailLink(em,location.href).then(()=>{let a='';try{localStorage.removeItem('mml-elink');a=localStorage.getItem('mml-after')||'';localStorage.removeItem('mml-after')}catch(x){}clean();if(/^(setup|reps|squads)$/.test(a))location.hash=a;toast('Signed in')}).catch(e=>{clean();location.hash='setup';showErr(e)});else clean();
  }}catch(x){}
  let adUnsub=null;
  auth.onAuthStateChanged(async u=>{
   if(adUnsub){adUnsub();adUnsub=null}
-  stopPriv();S.repsOk=null;S.user=u||null;S.write=false;if(u){S.authErr='';S.linkSent=''}S.admins=null;S.meEmail=u&&u.email?u.email.toLowerCase():'';S.meName=u?(u.displayName||''):'';
+  S.authReady=true;stopPriv();S.repsOk=null;S.user=u||null;S.write=false;if(u){S.authErr='';S.linkSent=''}S.admins=null;S.meEmail=u&&u.email?u.email.toLowerCase():'';S.meName=u?(u.displayName||''):'';
   if(!u){S.checking=false;sync();render();return}
   S.checking=true;sync();render();
   const ref=db.doc('admins/list');let d=null;
