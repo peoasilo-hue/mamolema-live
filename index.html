@@ -376,6 +376,19 @@ tr.lead td{background:var(--gold-a08)}
 td.pts{font-size:var(--fs-2xl)}
 .board{box-shadow:var(--sh-3),inset 0 0 0 1px var(--gold-a35)}
 .foot{border-top:4px solid var(--gold)}
+.msfx{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;margin:0 0 8px;color:inherit;font:inherit;cursor:pointer}
+.msfx .fxm{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;font-weight:700}.msfx .fxm .r{display:flex;justify-content:flex-end;align-items:center;gap:8px}.msfx .fxm .l{display:flex;align-items:center;gap:8px}
+.msst{align-self:flex-start;font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.08);opacity:.9}.msst.ok{background:rgba(126,217,87,.15);color:#7ED957}.msst.live{background:rgba(247,197,58,.18);color:var(--gold)}.msst.done{background:rgba(126,217,87,.25);color:#7ED957}
+.mshead{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;margin:10px 0 14px;text-align:center}.mshead p{margin:6px 0 0}.msteams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}.msteams>span:not(.msv){display:flex;flex-direction:column;align-items:center;gap:4px}.msteams small{opacity:.7}.msv{font-size:26px;font-weight:800;color:var(--gold)}
+.mscnt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.mscnt span{font-size:13px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.07)}.mscnt .ok{color:#7ED957}.mscnt .bad,.hint.bad{color:#ff8a80}
+.msl{display:flex;flex-direction:column;gap:6px;margin-top:8px}.msr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}.msr.in{border-color:rgba(247,197,58,.45);background:rgba(247,197,58,.06)}
+.msn{width:46px;text-align:center;padding:6px 4px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font:inherit;font-weight:700}
+.msnm{flex:1;min-width:120px;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.msnm small{font-weight:400;font-size:11px;color:#ffb74d}
+.msseg{display:inline-flex;border:1px solid rgba(255,255,255,.2);border-radius:99px;overflow:hidden}.msseg button{background:none;border:0;color:inherit;font:inherit;font-size:13px;padding:6px 12px;cursor:pointer}.msseg button.on{background:var(--gold);color:#071C10;font-weight:700}
+.mstag{font-size:12px;color:var(--gold)}.msio{display:inline-flex;gap:6px}.msio label{display:inline-flex;align-items:center;gap:4px;font-size:12px}.msio input{width:48px;padding:5px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font:inherit}
+.mslog{display:inline-flex;gap:4px}.mslog button{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:inherit;cursor:pointer}.mslog svg{width:18px;height:18px}
+.msb{font-size:11px;padding:1px 7px;border-radius:6px;font-weight:700}.msb.g{background:rgba(126,217,87,.18);color:#7ED957}.msb.y{background:#F7C53A;color:#111}.msb.r{background:#e53935;color:#fff}
+.msoth{margin-top:8px}.msoth summary{cursor:pointer;font-size:13px;opacity:.8;margin-bottom:6px}.msnow{display:flex;gap:6px}.msnow input{flex:1;min-width:0}.msfinal{font-size:16px;margin:0 0 6px}.msfinal b{color:var(--gold);font-size:20px}
 </style>
 </head>
 <body>
@@ -397,7 +410,7 @@ td.pts{font-size:var(--fs-2xl)}
 /* ---------- shared live database ---------- */
 const SEED={"teams":{"magothong":{"color":"#2FD066","crest":"magothong","name":"Magothong","order":4,"short":"Magothong"},"mathasela":{"color":"#FF4A3D","crest":"mathasela","name":"Mathasela","order":2,"short":"Mathasela"},"mathathai":{"color":"#9BEF45","crest":"mathathai","name":"Mathathai","order":5,"short":"Mathathai"},"mogobewamanong":{"color":"#DCE6F2","crest":"mogobewamanong","name":"Mogobewamanong","order":1,"short":"Mogobe"},"mountain":{"color":"#4A9BFF","crest":"mountain","name":"Mountain","order":3,"short":"Mountain"}},"matches":{"m01":{"away":"mathasela","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-23","home":"mogobewamanong","stage":"group","time":"14:00","venue":""},"m02":{"away":"magothong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-23","home":"mountain","stage":"group","time":"16:00","venue":""},"m03":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-24","home":"mountain","stage":"group","time":"14:00","venue":""},"m04":{"away":"mogobewamanong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-24","home":"magothong","stage":"group","time":"16:00","venue":""},"m05":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-27","home":"mathasela","stage":"group","time":"16:00","venue":""},"m06":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-28","home":"mogobewamanong","stage":"group","time":"14:00","venue":""},"m07":{"away":"mountain","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-28","home":"mathasela","stage":"group","time":"16:00","venue":""},"m08":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-29","home":"magothong","stage":"group","time":"14:00","venue":""},"m09":{"away":"mountain","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-29","home":"mogobewamanong","stage":"group","time":"16:00","venue":""},"m10":{"away":"magothong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-30","home":"mathasela","stage":"group","time":"16:00","venue":""},"m11":{"away":"","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-31","home":"","stage":"third","time":"08:00","venue":""},"m12":{"away":"","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-31","home":"","stage":"final","time":"10:00","venue":"Agosi Grounds"}},"committee":{"c1":{"role":"Role to be confirmed","name":"Kabelo Tshekiso","phone":"","photo":"","order":1},"c2":{"role":"Role to be confirmed","name":"Otsogile Semadi","phone":"","photo":"","order":2},"c3":{"role":"Role to be confirmed","name":"Tshenolo Phillip","phone":"","photo":"","order":3},"c4":{"role":"Role to be confirmed","name":"Masilo Mashaba","phone":"","photo":"","order":4},"c5":{"role":"Role to be confirmed","name":"Kealeboga Molotlhanyi","phone":"","photo":"","order":5},"c6":{"role":"Role to be confirmed","name":"Peo Masilo","phone":"","photo":"","order":6},"c7":{"role":"Role to be confirmed","name":"Motlamedi Mooketsi","phone":"","photo":"","order":7},"c8":{"role":"Role to be confirmed","name":"Tshokolo Mmusi","phone":"","photo":"","order":8},"c9":{"role":"Role to be confirmed","name":"Koketso Marumo","phone":"","photo":"","order":9},"c10":{"role":"Role to be confirmed","name":"Letsweletse Stephen","phone":"","photo":"","order":10}},"events":{},"meta":{}};
 const FBCFG={"apiKey": "AIzaSyDpP3xYUYqIWAU2Lvl5FicjGsiNvbgIB9w", "authDomain": "mamolema-live.firebaseapp.com", "projectId": "mamolema-live", "storageBucket": "mamolema-live.firebasestorage.app", "messagingSenderId": "652926051487", "appId": "1:652926051487:web:d61fc740c9b47f58672eaa"};
-const BUILD="c6d87ac85420";
+const BUILD="3241c0f0f95c";
 const FANS_WA="https://chat.whatsapp.com/G7Bj2LX9cjQLBy7KBKpHCR";
 
 {
@@ -420,7 +433,7 @@ const TL={goal:'Goal',yellow:'Yellow card',red:'Red card',protest:'Protest'};
 const STG={group:'Round robin',third:'Losers Final',final:'Grand Final',ko:'Knockout'};
 const PH={pre:'Not started',h1:'1st half',ht:'Half time',h2:'2nd half',ft:'Full time'};
 const PST={lodged:'Lodged',upheld:'Upheld',dismissed:'Dismissed'};
-const ROUTES=[['home','Home'],['match','Match centre'],['fixtures','Fixtures'],['table','Table'],['stats','Stats'],['squads','Team lists'],['reps','Team reps'],['fans','Fans\u2019 corner'],['gallery','Gallery'],['awards','Awards'],['susp','Suspended'],['rules','Rules'],['committee','Committee'],['docs','Documents'],['next','Next year'],['cchat','Committee chat'],['setup','Admin']];
+const ROUTES=[['home','Home'],['match','Match centre'],['msheet','Match sheets'],['fixtures','Fixtures'],['table','Table'],['stats','Stats'],['squads','Team lists'],['reps','Team reps'],['fans','Fans\u2019 corner'],['gallery','Gallery'],['awards','Awards'],['susp','Suspended'],['rules','Rules'],['committee','Committee'],['docs','Documents'],['next','Next year'],['cchat','Committee chat'],['setup','Admin']];
 const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const S={scrollChip:true,db:null,tried:false,teams:{},matches:{},events:[],committee:{},susp:{},players:{},officials:{},docs:{},repoDocs:null,feedback:{},gallery:{},repoGal:null,comments:{},fanchat:{},pubfiles:{},cfiles:{},gphotos:{},gBusy:'',docTab:'fans',cfOk:null,fileBusy:'',fcN:80,fcDraft:'',fcEmo:false,fcSel:null,fcRe:null,fcRen:false,fcPriv:false,sqTeam:null,settings:{},meta:{},sel:null,write:null,got:{},pend:0,slow:false,stale:false,dirty:false,cm:null};
 try{S.sel=localStorage.getItem('mml-sel')}catch(e){}
@@ -462,11 +475,11 @@ $('#panel').addEventListener('click',e=>{if(e.target.closest('[data-ok]')){const
 const chains={};
 function W(path,fn,what){
  if(!S.db){toast('Not connected to the saved data yet.');return Promise.resolve(false)}
- if(S.write===false&&!/^(comments|feedback|fanchat)\//.test(path)&&!(S.rep&&/^(players|sheets|sheetchunks)\//.test(path))){toast('Only committee members can change this.');return Promise.resolve(false)}
+ if(S.write===false&&!/^(comments|feedback|fanchat)\//.test(path)&&!(S.rep&&/^(players|sheets|sheetchunks|msheets)\//.test(path))){toast('Only committee members can change this.');return Promise.resolve(false)}
  const p=(chains[path]||Promise.resolve()).then(fn);chains[path]=p.catch(()=>{});
  S.pend++;sync();const t=setTimeout(()=>{S.slow=true;sync()},8000);
  return p.then(()=>true,e=>{const c=e&&e.code;
-  if(c==='permission-denied')toast(/^(comments|feedback)\//.test(path)?'That couldn’t be posted. Keep it short and try again.':'Only signed-in committee members can change this.');
+  if(c==='permission-denied')toast(/^(comments|feedback)\//.test(path)?'That couldn’t be posted. Keep it short and try again.':/^msheets\//.test(path)&&S.write!==true?'Line-up not saved. The committee needs to publish the updated security rules first.':'Only signed-in committee members can change this.');
   else if(c==='resource-exhausted')toast('The app has reached today’s free limit, so this was not saved. It resets tomorrow.');
   else toast((what||'Not saved')+'. Check the signal and try again.');
   return false}).finally(()=>{clearTimeout(t);S.pend--;if(!S.pend)S.slow=false;sync()});
@@ -521,18 +534,113 @@ function ticker(){const L=mlist();if(!L.length)return '';const sel=S.cm||(cur()&
  return `<div class="tkwrap"><div class="tklab" aria-hidden="true"><b class="${L.some(isLive)?'lv':''}">${L.some(isLive)?'Live':'Scores'}</b></div><div class="tkbox"><button type="button" class="tka l" data-tka="-1" aria-label="Show earlier matches" hidden>‹</button><button type="button" class="tka r" data-tka="1" aria-label="Show more matches" hidden>›</button><div class="tkin" aria-label="Scores">${L.map(m=>{const p=phase(m),[h,a]=score(m),st=m.stage||'group',pre=p==='pre';
   const lab=isLive(m)?`<span class="lv">${p==='ht'?'HT':`<span data-min="${esc(m.id)}">${esc(minLabel(m))}’</span>`}</span>`:p==='ft'?'<span class="ftb">FT</span>':`<span>${esc(m.time||'TBC')}</span>`;
   return `<button type="button" class="tk${m.id===sel?' on':''}" data-pick="${esc(m.id)}"><span class="tkh"><span>${esc(st==='group'?fdate(m.date):STG[st])}</span>${lab}</span>${tkRow(m.home,pre?null:h,a,p==='ft')}${tkRow(m.away,pre?null:a,h,p==='ft')}</button>`}).join('')}</div></div></div>`}
+/* ---------- match sheets (electronic, one per fixture) ---------- */
+const msCm=()=>canW()&&(!sharedDb()||S.write===true);
+const msOn=()=>msCm()||!!S.rep;
+const msDoc=mid=>(S.msheets||{})[mid]||{};
+const msTeam=(mid,t)=>{const v=msDoc(mid)['L_'+t];return v&&typeof v==='object'?v:{}};
+const msPl=(mid,t)=>{const v=msTeam(mid,t).p;return v&&typeof v==='object'?v:{}};
+const msMine=t=>msCm()||(!!S.rep&&S.rep.team===t);
+const msMatches=()=>{const L=mlist().filter(m=>m.home&&m.away&&T(m.home)&&T(m.away));return msCm()?L:S.rep?L.filter(m=>m.home===S.rep.team||m.away===S.rep.team):[]};
+const msCount=(mid,t)=>{let s=0,r=0;const P=msPl(mid,t);for(const k in P){if(P[k]&&P[k].st==='s')s++;else if(P[k]&&P[k].st==='r')r++}return{s,r}};
+const msEv=(mid,t,name,type)=>{const n=String(name||'').trim().toLowerCase();return S.events.filter(e=>e.match===mid&&e.team===t&&e.type===type&&!(type==='goal'&&e.og)&&String(e.player||'').trim().toLowerCase()===n).length};
+const msNow=()=>new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Gaborone'});
+function msState(m){const d=msDoc(m.id),p=phase(m),ok=[m.home,m.away].filter(t=>{const c=msCount(m.id,t);return msTeam(m.id,t).ok||c.s>=11}).length;
+ if(p==='ft'&&String(d.rn||'').trim())return['done','Complete'];if(p==='ft')return['live','Needs the referee\u2019s name'];if(isLive(m))return['live','In play'];return ok===2?['ok','Line-ups ready']:['',ok?'1 of 2 line-ups in':'Line-ups to fill in']}
+function msWrite(mid,patch){const m=S.matches[mid];if(!m)return Promise.resolve(false);const base={teams:[m.home,m.away],match:mid};
+ const full=msCm()?{...base,...patch,at:Date.now(),by:S.meEmail||''}:{...base,...patch};
+ S.msheets={...(S.msheets||{}),[mid]:{...msDoc(mid),...full,id:mid}};
+ return W('msheets/'+mid,()=>S.db.doc('msheets/'+mid).set(full,{merge:true}),msCm()?'Match sheet not saved':'Line-up not saved. If this keeps happening, ask the committee to publish the updated security rules')}
+function msTeamSet(mid,t,fn){if(!msMine(t))return Promise.resolve(false);const cur=JSON.parse(JSON.stringify(msTeam(mid,t)));if(!cur.p||typeof cur.p!=='object')cur.p={};fn(cur);return msWrite(mid,{['L_'+t]:cur})}
+window.msStamp=(mid,a,prev)=>{if(!msCm())return;const k=a==='h1'&&prev==='pre'?'ko':a==='ht'?'ht':a==='h2'?'sh':a==='ft'?'ft':'';if(!k)return;const t={...(msDoc(mid).t||{})};if(t[k])return;t[k]=msNow();msWrite(mid,{t})};
+function msRow(m,t,p,mine){const d=msPl(m.id,t)[p.id]||{},st=d.st||'',num=d.n!=null&&d.n!==''?d.n:(hasNum(p)?String(p.num):''),g=msEv(m.id,t,p.name,'goal'),y=msEv(m.id,t,p.name,'yellow'),r=msEv(m.id,t,p.name,'red');
+ const badges=`${g?`<span class="msb g">\u26BD ${g}</span>`:''}${y?`<span class="msb y">${y}</span>`:''}${r?`<span class="msb r">${r}</span>`:''}`;
+ const seg=mine?`<span class="msseg"><button type="button" class="${st==='s'?'on':''}" data-msst="s" data-p="${esc(p.id)}">Start</button><button type="button" class="${st==='r'?'on':''}" data-msst="r" data-p="${esc(p.id)}">Reserve</button></span>`:`<span class="mstag">${st==='s'?'Starting':st==='r'?'Reserve':''}</span>`;
+ const io=st&&msCm()?`<span class="msio"><label>In<input data-msio="i" data-p="${esc(p.id)}" inputmode="numeric" maxlength="6" value="${esc(d.i||'')}" placeholder="min"></label><label>Out<input data-msio="o" data-p="${esc(p.id)}" inputmode="numeric" maxlength="6" value="${esc(d.o||'')}" placeholder="min"></label></span>`:'';
+ const log=st&&msCm()?`<span class="mslog"><button type="button" data-mslog="goal" data-p="${esc(p.id)}" aria-label="Goal by ${esc(p.name)}">${IC.goal}</button><button type="button" data-mslog="yellow" data-p="${esc(p.id)}" aria-label="Yellow card for ${esc(p.name)}">${IC.yellow}</button><button type="button" data-mslog="red" data-p="${esc(p.id)}" aria-label="Red card for ${esc(p.name)}">${IC.red}</button></span>`:'';
+ return `<div class="msr${st?' in':''}"><input class="msn" data-msn="${esc(p.id)}" inputmode="numeric" maxlength="3" value="${esc(num)}" aria-label="Jersey number for ${esc(p.name)}" placeholder="#" ${mine?'':'disabled'}><span class="msnm">${esc(p.name)}${isVer(p)?'':'<small>Not verified yet</small>'}${badges}</span>${seg}${io}${log}</div>`}
+function msTeamBlock(m,t){const mine=msMine(t),L=msTeam(m.id,t),c=msCount(m.id,t),sq=squad(t),ver=sq.filter(isVer),oth=sq.filter(p=>!isVer(p)),P=msPl(m.id,t);
+ const picked=sq.filter(p=>P[p.id]&&P[p.id].st);
+ const cnt=`<div class="mscnt"><span class="${c.s>11?'bad':c.s===11?'ok':''}">Starting <b>${c.s}</b>/11</span><span class="${c.r>7?'bad':''}">Reserves <b>${c.r}</b>/7</span>${L.ok?`<span class="ok">\u2713 Line-up confirmed${L.okBy?' by '+esc(L.okBy):''}</span>`:''}</div>`;
+ const warn=c.s>11||c.r>7?`<p class="hint bad">The paper sheet has room for 11 starters and 7 reserves.</p>`:'';
+ const top=`<div class="row2b"><label class="f">Club official 1<input data-msf="o1" value="${esc(L.o1||'')}" maxlength="60" ${mine?'':'disabled'}></label><label class="f">Club official 2<input data-msf="o2" value="${esc(L.o2||'')}" maxlength="60" ${mine?'':'disabled'}></label><label class="f">Team captain<select data-msf="cap" ${mine?'':'disabled'}><option value="">Pick the captain</option>${picked.map(p=>`<option value="${esc(p.id)}" ${L.cap===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label></div>`;
+ const list=`${ver.map(p=>msRow(m,t,p,mine)).join('')||'<p class="hint">No verified players for this team yet. Verify them on Team lists.</p>'}${oth.length?`<details class="msoth"><summary>Not verified yet (${oth.length})</summary>${oth.map(p=>msRow(m,t,p,mine)).join('')}</details>`:''}`;
+ const conf=mine&&S.rep&&!msCm()?`<div class="adds"><button class="btn pri" type="button" data-msok="${esc(t)}">${L.ok?'Line-up confirmed \u2713':'Confirm line-up'}</button></div>`:'';
+ return `<div class="sec"><h2>${crest(t,26)} ${esc(tname(t))} <small>${msCm()?'Tap Start or Reserve for each player':'Your team'}</small></h2><div class="card">${cnt}${top}${warn}<div class="msl">${list}</div>${conf}</div></div>`}
+function vMSheet(){
+ if(!msOn())return `<div class="pghead"><h1>Match <i>sheets</i></h1></div><div class="sec"><div class="note">Match sheets are for the committee and team reps. Sign in on the ${msCm()===false?'Team reps':'Admin'} page to fill them in.</div></div>`;
+ if(!msCm()&&S.rep){const k=msMatches().map(m=>m.id).join(',');if(S.msKey!==undefined&&S.msKey!==k)STARTED.delete('msheets')}
+ need('players','officials','msheets');
+ const L=msMatches(),m=S.msSel&&S.matches[S.msSel]&&L.find(x=>x.id===S.msSel);
+ if(!m){if(!L.length)return `<div class="pghead"><h1>Match <i>sheets</i></h1></div><div class="sec"><p class="hint">No fixtures with both teams yet. Sheets appear here as soon as the fixtures are set in Admin.</p></div>`;
+  const td=bwToday(),g={};for(const x of L)(g[x.date||'']=g[x.date||'']||[]).push(x);
+  const ks=Object.keys(g).sort((a,b)=>(a||'9').localeCompare(b||'9')),up=ks.filter(k=>!k||k>=td),past=ks.filter(k=>k&&k<td).reverse();
+  const row=x=>{const [cl,lb]=msState(x);return `<button type="button" class="msfx" data-mssel="${esc(x.id)}"><span class="fxt">${esc(x.time||'Time to be set')}${(x.stage||'group')!=='group'?' \u00b7 <b>'+esc(STG[x.stage]||'')+'</b>':''}</span><span class="fxm"><span class="r"><span>${esc(short(x.home))}</span>${crest(x.home,24)}</span><span class="fxs">v</span><span class="l">${crest(x.away,24)}<span>${esc(short(x.away))}</span></span></span><span class="msst ${cl}">${esc(lb)}</span></button>`};
+  const day=k=>`<div class="day"><h3>${k===td?'Today \u00b7 ':''}${esc(fdate(k))}</h3>${g[k].map(row).join('')}</div>`;
+  return `<div class="pghead"><h1>Match <i>sheets</i></h1><p>${msCm()?'One sheet for every fixture, ready with both teams, the date and the verified players. Open a match to fill it in.':'Your team\u2019s sheets. Pick your starting eleven and reserves, then confirm the line-up before kick-off.'}</p></div>${typeof pushBar==='function'?pushBar():''}
+  <div class="sec">${up.map(day).join('')||'<p class="hint">No more matches to play.</p>'}</div>${past.length?`<div class="sec"><h2>Played</h2>${past.map(day).join('')}</div>`:''}
+  <div class="sec"><p class="hint">The blank paper sheet is on the Documents page.</p></div>`}
+ S.cm=m.id;const d=msDoc(m.id),p=phase(m),[h,a]=score(m),t=d.t||{},o=m.officials||{};
+ const sides=msCm()?[m.home,m.away]:[S.rep.team];const side=sides.includes(S.msSide)?S.msSide:sides[0];
+ const tabs=sides.length>1?`<div class="dtabs" role="tablist">${sides.map((x,i)=>`<button type="button" role="tab" aria-selected="${x===side}" class="${x===side?'on':''}" data-msside="${esc(x)}">Team ${i?'B':'A'}: ${esc(short(x))}</button>`).join('')}</div>`:'';
+ const head=`<div class="mshead"><div class="msteams"><span>${crest(m.home,40)}<b>${esc(short(m.home))}</b><small>Team A</small></span><span class="msv">${p==='pre'?'v':h+'\u2013'+a}</span><span>${crest(m.away,40)}<b>${esc(short(m.away))}</b><small>Team B</small></span></div><p>${[STG[m.stage||'group'],fdate(m.date),m.time,mvenue(m)].filter(Boolean).map(esc).join(' \u00b7 ')}</p><p class="hint">Teams, date and time come from the fixtures, so a change there shows here too.</p></div>`;
+ const back=`<button class="link" type="button" data-mssel="">\u2190 All match sheets</button>`;
+ if(!msCm())return `${back}${head}${msTeamBlock(m,side)}`;
+ const ctl={pre:`<button class="btn pri" type="button" data-clk="h1">Kick off</button>`,h1:`<button class="btn pri" type="button" data-clk="ht">Half time</button>`,ht:`<button class="btn pri" type="button" data-clk="h2">Start 2nd half</button>`,h2:`<button class="btn pri" type="button" data-clk="ft">Full time</button>`,ft:''}[p];
+ const tf=(k,l)=>`<label class="f">${l}<span class="msnow"><input data-mst="${k}" value="${esc(t[k]||(k==='ko'?m.time||'':''))}" maxlength="5" placeholder="hh:mm" inputmode="numeric"><button class="btn sm" type="button" data-msnow="${k}">Now</button></span></label>`;
+ const clock=`<div class="sec"><h2>Match times <small>${esc(PH[p])}${p!=='pre'&&p!=='ft'?' \u00b7 <span data-clock="'+esc(m.id)+'">'+clockText(m)+'</span>':''}</small></h2><div class="card">${ctl?`<div class="adds" style="margin:0 0 10px">${ctl}<span class="hint" style="margin:0">Runs the match clock and fills in the time.</span></div>`:''}<div class="row2b">${tf('ko','Kick-off time')}${tf('ht','Half time')}${tf('sh','Second half start')}${tf('ft','Full time')}</div></div></div>`;
+ const rem=(k,n,l,def)=>`<label class="f">${l}<textarea data-msf2="${k}" maxlength="600" rows="2">${esc(d[k]||'')}</textarea></label><label class="f">Name<input data-msf2="${n}" maxlength="60" value="${esc(d[n]!=null?d[n]:def||'')}"></label>`;
+ const foot=`<div class="sec"><h2>Final score</h2><div class="card"><p class="msfinal">${esc(tname(m.home))} <b>${h}</b> and ${esc(tname(m.away))} <b>${a}</b>${m.pens&&(m.pens.h!=null||m.pens.a!=null)?` <small>(penalties ${esc(m.pens.h??0)}\u2013${esc(m.pens.a??0)})</small>`:''}</p><p class="hint">Counted from the goals logged for this match. Goals and cards you log here show in the Match centre straight away.</p></div></div>
+ <div class="sec"><h2>Officials\u2019 remarks</h2><div class="card">${rem('rr','rn','Referee remarks (if any)',o.ref)}${rem('mr','mn','Match official remarks (if any)','')}<p class="hint">Signatures go on the printed sheet. Print it, sign it and hand it to the committee.</p><div class="adds"><button class="btn pri" type="button" data-msprint="${esc(m.id)}">Print the filled sheets</button><button class="btn" type="button" data-go="match">Open in Match centre</button></div></div></div>`;
+ return `${back}${head}${clock}${tabs}${msTeamBlock(m,side)}${foot}`}
+function msPrint(mid){const m=S.matches[mid];if(!m)return;const d=msDoc(mid),t=d.t||{},[h,a]=score(m);
+ const page=(tm,lab)=>{const L=msTeam(mid,tm),P=msPl(mid,tm),sq=squad(tm),row=p=>{const x=P[p.id]||{};return{p,n:x.n!=null&&x.n!==''?x.n:(hasNum(p)?String(p.num):''),i:x.i||'',o:x.o||''}};
+  const by=(a,b)=>(Number(a.n)||99)-(Number(b.n)||99)||a.p.name.localeCompare(b.p.name);
+  const st=sq.filter(p=>P[p.id]&&P[p.id].st==='s').map(row).sort(by),rs=sq.filter(p=>P[p.id]&&P[p.id].st==='r').map(row).sort(by);
+  const tr=(x,i)=>{const nm=x?x.p.name:'';return `<tr><td>${i}</td><td class="l">${esc(nm)}</td><td>${x?esc(x.n):''}</td><td>${x&&msEv(mid,tm,nm,'yellow')||''}</td><td>${x&&msEv(mid,tm,nm,'red')||''}</td><td>${x?esc(x.i):''}</td><td>${x?esc(x.o):''}</td><td>${x&&msEv(mid,tm,nm,'goal')||''}</td></tr>`};
+  const rows=[];for(let i=0;i<Math.max(11,st.length);i++)rows.push(tr(st[i],i+1));const rr=[];for(let i=0;i<Math.max(7,rs.length);i++)rr.push(tr(rs[i],rows.length+i+1));
+  const cap=sq.find(p=>p.id===L.cap),capN=cap?(row(cap).n||''):'';
+  const f=(l,v)=>`<div class="fl"><b>${l}</b><span>${esc(v||'')}</span></div>`;
+  return `<section class="pg"><header><div class="hb"><h1>MAMOLEMA TOURNAMENT</h1><h2>MATCH SHEET</h2></div></header>
+  <div class="g2">${f('TEAM A',tname(m.home))}${f('TEAM B',tname(m.away))}${f('YOUR TEAM',tname(tm)+' ('+lab+')')}${f('DATE',fdate(m.date))}${f('KICK-OFF TIME',t.ko||m.time)}${f('HALF TIME',t.ht)}${f('SECOND HALF START',t.sh)}${f('FULL TIME',t.ft)}${f('CLUB OFFICIAL 1',L.o1)}${f('CLUB OFFICIAL 2',L.o2)}</div>
+  <table><thead><tr><th>NO</th><th>PLAYER\u2019S NAME</th><th>JERSEY NO.</th><th>YELLOW</th><th>RED</th><th>IN</th><th>OUT</th><th>SCORER</th></tr></thead><tbody>${rows.join('')}<tr class="res"><td colspan="8">RESERVES</td></tr>${rr.join('')}</tbody></table>
+  <div class="fl wide"><b>FINAL SCORE:</b><span>TEAM ${esc(short(m.home))} ${h} AND TEAM ${esc(short(m.away))} ${a}</span></div>
+  <div class="g3">${f('TEAM CAPTAIN',cap?cap.name:'')}${f('SIGNATURE','')}${f('JERSEY NO.',capN)}</div>
+  <div class="rm"><b>REFEREE REMARKS (IF ANY)</b><p>${esc(d.rr||'')}</p></div><div class="g2">${f('NAME',d.rn!=null?d.rn:(m.officials&&m.officials.ref)||'')}${f('SIGNATURE','')}</div>
+  <div class="rm"><b>MATCH OFFICIAL REMARKS (IF ANY)</b><p>${esc(d.mr||'')}</p></div><div class="g2">${f('NAME',d.mn)}${f('SIGNATURE','')}</div>
+  <footer>Completed match sheets must be handed to the Mamolema Tournament Committee immediately after the match, or not later than 1 week after the game. Match sheets that are not signed are NOT VALID.</footer></section>`};
+ const css=`@page{size:A4;margin:10mm}body{font:11px/1.3 Arial,Helvetica,sans-serif;color:#111;margin:0}.pg{page-break-after:always}.pg:last-child{page-break-after:auto}header{background:#0B3D22;color:#fff;padding:10px 14px;border-bottom:4px solid #F7C53A;-webkit-print-color-adjust:exact;print-color-adjust:exact}h1{margin:0;font-size:22px;letter-spacing:.5px}h2{margin:2px 0 0;font-size:14px;color:#F7C53A}.g2,.g3{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin:10px 0}.g3{grid-template-columns:2fr 2fr 1fr}.fl{display:flex;gap:6px;align-items:flex-end}.fl b{white-space:nowrap;font-size:10px}.fl span{flex:1;border-bottom:1px solid #999;min-height:15px;padding:0 2px}.fl.wide{margin:10px 0}table{width:100%;border-collapse:collapse;margin-top:6px}th{background:#0B3D22;color:#fff;font-size:9.5px;padding:5px 3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}td{border:1px solid #999;height:17px;text-align:center;padding:0 3px}td.l{text-align:left}tr.res td{background:#F7C53A;font-weight:bold;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rm{margin-top:10px}.rm p{border-bottom:1px solid #999;min-height:30px;margin:4px 0 0;white-space:pre-wrap}footer{margin-top:12px;font-weight:bold;font-size:9.5px;text-align:center}`;
+ const html=`<!doctype html><html><head><meta charset="utf-8"><title>Mamolema Tournament Match Sheet \u00b7 ${esc(short(m.home))} v ${esc(short(m.away))}</title><style>${css}</style></head><body>${page(m.home,'Team A')}${page(m.away,'Team B')}<script>setTimeout(function(){window.print()},300)<\/script></body></html>`;
+ const w=window.open('','_blank');if(!w){toast('Allow pop-ups for this site to print the sheet.');return}w.document.open();w.document.write(html);w.document.close()}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-mssel],[data-msside],[data-msst],[data-msok],[data-msnow],[data-mslog],[data-msprint]');if(!b||!$('#view').contains(b))return;const ds=b.dataset,mid=S.msSel;
+ if('mssel'in ds){S.msSel=ds.mssel||null;render();window.scrollTo(0,0);return}
+ if(ds.msside){S.msSide=ds.msside;render();return}
+ if(ds.msprint){msPrint(ds.msprint);return}
+ const m=mid&&S.matches[mid];if(!m)return;const side=msCm()?([m.home,m.away].includes(S.msSide)?S.msSide:m.home):S.rep&&S.rep.team;
+ if(ds.msst){const v=ds.msst,p=ds.p;msTeamSet(mid,side,c=>{const x=c.p[p]||{};x.st=x.st===v?'':v;c.p[p]=x;c.ok=false;if(!x.st&&c.cap===p)c.cap=''});render();return}
+ if(ds.msok){msTeamSet(mid,side,c=>{c.ok=true;c.okBy=String((S.rep&&S.rep.name)||'').slice(0,60);c.okAt=Date.now()}).then(k=>{if(k)toast('Line-up confirmed for '+short(side))});render();return}
+ if(ds.msnow){const t={...(msDoc(mid).t||{}),[ds.msnow]:msNow()};msWrite(mid,{t});render();return}
+ if(ds.mslog){const p=squad(side).find(x=>x.id===ds.p);openEv({match:mid,team:side,type:ds.mslog,player:p?p.name:''});return}});
+document.addEventListener('change',e=>{const el=e.target;if(!$('#view').contains(el)||route()!=='msheet')return;const mid=S.msSel,m=mid&&S.matches[mid];if(!m)return;const side=msCm()?([m.home,m.away].includes(S.msSide)?S.msSide:m.home):S.rep&&S.rep.team;const v=String(el.value||'').trim();
+ if(el.dataset.msn){const p=el.dataset.msn;if(v&&!/^\d{1,3}$/.test(v))return void toast('Type the jersey number only, like 7.');msTeamSet(mid,side,c=>{c.p[p]={...(c.p[p]||{}),n:v}});return}
+ if(el.dataset.msio){const p=el.dataset.p,k=el.dataset.msio;msTeamSet(mid,side,c=>{c.p[p]={...(c.p[p]||{}),[k]:v.slice(0,6)}});return}
+ if(el.dataset.msf){const k=el.dataset.msf;msTeamSet(mid,side,c=>{c[k]=v.slice(0,60)});return}
+ if(!msCm())return;
+ if(el.dataset.mst){if(v&&!/^\d{1,2}[:.h]\d{2}$/.test(v))return void toast('Type the time like 14:05.');const t={...(msDoc(mid).t||{}),[el.dataset.mst]:v.replace(/[.h]/,':')};msWrite(mid,{t});return}
+ if(el.dataset.msf2){msWrite(mid,{[el.dataset.msf2]:v.slice(0,600)})}});
+
 function render(){for(const k in TMFB){const t=S.teams[k];if(t&&fbOn(TMFB[k][0])&&t.name!==TMFB[k][1].name)Object.assign(t,TMFB[k][1])}
  const a=document.activeElement;
  if(a&&$('#view').contains(a)&&a.matches('input,select,textarea')){S.dirty=true;if(route()==='fans')fcPaint();return}
  S.dirty=false;
  const r=route();
- $('#nav').innerHTML=ROUTES.filter(([k])=>(k!=='next'||k===r||drawOpen())&&(k!=='cchat'||k===r||cchatOn())).map(([k,l])=>`<button type="button" data-go="${k}" class="${k===r?'on':''}" ${k===r?'aria-current="page"':''}>${l}${k==='cchat'&&ccUnread()?`<span class="nb">${ccUnread()}</span>`:''}${k==='fans'&&k!==r&&!fcVisited()?'<span class="nb nw">New</span>':''}</button>`).join('');if(S.navR!==r){S.navR=r;if(window.navShow)setTimeout(navShow,0)}
+ $('#nav').innerHTML=ROUTES.filter(([k])=>(k!=='next'||k===r||drawOpen())&&(k!=='cchat'||k===r||cchatOn())&&(k!=='msheet'||k===r||msOn())).map(([k,l])=>`<button type="button" data-go="${k}" class="${k===r?'on':''}" ${k===r?'aria-current="page"':''}>${l}${k==='cchat'&&ccUnread()?`<span class="nb">${ccUnread()}</span>`:''}${k==='fans'&&k!==r&&!fcVisited()?'<span class="nb nw">New</span>':''}</button>`).join('');if(S.navR!==r){S.navR=r;if(window.navShow)setTimeout(navShow,0)}
  let note='';
  if(S.tried&&!S.db)note='The live scores can’t be reached right now, so you’re seeing the fixtures only. Check the signal and reload.';
  else if(S.user&&S.write!==true&&!S.checking&&route()==='setup')note='This Google account isn’t on the committee list, so it can only view.';
  else if(S.stale)note='The saved match data can’t be reached yet, so what you see may be out of date.';
  const loading=!S.tried||(S.db&&!(S.got.t&&S.got.m)&&!S.stale);
- const views={home:vHome,match:vLive,fixtures:vFix,table:vTable,squads:vSquads,reps:vReps,stats:vStats,susp:vSusp,next:vNext,awards:vAwards,gallery:vGallery,cchat:vCChat,fans:vFans,committee:vCommittee,docs:vDocs,rules:vRules,setup:vSetup};
+ const views={home:vHome,match:vLive,msheet:vMSheet,fixtures:vFix,table:vTable,squads:vSquads,reps:vReps,stats:vStats,susp:vSusp,next:vNext,awards:vAwards,gallery:vGallery,cchat:vCChat,fans:vFans,committee:vCommittee,docs:vDocs,rules:vRules,setup:vSetup};
  const body=loading&&!Object.keys(S.matches).length?`<div class="empty"><h2>Loading</h2><p>Getting the match data…</p></div>`:views[r]();
  if(r==='match')cur()&&(S.cm=cur().id);
  {const t0=$('#ticker .tkin'),tsl=t0?t0.scrollLeft:0;$('#ticker').innerHTML=ticker();const t1=$('#ticker .tkin');if(t1&&tsl)t1.scrollLeft=tsl;setTimeout(tkArrows,0)}
@@ -1342,8 +1450,8 @@ const snorm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toL
 function sFind(q){const words=snorm(q).trim().split(/\s+/).filter(Boolean);if(!words.length)return [];
  const hit=(...f)=>{const t=snorm(f.join(' '));if(!words.every(w=>t.includes(w)))return 0;const a=snorm(f[0]);return a.startsWith(words[0])?3:a.split(/\s+/).some(x=>x.startsWith(words[0]))?2:1};
  const out=[],add=(g,s,o)=>{if(s)out.push({g,s,...o})};const r=route();
- const PK={squads:'players squad names',reps:'rep hand in list sheet',susp:'banned cards ban',setup:'admin settings sign in',table:'standings log points position',stats:'top scorers goals assists cards discipline',match:'live score results timeline',fixtures:'results dates kick off schedule',fans:'chat message whatsapp',gallery:'photos pictures',docs:'letters files documents',committee:'leaders members',awards:'winners hall of fame player of the tournament',rules:'regulations fines charges'};
- for(const[k,l]of ROUTES){if(k==='next'&&!drawOpen())continue;if(k==='cchat'&&!cchatOn())continue;add('Pages',hit(l,PK[k]||''),{t:l,d:'Open the '+l+' page',go:k})}
+ const PK={msheet:'match sheet line-up lineup starting eleven reserves referee remarks print',squads:'players squad names',reps:'rep hand in list sheet',susp:'banned cards ban',setup:'admin settings sign in',table:'standings log points position',stats:'top scorers goals assists cards discipline',match:'live score results timeline',fixtures:'results dates kick off schedule',fans:'chat message whatsapp',gallery:'photos pictures',docs:'letters files documents',committee:'leaders members',awards:'winners hall of fame player of the tournament',rules:'regulations fines charges'};
+ for(const[k,l]of ROUTES){if(k==='next'&&!drawOpen())continue;if(k==='cchat'&&!cchatOn())continue;if(k==='msheet'&&!msOn())continue;add('Pages',hit(l,PK[k]||''),{t:l,d:'Open the '+l+' page',go:k})}
  const tms=Object.values(S.teams);
  for(const t of tms){add('Teams',hit(t.name,t.short||''),{t:t.name,d:'Team list and fixtures',team:t.id});
   for(const p of squad(t.id))add('Players',hit(p.name,t.name,t.short||''),{t:p.name,d:[t.name,p.pos?POS[p.pos]:'',hasNum(p)?'No. '+p.num:'',p.nr?'New registration':''].filter(Boolean).join(' \u00b7 '),team:t.id,player:p.name})}
@@ -1451,7 +1559,7 @@ function openEv(o){
  <form id="evf" data-type="${esc(type)}" data-id="${e?esc(e.id):''}" data-match="${esc(m.id)}" autocomplete="off">
  ${e?`<div class="seg" role="radiogroup" aria-label="What happened">${segT}</div><div class="seg" role="radiogroup" aria-label="Team">${segTm}</div>`:`<input type="hidden" name="type" value="${esc(type)}"><input type="hidden" name="team" value="${esc(team)}">`}
  <div class="row2"><label class="f">Minute<input name="minute" inputmode="numeric" value="${esc(minute)}" maxlength="8" placeholder="e.g. 23"></label>
- <label class="f"><span class="pl">${type==='protest'?'Player or official (optional)':'Player (optional)'}</span><input name="player" list="pl" value="${esc(e?e.player||'':'')}" maxlength="60" ${e?'':'autofocus'} placeholder="Name or shirt number"></label></div>
+ <label class="f"><span class="pl">${type==='protest'?'Player or official (optional)':'Player (optional)'}</span><input name="player" list="pl" value="${esc(e?e.player||'':o.player||'')}" maxlength="60" ${e||o.player?'':'autofocus'} placeholder="Name or shirt number"></label></div>
  <datalist id="pl">${plOpts(team)}${names.map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist>
  <label class="f og">Assisted by (optional)<input name="assist" list="pl" value="${esc(e?e.assist||'':'')}" maxlength="60" placeholder="Name or shirt number"></label>
  <label class="ck og"><input type="checkbox" name="og" ${e&&e.og?'checked':''}> Own goal (an opponent put it in; it won’t count for top scorers)</label>
@@ -1472,7 +1580,7 @@ $('#panel').addEventListener('submit',ev=>{
  const prevY=type==='yellow'&&d.player?S.events.find(x=>x.match===mid&&x.team===team&&x.type==='yellow'&&String(x.player||'').trim().toLowerCase()===d.player.toLowerCase()):null;
  const hasR=prevY&&S.events.some(x=>x.match===mid&&x.team===team&&x.type==='red'&&String(x.player||'').trim().toLowerCase()===d.player.toLowerCase());
  const ref=S.db.collection('events').doc();
- W(ref.path,()=>ref.set(d),TL[type]+' not saved').then(ok=>{if(!ok)return;if(type==='goal'&&window.pushGoal)pushGoal(d,ref.id);
+ W(ref.path,()=>ref.set(d),TL[type]+' not saved').then(ok=>{if(!ok)return;if(type==='goal'&&window.pushGoal)pushGoal(d,ref.id);if(type==='red'&&window.pushRed)pushRed(d,ref.id);
   if(prevY&&!hasR)toast(`Second yellow for ${d.player}. That’s a red.`,'Add red card',()=>{const r=S.db.collection('events').doc();W(r.path,()=>r.set({...d,type:'red',note:'Second yellow',at:Date.now()}),'Red card not saved').then(k=>{if(k)toast('Red card saved')})});
   else toast(`${TL[type]} saved for ${short(team)}`,'Undo',()=>{W(ref.path,()=>ref.delete(),'Undo failed').then(k=>{if(k)toast('Removed')})});
  });
@@ -1491,7 +1599,7 @@ document.addEventListener('click',async e=>{
   if(a==='reset'){if(!await ask('Reset the clock?','The match goes back to Not started. Logged events stay.','Reset'))return;c.phase='pre';c.startedAt=null;c.adj=0}
   else if(a==='h1'||a==='h2'){c.phase=a;c.startedAt=Date.now();c.adj=0}
   else if(a==='reopen')c.phase='h2';else c.phase=a;
-  W('matches/'+m.id,()=>S.db.doc('matches/'+m.id).update({clock:c}),'Clock not saved').then(ok=>{if(ok&&a==='ft'&&window.pushFT)pushFT(m.id)});return}
+  const prevP=phase(m);W('matches/'+m.id,()=>S.db.doc('matches/'+m.id).update({clock:c}),'Clock not saved').then(ok=>{if(!ok)return;if(window.msStamp)msStamp(m.id,a,prevP);if(a==='ft'&&window.pushFT)pushFT(m.id);if(a==='h1'&&prevP==='pre'&&window.pushKO)pushKO(m.id)});return}
  if(ds.adj){const m=S.matches[S.cm];if(!m||!m.clock)return;const c={...m.clock,adj:(Number(m.clock.adj)||0)+Number(ds.adj)};W('matches/'+m.id,()=>S.db.doc('matches/'+m.id).update({clock:c}),'Clock not saved');return}
  if(t.hasAttribute('data-addtm')){const id='t'+Date.now().toString(36);W('teams/'+id,()=>S.db.doc('teams/'+id).set({name:'New team',short:'',color:'#F7C53A',order:Object.keys(S.teams).length+1}),'Team not added');return}
  if(ds.deltm){const used=Object.values(S.matches).some(m=>m.home===ds.deltm||m.away===ds.deltm)||S.events.some(x=>x.team===ds.deltm);if(used){toast('This team has matches or events. Change those first.');return}if(await ask('Remove this team?',`${tname(ds.deltm)} will be removed.`,'Remove'))W('teams/'+ds.deltm,()=>S.db.doc('teams/'+ds.deltm).delete(),'Not removed');return}
@@ -1665,40 +1773,43 @@ async function pushSubscribe(p){const u=pushUrl();if(!u)return false;
  const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
  const fresh=async()=>{const k=(await (await fetch(u+'/vapid')).json()).key;return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u8(k)})};
  if(!sub)sub=await fresh();
- const token=p.cm?await pushTok():'';
- let r=await pushPost('/sub',{ep:sub.endpoint,...p,token});
- if(!r.ok){try{await sub.unsubscribe()}catch(x){}sub=await fresh();r=await pushPost('/sub',{ep:sub.endpoint,...p,token})}
+ const token=p.cm||p.rep?await pushTok():'',email=p.rep?S.meEmail||'':'';
+ let r=await pushPost('/sub',{ep:sub.endpoint,...p,token,email});
+ if(!r.ok){try{await sub.unsubscribe()}catch(x){}sub=await fresh();r=await pushPost('/sub',{ep:sub.endpoint,...p,token,email})}
  if(!r.ok)throw new Error('sub');const j=await r.json();
- localStorage.setItem('mml-push',JSON.stringify({chat:!!p.chat,goals:!!p.goals,remind:!!p.remind,cm:!!j.cm}));await pushRemember();return true}
+ localStorage.setItem('mml-push',JSON.stringify({chat:!!p.chat,goals:!!p.goals,remind:!!p.remind,cm:!!j.cm,rep:!!j.rep,team:String(j.team||'')}));await pushRemember();return true}
 async function pushOff(){try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){await pushPost('/unsub',{ep:sub.endpoint}).catch(()=>{});await sub.unsubscribe()}}catch(x){}localStorage.removeItem('mml-push')}
 async function pushNotify(kind,id,x){const u=pushUrl();if(!u||!id)return;try{const token=kind==='fans'?'':await pushTok();let skip='';try{const reg=await navigator.serviceWorker.getRegistration(),s=reg&&await reg.pushManager.getSubscription();skip=s?s.endpoint:''}catch(e){}
  for(let page=0;page<60;page++){const r=await pushPost('/notify',{kind,id,page,token,skip,...(x||{})});if(!r.ok)break;const j=await r.json();if(!j.more)break}}catch(e){}}
 window.pushNotify=pushNotify;
 function pushScore(mid,plus){const m=S.matches[mid];if(!m)return null;let h=0,a=0;for(const e of S.events)if(e.match===mid&&e.type==='goal'&&e.id!==(plus&&plus.id)){if(e.team===m.home)h++;else if(e.team===m.away)a++}if(plus){if(plus.team===m.home)h++;else if(plus.team===m.away)a++}return{m,h,a}}
 window.pushGoal=(d,id)=>{const s=pushScore(d.match,{...d,id});if(!s)return;pushNotify('goal',id,{title:`GOAL! ${short(s.m.home)} ${s.h}\u2013${s.a} ${short(s.m.away)}`,body:`${d.player||short(d.team)}${d.og?' (own goal)':''}${d.minute?' '+d.minute+'\u2032':''}`})};
+window.pushKO=mid=>{const m=S.matches[mid];if(!m||!m.home||!m.away)return;pushNotify('ko','ko-'+mid,{title:`Kick-off: ${short(m.home)} v ${short(m.away)}`,body:[STG[m.stage||'group'],mvenue(m)].filter(Boolean).join(' \u00b7 ')})};
+window.pushRed=(d,id)=>{const s=pushScore(d.match);if(!s)return;pushNotify('red',id,{title:`Red card: ${d.player||short(d.team)} (${short(d.team)})`,body:`${short(s.m.home)} ${s.h}\u2013${s.a} ${short(s.m.away)}${d.minute?', '+d.minute+'\u2032':''}`})};
 window.pushFT=mid=>{const s=pushScore(mid);if(!s)return;pushNotify('ft','ft-'+mid,{title:`Full time: ${short(s.m.home)} ${s.h}\u2013${s.a} ${short(s.m.away)}`,body:STG[s.m.stage]||'Final score'})};
 let pushSchedAt=0;
 async function pushSched(){if(!canW()||!pushUrl()||Date.now()-pushSchedAt<60e3)return;pushSchedAt=Date.now();
- const on=typeof aOn==='function'&&aOn('fixtures');const L=on?mlist().filter(m=>m.date&&/^\d{1,2}:\d{2}$/.test(m.time||'')&&phase(m)==='pre').map(m=>{const[hh,mm]=m.time.split(':');const at=Date.parse(`${m.date}T${hh.padStart(2,'0')}:${mm}:00+02:00`);const who=m.home&&m.away?`${short(m.home)} v ${short(m.away)}`:(STG[m.stage]||'Match');return{id:m.id,at,text:`${who}, kick-off ${m.time}`}}).filter(m=>m.at>Date.now()):[];
+ const on=typeof aOn==='function'&&aOn('fixtures');const L=mlist().filter(m=>m.date&&/^\d{1,2}:\d{2}$/.test(m.time||'')&&phase(m)==='pre').map(m=>{const[hh,mm]=m.time.split(':');const at=Date.parse(`${m.date}T${hh.padStart(2,'0')}:${mm}:00+02:00`);const who=m.home&&m.away?`${short(m.home)} v ${short(m.away)}`:(STG[m.stage]||'Match');return{id:m.id,at,text:`${who}, kick-off ${m.time}`,home:m.home||'',away:m.away||''}}).filter(m=>m.at>Date.now());
  const key=JSON.stringify([on,L]);if(localStorage.getItem('mml-psched')===key)return;const token=await pushTok();if(!token)return;
  try{const r=await pushPost('/schedule',{token,on,matches:L});if(r.ok)localStorage.setItem('mml-psched',key)}catch(x){}}
 setInterval(()=>{try{pushSched()}catch(x){}},90e3);setTimeout(()=>{try{pushSched();if(pushPrefs())pushRemember()}catch(x){}},8000);
-const PUSHL={chat:'New messages in the Fans\u2019 corner',goals:'Goals and full-time results',remind:'Match reminders, an hour before kick-off',cm:'Committee chat messages'};
+const PUSHL={chat:'New messages in the Fans\u2019 corner',goals:'Kick-off, goals, red cards and full-time results',remind:'Match reminders, an hour before kick-off',cm:'Committee chat, and match sheets ready before each game',rep:'Match sheet ready before your team\u2019s games (team rep)'};
+const PUSHS={chat:'messages',goals:'goals and results',remind:'match reminders',cm:'committee chat and match sheets',rep:'match sheets'};
 function pushBar(){if(!pushUrl())return '';const p=pushPrefs(),iosNeed=typeof isIOS==='function'&&isIOS()&&!(typeof isStandalone==='function'&&isStandalone());
  let body;
  if(typeof inApp==='function'&&inApp())body='<small>Open this page in Chrome or Safari first. Alerts can\u2019t be turned on inside WhatsApp.</small>';
  else if(iosNeed)body='<small>On iPhone: tap Share, then Add to Home Screen. Open Mamolema Live from your home screen and turn on alerts there.</small>';
  else if(!pushCan())body='<small>This browser can\u2019t show phone alerts. Open the app in Chrome.</small>';
  else if(Notification.permission==='denied')body='<small>Alerts are blocked for this site. Allow notifications for it in your browser settings, then come back.</small>';
- else{const on=p&&(p.chat||p.goals||p.remind||p.cm);body=`<small>${on?'On for: '+Object.keys(PUSHL).filter(k=>p[k]).map(k=>({chat:'messages',goals:'goals and results',remind:'match reminders',cm:'committee chat'})[k]).join(', ')+'.':'Get alerts at the top of your phone for new messages, goals and match reminders, even when the app is closed.'}</small><button class="btn sm${on?'':' pri'}" type="button" data-pushset>${on?'Change':'Turn on alerts'}</button>`;
-  if(S.pushOpen){const d=p||{chat:1,goals:1,remind:1,cm:1};body+=`<form id="pushf" class="pushf">${Object.keys(PUSHL).filter(k=>k!=='cm'||canW()).map(k=>`<label class="nrchk"><input type="checkbox" name="${k}"${d[k]?' checked':''}> ${PUSHL[k]}</label>`).join('')}<div class="adds"><button class="btn pri" type="submit">Save alerts</button>${on?'<button class="btn" type="button" data-pushoff>Turn off alerts</button>':''}</div></form>`}}
+ else{const on=p&&(p.chat||p.goals||p.remind||p.cm||p.rep||p.team);body=`<small>${on?'On for: '+[...Object.keys(PUSHL).filter(k=>p[k]).map(k=>PUSHS[k]),...(p.team&&T(p.team)?[short(p.team)+'\u2019s matches']:[])].join(', ')+'.':'Get alerts at the top of your phone for new messages, goals and match reminders, even when the app is closed.'}</small><button class="btn sm${on?'':' pri'}" type="button" data-pushset>${on?'Change':'Turn on alerts'}</button>`;
+  if(S.pushOpen){const d=p||{chat:1,goals:1,remind:1,cm:1,rep:1,team:S.rep?S.rep.team:''};body+=`<form id="pushf" class="pushf">${Object.keys(PUSHL).filter(k=>(k!=='cm'||canW())&&(k!=='rep'||(!!S.rep&&!canW()))).map(k=>`<label class="nrchk"><input type="checkbox" name="${k}"${d[k]?' checked':''}> ${PUSHL[k]}</label>`).join('')}<label class="f">My team (reminders before its matches)<select name="team"><option value="">No team</option>${Object.values(S.teams).map(t=>`<option value="${esc(t.id)}"${d.team===t.id?' selected':''}>${esc(t.name)}</option>`).join('')}</select></label><div class="adds"><button class="btn pri" type="submit">Save alerts</button>${on?'<button class="btn" type="button" data-pushoff>Turn off alerts</button>':''}</div></form>`}}
  return `<div class="pbar"><b>\u{1F514} Phone alerts</b>${body}</div>`}
-function pushAdmin(){const u=String((S.meta&&S.meta.push&&S.meta.push.url)||'');return `<div class="sec"><h2>Phone alerts <small>free sender</small></h2><div class="card"><p style="margin:0 0 10px">Paste the link of the free alerts sender here once it\u2019s set up. Then fans and committee members can turn on alerts in the Fans\u2019 corner. Match reminders go out only while Fixtures is switched on under Automatic answers.</p><form id="pusha"><label class="f">Alerts sender link<input name="url" inputmode="url" placeholder="https://mamolema-push.yourname.workers.dev" value="${esc(u)}"></label><div class="adds"><button class="btn pri" type="submit">Save link</button></div></form>${pushUrl()?'<p class="hint">Alerts are switched on for the app.</p>':''}</div></div>`}
+function pushAdmin(){const u=String((S.meta&&S.meta.push&&S.meta.push.url)||'');return `<div class="sec"><h2>Phone alerts <small>free sender</small></h2><div class="card"><p style="margin:0 0 10px">Paste the link of the free alerts sender here once it\u2019s set up. Then fans, team reps and committee members can turn on alerts in the Fans\u2019 corner. Match reminders for fans go out only while Fixtures is switched on under Automatic answers. \u201cMatch sheet ready\u201d alerts for the committee and team reps go out about an hour before every game either way.</p><form id="pusha"><label class="f">Alerts sender link<input name="url" inputmode="url" placeholder="https://mamolema-push.yourname.workers.dev" value="${esc(u)}"></label><div class="adds"><button class="btn pri" type="submit">Save link</button></div></form>${pushUrl()?'<p class="hint">Alerts are switched on for the app.</p>':''}</div></div>`}
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-pushset],[data-pushoff]');if(!t)return;if(t.hasAttribute('data-pushset')){S.pushOpen=!S.pushOpen;render();return}
  S.pushOpen=false;await pushOff();toast('Alerts turned off on this phone');render()});
-document.addEventListener('submit',async e=>{const f=e.target;if(f.id==='pushf'){e.preventDefault();const d=new FormData(f),p={chat:!!d.get('chat'),goals:!!d.get('goals'),remind:!!d.get('remind'),cm:!!d.get('cm')&&canW()};
-  if(!p.chat&&!p.goals&&!p.remind&&!p.cm){await pushOff();S.pushOpen=false;toast('Alerts turned off on this phone');render();return}
-  try{if(await pushSubscribe(p)){S.pushOpen=false;toast(p.cm&&!pushPrefs().cm?'Alerts on. Committee chat alerts need you signed in as committee.':'Alerts are on for this phone');render()}}catch(x){toast('Alerts couldn\u2019t be turned on. Check the signal and try again.')}return}
+document.addEventListener('submit',async e=>{const f=e.target;if(f.id==='pushf'){e.preventDefault();const d=new FormData(f),p={chat:!!d.get('chat'),goals:!!d.get('goals'),remind:!!d.get('remind'),cm:!!d.get('cm')&&canW(),rep:!!d.get('rep')&&!!S.rep,team:T(String(d.get('team')||''))?String(d.get('team')):''};
+  if(!p.chat&&!p.goals&&!p.remind&&!p.cm&&!p.rep&&!p.team){await pushOff();S.pushOpen=false;toast('Alerts turned off on this phone');render();return}
+  try{if(await pushSubscribe(p)){S.pushOpen=false;toast(p.cm&&!pushPrefs().cm?'Alerts on. Committee alerts need you signed in as committee.':p.rep&&!pushPrefs().rep?'Alerts on. Match sheet alerts need you signed in as a team rep.':'Alerts are on for this phone');render()}}catch(x){toast('Alerts couldn\u2019t be turned on. Check the signal and try again.')}return}
  if(f.id==='pusha'){e.preventDefault();const url=String(new FormData(f).get('url')||'').trim().replace(/\/+$/,'');if(url&&!/^https:\/\/[a-z0-9.-]+(\/[\w-]*)?$/i.test(url))return void toast('Paste the full link, starting with https://');
   W('meta/push',()=>S.db.doc('meta/push').set({url,at:Date.now()}),'Not saved').then(ok=>{if(ok){toast(url?'Alerts sender saved':'Alerts sender removed');render()}})}});
 
@@ -1762,9 +1873,11 @@ try{(function(){const n=document.getElementById('nav'),L=document.getElementById
   try{const a=firebase.apps.find(x=>x.name==='probe')||firebase.initializeApp(FBCFG,'probe');await a.firestore().collection('cfiles').limit(1).get({source:'server'});S.cfOk=false}
   catch(e){S.cfOk=!!(e&&e.code==='permission-denied')}finally{cfChecking=false}
   if(S.cfOk)need('cfiles');render()};
- const stopPriv=()=>{for(const k of Object.keys(UNS)){try{UNS[k]()}catch(x){}delete UNS[k];STARTED.delete(k)}S.feedback={};S.cchat={};S.cfiles={};S.cfOk=null;S.reps={};S.sheets={};S.rep=null};
+ const stopPriv=()=>{for(const k of Object.keys(UNS)){try{UNS[k]()}catch(x){}delete UNS[k];STARTED.delete(k)}S.feedback={};S.cchat={};S.cfiles={};S.cfOk=null;S.reps={};S.sheets={};S.msheets={};S.rep=null};
  /* team reps: assignments and signed team sheets are private; they start only once the new rules are published */
  const repsPriv=priv('reps');LAZY.reps=()=>{if(S.repsOk!==true){STARTED.delete('reps');return}repsPriv()};
+ LAZY.msheets=()=>{if(UNS.msheets)UNS.msheets();delete UNS.msheets;if(S.write===true){UNS.msheets=db.collection('msheets').onSnapshot(s=>{S.msheets=objOf(s);sched()},()=>{STARTED.delete('msheets')});return}
+  if(!S.rep){STARTED.delete('msheets');return}const ids=msMatches().map(m=>m.id);S.msKey=ids.join(',');const un=ids.map(id=>db.doc('msheets/'+id).onSnapshot(d=>{const o={...(S.msheets||{})};if(d.exists)o[id]={...d.data(),id};else delete o[id];S.msheets=o;sched()},()=>{}));UNS.msheets=()=>un.forEach(f=>f())};
  LAZY.sheets=()=>{if(UNS.sheets)UNS.sheets();let q=null;if(S.write===true&&S.repsOk===true)q=db.collection('sheets');else if(S.rep)q=db.collection('sheets').where('team','==',S.rep.team);if(!q){STARTED.delete('sheets');return}
   UNS.sheets=q.onSnapshot(s=>{S.sheets=objOf(s);sched()},()=>{STARTED.delete('sheets')})};
  let rpChecking=false;window.repsCheck=async()=>{if(rpChecking||S.write!==true||S.repsOk!=null)return;rpChecking=true;
