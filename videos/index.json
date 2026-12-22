@@ -1,0 +1,18 @@
+{
+  "videos": [
+    {
+      "title": "1 day to go",
+      "file": "one-day-to-go.mp4",
+      "poster": "one-day-to-go.jpg",
+      "len": "1:30",
+      "cap": "1 day to go! The Mamolema Tournament kicks off tomorrow, Wed 23 Dec, at Agosi Grounds. Mogobe v Matlhasela at 14:00, then Mountain v Magothong at 16:00. See you there! ⚽"
+    },
+    {
+      "title": "Prize money 2026",
+      "file": "prize-money-2026.mp4",
+      "poster": "prize-money-2026.jpg",
+      "len": "1:30",
+      "cap": "P6,500 in prize money! 1st place P2,600, 2nd P1,900, 3rd P950, 4th P600 and 5th P450. Any addition or increase is the committee's decision. 🏆"
+    }
+  ]
+}
