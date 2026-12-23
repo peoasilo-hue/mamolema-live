@@ -405,6 +405,7 @@ td.pts{font-size:var(--fs-2xl)}
 .wvid{margin:4px 0 2px;max-width:min(86%,420px)}.wm.me .wvid{margin-left:auto}.wvid video{display:block;width:100%;max-height:70vh;border-radius:12px;background:#000;border:1px solid rgba(255,255,255,.12)}.wvt{display:block;font-weight:700;margin:2px 0}.vpick{display:grid;gap:8px;margin:0 0 12px;max-height:46vh;overflow:auto}.vopt{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.12);cursor:pointer}.vopt img{width:72px;height:48px;object-fit:cover;border-radius:6px}.vopt span{display:flex;flex-direction:column}.vopt small{opacity:.7}.vopt:has(input:checked){border-color:var(--gold);background:rgba(247,197,58,.08)}
 .trh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-7);align-items:center;padding:var(--sp-6) var(--sp-7);border-radius:var(--r-lg);border:1px solid var(--line);background:radial-gradient(ellipse at 18% 55%,rgba(247,197,58,.28),transparent 62%),var(--bg2)}.trh img{height:220px;width:auto;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}.trh b{display:block;font-size:var(--fs-lg);margin:4px 0}.trh p{margin:0;color:var(--mut)}.hoft{height:1.6em;width:auto;vertical-align:middle;margin-right:6px}@media(max-width:420px){.trh img{height:170px}}
 .tdcard{margin:var(--sp-6,12px) 0;padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(247,197,58,.16),rgba(47,208,102,.10));border:2px solid var(--gold)}.tdh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:8px}.tdh b{font-size:20px;letter-spacing:.02em}.tdh small{opacity:.8}.tdr{display:grid;grid-template-columns:1fr auto 1fr 16px;align-items:center;gap:8px;width:100%;padding:10px 8px;margin:6px 0;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:inherit;font:inherit;font-weight:700;cursor:pointer;text-align:left}.tdr:hover,.tdr:focus-visible{border-color:var(--gold)}.tdt{display:flex;align-items:center;gap:8px;min-width:0}.tdt.r{justify-content:flex-end;text-align:right}.tdk{font-size:20px;color:var(--gold);padding:0 6px}.tds{display:flex;flex-direction:column;align-items:center;font-size:20px;padding:0 6px}.tds small{font-size:11px;opacity:.75;font-weight:600}.tds.lv{color:#7ED957}.tdgo{opacity:.7;font-size:22px}.tdl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.tdhint{margin:8px 0 0;font-size:12px;opacity:.75}
+.pmrow{display:grid;grid-template-columns:42px 1fr auto;gap:10px;align-items:center;width:100%;padding:10px;margin:6px 0;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:var(--bg2);color:inherit;font:inherit;text-align:left;cursor:pointer}.pmrow.un{border-color:var(--gold)}.pmav{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:color-mix(in srgb,var(--qc,#888) 35%,transparent)}.pmtx{display:flex;flex-direction:column;min-width:0}.pmtx b{display:flex;gap:8px;align-items:baseline}.pmtx b small{font-weight:500;opacity:.7;font-size:12px}.pmtx>span{opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pmtm{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:12px;opacity:.85}.pmtm .nb{font-style:normal}.pmh,.pmcard{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}.pmh>div,.pmcard>div{flex:1;display:flex;flex-direction:column;min-width:160px}.pmh small,.pmcard small{opacity:.75}.pmst{font-size:12px;padding:2px 10px;border-radius:99px;background:rgba(247,197,58,.18);color:var(--gold)}.pmst.res{background:rgba(126,217,87,.18);color:#7ED957}.tmask{margin:10px 0;padding:12px;border-radius:14px;background:var(--bg2);border:1px solid rgba(255,255,255,.12)}.tmrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.tmb{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.2);color:inherit;font:inherit;font-weight:700;cursor:pointer}.rpgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.rpbig{padding:12px;border-radius:12px;background:var(--bg2);display:flex;flex-direction:column}.rpbig small{opacity:.75}.rpbig b{font-size:28px;color:var(--gold)}.rpbig span{font-size:12px;opacity:.75}.rpbar{display:grid;grid-template-columns:120px 1fr 40px auto;gap:8px;align-items:center;margin:6px 0}.rpbar i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--gold),#7ED957);width:var(--w)}.rpbar b{text-align:right}.rpbar small{opacity:.7;font-size:12px;min-width:60px}.rptab table{width:100%;border-collapse:collapse}.rptab th,.rptab td{padding:6px;border-bottom:1px solid rgba(255,255,255,.08);text-align:right}.rptab th:first-child,.rptab td:first-child{text-align:left}
 </style>
 </head>
 <body>
@@ -426,7 +427,7 @@ td.pts{font-size:var(--fs-2xl)}
 /* ---------- shared live database ---------- */
 const SEED={"teams":{"magothong":{"color":"#2FD066","crest":"magothong","name":"Magothong","order":4,"short":"Magothong"},"mathasela":{"color":"#FF4A3D","crest":"mathasela","name":"Mathasela","order":2,"short":"Mathasela"},"mathathai":{"color":"#9BEF45","crest":"mathathai","name":"Mathathai","order":5,"short":"Mathathai"},"mogobewamanong":{"color":"#DCE6F2","crest":"mogobewamanong","name":"Mogobewamanong","order":1,"short":"Mogobe"},"mountain":{"color":"#4A9BFF","crest":"mountain","name":"Mountain","order":3,"short":"Mountain"}},"matches":{"m01":{"away":"mathasela","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-23","home":"mogobewamanong","stage":"group","time":"14:00","venue":""},"m02":{"away":"magothong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-23","home":"mountain","stage":"group","time":"16:00","venue":""},"m03":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-24","home":"mountain","stage":"group","time":"14:00","venue":""},"m04":{"away":"mogobewamanong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-24","home":"magothong","stage":"group","time":"16:00","venue":""},"m05":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-27","home":"mathasela","stage":"group","time":"16:00","venue":""},"m06":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-28","home":"mogobewamanong","stage":"group","time":"14:00","venue":""},"m07":{"away":"mountain","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-28","home":"mathasela","stage":"group","time":"16:00","venue":""},"m08":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-29","home":"magothong","stage":"group","time":"14:00","venue":""},"m09":{"away":"mountain","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-29","home":"mogobewamanong","stage":"group","time":"16:00","venue":""},"m10":{"away":"magothong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-30","home":"mathasela","stage":"group","time":"16:00","venue":""},"m11":{"away":"","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-31","home":"","stage":"third","time":"08:00","venue":""},"m12":{"away":"","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-31","home":"","stage":"final","time":"10:00","venue":"Agosi Grounds"}},"committee":{"c1":{"role":"Role to be confirmed","name":"Kabelo Tshekiso","phone":"","photo":"","order":1},"c2":{"role":"Role to be confirmed","name":"Otsogile Semadi","phone":"","photo":"","order":2},"c3":{"role":"Role to be confirmed","name":"Tshenolo Phillip","phone":"","photo":"","order":3},"c4":{"role":"Role to be confirmed","name":"Masilo Mashaba","phone":"","photo":"","order":4},"c5":{"role":"Role to be confirmed","name":"Kealeboga Molotlhanyi","phone":"","photo":"","order":5},"c6":{"role":"Role to be confirmed","name":"Peo Masilo","phone":"","photo":"","order":6},"c7":{"role":"Role to be confirmed","name":"Motlamedi Mooketsi","phone":"","photo":"","order":7},"c8":{"role":"Role to be confirmed","name":"Tshokolo Mmusi","phone":"","photo":"","order":8},"c9":{"role":"Role to be confirmed","name":"Koketso Marumo","phone":"","photo":"","order":9},"c10":{"role":"Role to be confirmed","name":"Letsweletse Stephen","phone":"","photo":"","order":10}},"events":{},"meta":{}};
 const FBCFG={"apiKey": "AIzaSyDpP3xYUYqIWAU2Lvl5FicjGsiNvbgIB9w", "authDomain": "mamolema-live.firebaseapp.com", "projectId": "mamolema-live", "storageBucket": "mamolema-live.firebasestorage.app", "messagingSenderId": "652926051487", "appId": "1:652926051487:web:d61fc740c9b47f58672eaa"};
-const BUILD="6e0fe24b7917";
+const BUILD="871250ce8bcf";
 const FANS_WA="https://chat.whatsapp.com/G7Bj2LX9cjQLBy7KBKpHCR";
 
 {
@@ -449,7 +450,7 @@ const TL={goal:'Goal',yellow:'Yellow card',red:'Red card',protest:'Protest'};
 const STG={group:'Round robin',third:'Losers Final',final:'Grand Final',ko:'Knockout'};
 const PH={pre:'Not started',h1:'1st half',ht:'Half time',h2:'2nd half',ft:'Full time'};
 const PST={lodged:'Lodged',upheld:'Upheld',dismissed:'Dismissed'};
-const ROUTES=[['home','Home'],['match','Match centre'],['msheet','Match sheets'],['fixtures','Fixtures'],['table','Table'],['stats','Stats'],['squads','Team lists'],['reps','Team reps'],['fans','Fans\u2019 corner'],['gallery','Gallery'],['awards','Awards'],['susp','Suspended'],['rules','Rules'],['committee','Committee'],['docs','Documents'],['next','Next year'],['cchat','Committee chat'],['setup','Admin']];
+const ROUTES=[['home','Home'],['match','Match centre'],['msheet','Match sheets'],['fixtures','Fixtures'],['table','Table'],['stats','Stats'],['squads','Team lists'],['reps','Team reps'],['fans','Fans\u2019 corner'],['pm','Private messages'],['gallery','Gallery'],['awards','Awards'],['susp','Suspended'],['rules','Rules'],['committee','Committee'],['docs','Documents'],['next','Next year'],['cchat','Committee chat'],['report','Report'],['setup','Admin']];
 const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const S={scrollChip:true,db:null,tried:false,teams:{},matches:{},events:[],committee:{},susp:{},players:{},officials:{},docs:{},repoDocs:null,feedback:{},gallery:{},repoGal:null,comments:{},fanchat:{},pubfiles:{},cfiles:{},gphotos:{},gBusy:'',docTab:'fans',cfOk:null,fileBusy:'',fcN:80,fcDraft:'',fcEmo:false,fcSel:null,fcRe:null,fcRen:false,fcPriv:false,sqTeam:null,settings:{},meta:{},sel:null,write:null,got:{},pend:0,slow:false,stale:false,dirty:false,cm:null};
 try{S.sel=localStorage.getItem('mml-sel')}catch(e){}
@@ -681,18 +682,19 @@ document.addEventListener('change',e=>{const el=e.target;if(!$('#view').contains
  if(el.dataset.mst){if(v&&!/^\d{1,2}[:.h]\d{2}$/.test(v))return void toast('Type the time like 14:05.');const t={...(msDoc(mid).t||{}),[el.dataset.mst]:v.replace(/[.h]/,':')};msWrite(mid,{t});return}
  if(el.dataset.msf2){msWrite(mid,{[el.dataset.msf2]:v.slice(0,600)})}});
 
-function render(){for(const k in TMFB){const t=S.teams[k];if(t&&fbOn(TMFB[k][0])&&t.name!==TMFB[k][1].name)Object.assign(t,TMFB[k][1])}
+function render(){try{pmBoot()}catch(x){}for(const k in TMFB){const t=S.teams[k];if(t&&fbOn(TMFB[k][0])&&t.name!==TMFB[k][1].name)Object.assign(t,TMFB[k][1])}
  const a=document.activeElement;
- if(a&&$('#view').contains(a)&&a.matches('input,select,textarea')){S.dirty=true;if(route()==='fans'||route()==='cchat')fcPaint();return}
+ if(a&&$('#view').contains(a)&&a.matches('input,select,textarea')){S.dirty=true;if(route()==='fans'||route()==='cchat'||route()==='pm')fcPaint();return}
  S.dirty=false;
  const r=route();
- $('#nav').innerHTML=ROUTES.filter(([k])=>(k!=='next'||k===r||drawOpen())&&(k!=='cchat'||k===r||cchatOn())).map(([k,l])=>`<button type="button" data-go="${k}" class="${k===r?'on':''}" ${k===r?'aria-current="page"':''}>${l}${k==='cchat'&&ccUnread()?`<span class="nb">${ccUnread()}</span>`:''}${k==='fans'&&k!==r&&!fcVisited()?'<span class="nb nw">New</span>':''}</button>`).join('');if(S.navR!==r){if(S.navR&&(S.navR==='fans'||S.navR==='cchat'||r==='fans'||r==='cchat')){S.fcRe=null;S.fcSel=null;S.fcDraft=''}S.navR=r;if(window.navShow)setTimeout(navShow,0)}
+ $('#nav').innerHTML=ROUTES.filter(([k])=>(k!=='next'||k===r||drawOpen())&&(k!=='cchat'||k===r||cchatOn())&&(k!=='pm'||k===r||pmCm()||pmMine().length>0)&&(k!=='report'||k===r||(typeof isOwner==='function'&&isOwner()))).map(([k,l])=>`<button type="button" data-go="${k}" class="${k===r?'on':''}" ${k===r?'aria-current="page"':''}>${l}${k==='cchat'&&ccUnread()?`<span class="nb">${ccUnread()}</span>`:''}${k==='pm'&&pmUnread()?`<span class="nb">${pmUnread()}</span>`:''}${k==='fans'&&k!==r&&!fcVisited()?'<span class="nb nw">New</span>':''}</button>`).join('');if(S.navR!==r){if(S.navR&&(['fans','cchat','pm'].includes(S.navR)||['fans','cchat','pm'].includes(r))){S.fcRe=null;S.fcSel=null;S.fcDraft=''}S.navR=r;if(window.navShow)setTimeout(navShow,0)}
+ try{const dk=r+bwToday();S.stDone=S.stDone||{};if(ST_R.includes(r)&&!S.stDone[dk]&&sharedDb()&&S.db){S.stDone[dk]=1;stOnce('r_'+r);stTick()}}catch(x){}
  let note='';
  if(S.tried&&!S.db)note='The live scores can’t be reached right now, so you’re seeing the fixtures only. Check the signal and reload.';
  else if(S.user&&S.write!==true&&!S.checking&&route()==='setup')note='This Google account isn’t on the committee list, so it can only view.';
  else if(S.stale)note='The saved match data can’t be reached yet, so what you see may be out of date.';
  const loading=!S.tried||(S.db&&!(S.got.t&&S.got.m)&&!S.stale);
- const views={home:vHome,match:vLive,msheet:vMSheet,fixtures:vFix,table:vTable,squads:vSquads,reps:vReps,stats:vStats,susp:vSusp,next:vNext,awards:vAwards,gallery:vGallery,cchat:vCChat,fans:vFans,committee:vCommittee,docs:vDocs,rules:vRules,setup:vSetup};
+ const views={home:vHome,match:vLive,msheet:vMSheet,fixtures:vFix,table:vTable,squads:vSquads,reps:vReps,stats:vStats,susp:vSusp,next:vNext,awards:vAwards,gallery:vGallery,cchat:vCChat,fans:vFans,pm:vPm,report:vReport,committee:vCommittee,docs:vDocs,rules:vRules,setup:vSetup};
  const body=loading&&!Object.keys(S.matches).length?`<div class="empty"><h2>Loading</h2><p>Getting the match data…</p></div>`:views[r]();
  if(r==='match')cur()&&(S.cm=cur().id);
  {const t0=$('#ticker .tkin'),tsl=t0?t0.scrollLeft:0;$('#ticker').innerHTML=ticker();const t1=$('#ticker .tkin');if(t1&&tsl)t1.scrollLeft=tsl;setTimeout(tkArrows,0)}
@@ -727,7 +729,7 @@ function vHome(){
  const cm=clist(),named=cm.filter(x=>String(x.name||'').trim());
  const first=L[0],last=L[L.length-1];
  const kc=p==='pre'?kickoff(m):0,cdn=kc&&kc>Date.now()?`<div class="cdn" data-cdn="${esc(m.id)}">${cdnHtml(kc)}</div>`:'';
- return `${todayCard(L)}<section class="hero" aria-label="Featured match" style="--hc:${col(T(m.home)&&T(m.home).color)};--ac:${col(T(m.away)&&T(m.away).color)}"><div class="hl">${badge}<span>${esc([STG[st],p==='pre'?'':fdate(m.date)].filter(Boolean).join(' · '))}</span></div>
+ return `${todayCard(L)}${teamAsk()}<section class="hero" aria-label="Featured match" style="--hc:${col(T(m.home)&&T(m.home).color)};--ac:${col(T(m.away)&&T(m.away).color)}"><div class="hl">${badge}<span>${esc([STG[st],p==='pre'?'':fdate(m.date)].filter(Boolean).join(' · '))}</span></div>
  <div class="hm">${ht(m.home)}${mid}${ht(m.away)}</div>${cdn}
  <div class="hf"><span>${esc(mvenue(m))}${p==='pre'?` · <b>${esc(countdown(m))}</b>`:''}</span><button class="btn pri" type="button" data-open="${esc(m.id)}">Match centre</button></div></section>
  <section class="fcpromo" aria-label="Fans’ corner"><div class="fcph"><small>New · Fans’ corner</small><b>Join the fans’ chat</b><span>Chat with other fans, ask questions and cheer your team, right here in the app. No sign in needed.</span><button type="button" class="btn pri fcgo" data-go="fans">Open the fans’ chat ›</button></div>
@@ -756,7 +758,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('#shareApp,
 /* ---------- fans' corner ---------- */
 /* With a shared database, fans' messages are saved for the committee. On a phone-only copy they are sent by WhatsApp or email instead. */
 const sharedDb=()=>!!S.db&&(typeof LDB==='undefined'||S.db!==LDB);
-const FT={question:'Question',comment:'Comment',complaint:'Complaint'},FST={new:'New',answered:'Answered',resolved:'Resolved'};
+const FT={question:'Question',comment:'Comment',complaint:'Complaint',teamlist:'Team list correction'},FST={new:'New',answered:'Answered',resolved:'Resolved'};
 /* Where fans' messages go while there is no shared database. Set in the app itself so every phone uses the same contact. */
 const FAN_CONTACT={wa:'26772828200',email:''};
 const waNum=()=>String(FAN_CONTACT.wa||'').replace(/[^\d]/g,''),fanMail=()=>String(FAN_CONTACT.email||'').trim();
@@ -878,7 +880,7 @@ function fcMsgs(){const L=fcList(),adm=canW();if(!L.length)return '<p class="wem
  return out}
 
 /* WhatsApp-style replies: press and hold (or right-click) for options, swipe right to reply, tap a quote to jump to the original */
-const chList=()=>route()==='cchat'?ccList():fcList();
+const chList=()=>route()==='cchat'?ccList():route()==='pm'?pmList():fcList();
 const reSnip=t=>String(t||'').replace(/\s*\n\s*/g,' ').slice(0,120);
 function fcReplyTo(k){const c=chList().find(x=>x.src+'/'+x.id===k);if(!c)return;S.fcRe={n:c.name||'Fan',t:reSnip(c.text)};S.fcSel=null;fcRender();const t=$('#fcmsg');if(t)t.focus()}
 function fcCopy(t){const done=()=>toast('Message copied');try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fcCopyOld(t,done));return}}catch(x){}fcCopyOld(t,done)}
@@ -907,7 +909,7 @@ function fcJump(n,t,before){const c=fcFind(n,t,before);if(c){fcFlash(c);return}
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.fcSel&&route()==='fans'){S.fcSel=null;fcPaint()}});
 })();
 const fcRender=()=>{const a=document.activeElement;if(a&&(a.id==='fcmsg'||a.id==='fcname')&&a.blur)a.blur();render()};
-function fcPaint(){const b=$('#wmsgs');if(!b)return;const atB=b.scrollHeight-b.scrollTop-b.clientHeight<90;b.innerHTML=route()==='cchat'?ccMsgs():fcMsgs();if(atB)b.scrollTop=b.scrollHeight}
+function fcPaint(){const b=$('#wmsgs');if(!b)return;const atB=b.scrollHeight-b.scrollTop-b.clientHeight<90;b.innerHTML=route()==='cchat'?ccMsgs():route()==='pm'?pmMsgs():fcMsgs();if(atB)b.scrollTop=b.scrollHeight}
 const fcVisited=()=>{try{return localStorage.getItem('mml-fcvisit')==='1'}catch(x){return true}};
 const FEAT={"id": "pred-2026", "by": "Teff", "img": "featured/team-predictions.jpg", "alt": "A Mamolema team lined up on the pitch", "title": "🏆MAMOLEMA TOURNAMENT – MY TEAM-BY-TEAM PREDICTIONS & ANALYSIS ⚽🔥", "paras": ["1. Mountain ⛰\nThis year, I'm betting on Mountain! For the past three seasons, they've been introducing youngsters, and I believe the boys are now ready for the battle. Don't underestimate them –ke di underdogs!🤣🔥coach George is bringing beautiful football ⚽🔥", "2. Mathasela\nA team with experience and a rich Mamolema Tournament history. As the 2025 Bobirwa Champions League winners, expectations are high from the Reds Machine. If they keep their camp focused and avoid unnecessary disruptions, they're capable of going all the way. 🔴🔥", "3. Magotlhong AKA Mosadimogolo\nThe Blues have endured a long trophy drought, but they managed to turn things around during the 2023/2024 season. After narrowly missing out last season, I believe they'll be coming back stronger and ready to fight for the trophy! 🔵🔥They also have youngsters who have quality 🔥Not forgetting experienced player's who can them, the likes of Iniesta,Mocks, Maada to name a few.", "4. Maruleng FC\nThe defending champions! The Green Marine faithful will be expecting nothing less than another strong campaign. Having tasted Champions League glory, they'll be hungry for more. They have a quality squad with experienced players who have featured in the elite league. They don't need many new signings; they just need to keep their camp together and focused. 🟢🏆", "5. Mogobewamong\nThe new babies! 👶🔥 They'll be coming into this tournament with something to prove. Last season must have taught them valuable lessons about their opponents. Now they know their rivals' strengths and weaknesses, and I believe they'll be ready to compete and cause a few surprises!", "One thing to expect-Mamolema promises fireworks! ⚽🔥🏆"]};
 function featCard(){const F=FEAT;if(!F||!F.title)return '';const P=F.paras.map(t=>`<p>${esc(t)}</p>`);
@@ -934,9 +936,11 @@ function vFans(){try{localStorage.setItem('mml-fcvisit','1')}catch(x){}need('fan
  <form class="wform" id="fcf" autocomplete="off"><button type="button" class="wemb${S.fcEmo?' on':''}" data-emot aria-label="${S.fcEmo?'Close emojis':'Emojis'}" aria-expanded="${S.fcEmo}">\ud83d\ude0a</button>${canW()?'<button type="button" class="wemb" data-vidpick aria-label="Post a video">\ud83c\udfac</button>':''}<textarea id="fcmsg" rows="1" maxlength="500" placeholder="Message" aria-label="Message">${esc(S.fcDraft)}</textarea><button class="wsend" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10.1 15 12 3.4 13.9z"/></svg></button></form>
  ${S.fcEmo?`<div class="wemo" role="group" aria-label="Emojis">${EMO.map(e=>`<button type="button" data-emo="${e}">${e}</button>`).join('')}</div>`:''}
  ${!ask?`<small class="wme">Chatting as <b>${esc(nm)}</b>${cm?' \u00b7 your messages show as Committee':''}${cm&&myCm()?'':` \u00b7 <button class="link" type="button" data-fcrn>Change name</button>`}</small>`:''}</div></section>`;
- return head+chat+priv+waB+inbox}
+ const pmc=adm?(()=>{const C=pmConvs(),u=C.filter(c=>c.unread).length,o=C.filter(c=>c.open).length;return `<div class="sec"><div class="card pmcard"><div><b>Private messages</b><small>${u?u+' new \u00b7 ':''}${o} open chat${o===1?'':'s'}</small></div><button class="btn pri sm" type="button" data-go="pm">Open</button></div></div>`})():'';
+ const priv2=`<div class="sec"><button class="btn" type="button" data-go="pm">${pmMine().length?'Your private chat with the committee':'Send the committee a private message'}</button></div>`;
+ return head+chat+(pmCanCrypto()?priv2:priv)+waB+pmc}
 /* new messages show straight away, even while someone is typing */
-function fcSend(){if(route()==='cchat')return ccSend();if(!sharedDb())return;const ni=$('#fcname'),ta=$('#fcmsg');let name=ni?String(ni.value||'').trim().slice(0,40):fcName();const text=String((ta&&ta.value)||S.fcDraft||'').trim().slice(0,500);
+function fcSend(){if(route()==='cchat')return ccSend();if(route()==='pm')return pmSend();if(!sharedDb())return;const ni=$('#fcname'),ta=$('#fcmsg');let name=ni?String(ni.value||'').trim().slice(0,40):fcName();const text=String((ta&&ta.value)||S.fcDraft||'').trim().slice(0,500);
  if(!name){toast('Type your name first, so others know who is talking.');if(ni)ni.focus();return}
  if(!text)return;const last=Number(localStorage.getItem('mml-lastchat')||0);if(Date.now()-last<1000)return void toast('Slow down a little, then send again.');
  const cm=fcAmCm();try{localStorage.setItem('mml-lastchat',String(Date.now()));if(!cm||!myCm())localStorage.setItem('mml-chatname',name)}catch(x){}
@@ -1008,6 +1012,169 @@ function ccMsgs(){const L=ccList();if(!L.length)return '<p class="wempty">No mes
   const re=c.re&&c.re.t?`<span class="wq" data-fcq="1" data-qn="${esc(c.re.n)}" data-qt="${esc(c.re.t)}" data-qb="${esc(c.at||0)}" style="--qc:${fcCol(c.re.n)}" title="Show the original message"><b>${esc(c.re.n)}</b><span>${esc(c.re.t)}</span></span>`:'';
   out+=`<div class="wm${mine?' me':''}${same?' cont':''}${sel?' sel':''}" data-k="${k}"><div class="wrow"><span class="wsw" aria-hidden="true">${FCRA}</span><button type="button" class="wbub" data-fcm="${k}" aria-label="Message from ${esc(c.name)}. Press and hold for options">${who}${re}<span class="wx${fcBig(c.text)?' big':''}">${esc(c.text)}</span><span class="wt">${esc(fcT(c.at))}</span></button><button type="button" class="wra" data-fcre="${k}" aria-label="Reply to ${esc(c.name)}">${FCRA}</button></div>${sel?`<div class="wact" role="menu"><button type="button" role="menuitem" data-fcre="${k}">${FCRA}<span>Reply</span></button><button type="button" role="menuitem" data-fccopy="${k}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg><span>Copy</span></button><button type="button" role="menuitem" class="dan" data-fcdel="${k}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg><span>Delete</span></button><button type="button" role="menuitem" data-fcx aria-label="Close options">\u00d7</button></div>`:''}</div>`}
  return out}
+/* private messages: a two-way WhatsApp-style chat between one person and the committee, built on what the published rules already allow.
+   The sender's messages go to the committee-only inbox (feedback). The committee's replies are stored encrypted with a key only that
+   sender's phone and the committee know (it travels inside the sender's committee-only message), so nobody else can read them. */
+const PMK={teamlist:'Team list correction',question:'Question',comment:'Comment',complaint:'Complaint'};
+const PMRE=/^pm([A-Za-z0-9]{18})$/;
+const pmB64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),pmUnB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const pmHash=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
+const PMC={};
+async function pmKeys(sec){if(PMC[sec])return PMC[sec];const c=[...await pmHash('c:'+sec)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,20);
+ const key=await crypto.subtle.importKey('raw',await pmHash('k:'+sec),'AES-GCM',false,['encrypt','decrypt']);return PMC[sec]={c,key}}
+async function pmEnc(sec,o){const {key}=await pmKeys(sec),iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(o)));return {iv:pmB64(iv),ct:pmB64(ct)}}
+async function pmDec(sec,d){try{const {key}=await pmKeys(sec);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:pmUnB64(d.iv)},key,pmUnB64(d.ct));return JSON.parse(new TextDecoder().decode(pt))}catch(x){return null}}
+const pmCanCrypto=()=>typeof crypto!=='undefined'&&!!crypto.subtle&&typeof TextEncoder!=='undefined';
+const pmNewSec=()=>{const a='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789',r=crypto.getRandomValues(new Uint8Array(18));return [...r].map(x=>a[x%62]).join('')};
+/* this phone's own conversations */
+const pmMine=()=>{try{const a=JSON.parse(localStorage.getItem('mml-pm2')||'[]');return Array.isArray(a)?a.filter(x=>x&&/^[A-Za-z0-9]{18}$/.test(x.s)):[]}catch(x){return []}};
+const pmSaveMine=a=>{try{localStorage.setItem('mml-pm2',JSON.stringify(a.slice(-10)))}catch(x){}};
+const pmSeenAll=()=>{try{return JSON.parse(localStorage.getItem('mml-pmseen')||'{}')||{}}catch(x){return {}}};
+const pmSeen=s=>Number(pmSeenAll()[s]||0);
+const pmCm=()=>canW()&&sharedDb();
+S.pmr=S.pmr||{};const PMU={};
+function pmArrived(sec,fromCm,name){if(document.visibilityState==='visible'&&route()==='pm'&&S.pmSel===sec)return;
+ if(navigator.vibrate)try{navigator.vibrate([120,60,120])}catch(x){}
+ if(document.visibilityState==='visible')toast(fromCm?'The committee replied to your private message':'Private message from '+(name||'someone'),'Open',()=>{S.pmSel=sec;location.hash='pm';render()})}
+/* replies (committee side writes them, both sides read them) */
+function pmWatchReplies(sec){if(PMU[sec]||!sharedDb()||!S.db||!pmCanCrypto())return;PMU[sec]='starting';
+ pmKeys(sec).then(({c})=>{let first=true;PMU[sec]=S.db.collection('pmr').where('c','==',c).onSnapshot(async s=>{const prev=S.pmr[sec]||{},o={};
+   await Promise.all(s.docs.map(async d=>{const v=d.data();const p=prev[d.id];o[d.id]=p&&p.iv===v.iv?p:{...(await pmDec(sec,v)||{bad:1}),id:d.id,iv:v.iv,at:Number(v.at)||0}}));
+   const isNew=Object.keys(o).filter(k=>!prev[k]&&!o[k].bad&&!o[k].sys);S.pmr={...S.pmr,[sec]:o};
+   if(!first&&isNew.length&&!pmCm())pmArrived(sec,true);first=false;if(route()==='pm'&&S.pmSel===sec&&document.visibilityState==='visible')pmMarkSeen(sec);sched()},()=>{delete PMU[sec]})}).catch(()=>{delete PMU[sec]})}
+/* committee: conversations come from the committee-only inbox */
+function pmConvs(){const g={};for(const f of Object.values(S.feedback||{})){const m=PMRE.exec(String(f.kind||''));if(!m)continue;const k=m[1];(g[k]=g[k]||{s:k,docs:[]}).docs.push(f)}
+ return Object.values(g).map(c=>{c.docs.sort((a,b)=>(a.at||0)-(b.at||0));const f0=c.docs[0],fl=c.docs[c.docs.length-1];const rp=Object.values(S.pmr[c.s]||{}).filter(x=>!x.bad);const lr=rp.reduce((a,x)=>!x.sys&&x.at>(a?a.at:0)?x:a,null);
+  const last=Math.max(fl.at||0,lr?lr.at:0);return {...c,name:fl.name||f0.name||'No name',phone:[...c.docs].reverse().map(d=>d.phone).find(Boolean)||'',topic:pmTopic(f0.msg),at:f0.at||0,last,
+   lw:lr&&lr.at>(fl.at||0)?'c':'s',pv:lr&&lr.at>(fl.at||0)?String(lr.text||''):pmBody(fl.msg),open:c.docs.some(d=>(d.status||'new')!=='resolved'),unread:c.docs.some(d=>(d.status||'new')==='new')}}).sort((a,b)=>b.last-a.last)}
+const PMTOP=/^\u{1F4DD} ([^\n]{1,40})\n/u,PMQ=/^\u21AA ([^\n]{1,40}?): ([^\n]*)\n/;
+const pmTopic=t=>{const m=PMTOP.exec(String(t||''));return m?m[1]:''};
+const pmBody=t=>String(t||'').replace(PMTOP,'').replace(PMQ,'');
+const pmQuote=t=>{const m=PMQ.exec(String(t||'').replace(PMTOP,''));return m?{n:m[1],t:m[2]}:null};
+function pmMsgList(sec){const out=[];const cm=pmCm();
+ if(cm){for(const c of pmConvs())if(c.s===sec)for(const d of c.docs)out.push({id:d.id,src:'feedback',name:d.name||'Fan',text:pmBody(d.msg),re:pmQuote(d.msg),at:d.at||0,cm:false})}
+ else{const me=pmMine().find(x=>x.s===sec);for(const m of (me&&me.sent)||[])out.push({id:'l'+m.at,src:'local',name:me.name||'You',text:m.text,re:m.re||null,at:m.at,cm:false})}
+ for(const r of Object.values(S.pmr[sec]||{}))if(!r.bad&&!r.sys&&r.text)out.push({id:r.id,src:'pmr',name:r.name||'Committee',text:String(r.text),re:r.re&&r.re.t?r.re:null,at:r.at,cm:true});
+ return out.sort((a,b)=>a.at-b.at)}
+function pmList(){return S.pmSel?pmMsgList(S.pmSel):[]}
+function pmMarkSeen(sec){const mx=Math.max(0,...pmMsgList(sec).map(c=>c.at||0));if(mx>pmSeen(sec))try{const o=pmSeenAll();o[sec]=mx;localStorage.setItem('mml-pmseen',JSON.stringify(o))}catch(x){}
+ if(pmCm())for(const c of pmConvs())if(c.s===sec)for(const d of c.docs)if((d.status||'new')==='new')W('feedback/'+d.id,()=>S.db.doc('feedback/'+d.id).update({status:'answered'}),'Not saved')}
+function pmBoot(){if(!sharedDb()||!S.db||!pmCanCrypto())return;for(const m of pmMine())pmWatchReplies(m.s);if(pmCm()){need('feedback');for(const c of pmConvs())pmWatchReplies(c.s)}}
+window.pmBoot=pmBoot;
+function pmUnread(){if(!sharedDb())return 0;if(pmCm())return pmConvs().filter(c=>c.unread).length;let n=0;for(const m of pmMine())n+=Object.values(S.pmr[m.s]||{}).filter(r=>!r.bad&&!r.sys&&r.at>pmSeen(m.s)).length;return n}
+window.pmUnread=pmUnread;
+function pmMsgs(){const L=pmList(),cm=pmCm();if(!L.length)return '<p class="wempty">No messages yet.</p>';
+ let out='',day='',prev=null;
+ for(const c of L){const d=fcDay(c.at);if(d!==day){day=d;prev=null;out+=`<div class="wday"><span>${esc(fcDayLabel(c.at))}</span></div>`}
+  const mine=cm?c.cm:!c.cm,same=prev&&prev.name===c.name&&!!prev.cm===!!c.cm&&(c.at-prev.at)<5*60e3,k=esc(c.src+'/'+c.id),sel=S.fcSel===c.src+'/'+c.id;prev=c;
+  const tag=c.cm?'<span class="cmb">Committee</span>':'';
+  const who=(mine&&!cm)||same?'':`<b class="wn" style="color:${c.cm?'var(--gold)':fcCol(c.name)}">${mine?'':esc(c.name)}${tag}</b>`;
+  const re=c.re&&c.re.t?`<span class="wq" data-fcq="1" data-qn="${esc(c.re.n)}" data-qt="${esc(c.re.t)}" data-qb="${esc(c.at||0)}" style="--qc:${fcCol(c.re.n)}" title="Show the original message"><b>${esc(c.re.n)}</b><span>${esc(c.re.t)}</span></span>`:'';
+  const del=cm&&c.src!=='local';
+  out+=`<div class="wm${mine?' me':''}${c.cm?' cmt':''}${same?' cont':''}${sel?' sel':''}" data-k="${k}"><div class="wrow"><span class="wsw" aria-hidden="true">${FCRA}</span><button type="button" class="wbub" data-fcm="${k}" aria-label="Message from ${esc(c.name)}. Press and hold for options">${who}${re}<span class="wx${fcBig(c.text)?' big':''}">${esc(c.text)}</span><span class="wt">${esc(fcT(c.at))}</span></button><button type="button" class="wra" data-fcre="${k}" aria-label="Reply to ${esc(c.name)}">${FCRA}</button></div>${sel?`<div class="wact" role="menu"><button type="button" role="menuitem" data-fcre="${k}">${FCRA}<span>Reply</span></button><button type="button" role="menuitem" data-fccopy="${k}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg><span>Copy</span></button>${del?`<button type="button" role="menuitem" class="dan" data-fcdel="${k}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg><span>Delete</span></button>`:''}<button type="button" role="menuitem" data-fcx aria-label="Close options">\u00d7</button></div>`:''}</div>`}
+ return out}
+const pmWhen=t=>new Date(t||0).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Gaborone'});
+function pmOldInbox(){const L=Object.values(S.feedback||{}).filter(x=>!PMRE.test(String(x.kind||''))).sort((a,b)=>(b.at||0)-(a.at||0));if(!L.length)return '';const open=L.filter(x=>(x.status||'new')!=='resolved');
+ return `<div class="sec"><h2>Earlier messages <small>${open.length} open</small></h2><p class="hint" style="margin-top:0">Sent with the old form, so they can\u2019t be answered in the app. Use the phone number if one was given.</p><div class="rowl">${L.map(x=>`<div class="fb ${esc(x.status||'new')}"><div class="fbh"><b>${esc(x.name||'No name')}</b><small>${esc(FT[x.kind]||PMK[x.kind]||'Message')} \u00b7 ${pmWhen(x.at)}${x.phone?' \u00b7 '+esc(x.phone):''}</small></div><p>${esc(x.msg||'')}</p><div class="fbs">${Object.entries(FST).map(([k,l])=>`<button type="button" class="btn sm ${((x.status||'new')===k)?'pri':''}" data-fbst="${esc(x.id)}" data-v="${k}">${l}</button>`).join('')}</div></div>`).join('')}</div></div>`}
+function pmForm(){const nm=(S.rep&&S.rep.name)||localStorage.getItem('mml-chatname')||'';
+ return `<form class="card" id="pmnew" autocomplete="off"><h2 style="margin-top:0">New private message</h2><div class="seg" role="radiogroup" aria-label="What is it about">${Object.entries(PMK).map(([k,l],i)=>`<label><input type="radio" name="kind" value="${k}" ${(S.rep?k==='teamlist':i===1)?'checked':''}><span>${l}</span></label>`).join('')}</div>
+ <div class="row2b" style="margin-top:10px"><label class="f">Your name<input name="name" maxlength="60" placeholder="Name" value="${esc(nm)}"></label><label class="f">Phone (optional)<input name="phone" inputmode="tel" maxlength="20" placeholder="If you\u2019d like a call back"></label></div>
+ <label class="f">Message<textarea name="msg" maxlength="900" rows="4" placeholder="Write your message to the committee"></textarea></label>
+ <div class="adds"><button class="btn pri" type="submit">Send to the committee</button></div>
+ <p class="hint">Only you and the committee can read this chat. The committee replies here, like WhatsApp. Open the app to see replies on this phone.</p></form>`}
+function vPm(){const cm=pmCm(),head=`<div class="pghead"><h1>Private <i>messages</i></h1><p>${cm?'One-to-one chats between the committee and the people who wrote to it. Only signed-in committee members see this list.':'Your private chat with the committee. Only you and the committee can read it.'}</p></div>`;
+ if(!sharedDb())return head+'<div class="sec"><p class="hint">Private messages work on the live app.</p></div>';
+ if(!pmCanCrypto())return head+'<div class="sec"><p class="hint">This browser can\u2019t open private chats. Open the app in Chrome or Safari.</p></div>';
+ if(cm)need('feedback');pmBoot();
+ const convs=cm?pmConvs():[],mine=pmMine(),sec=S.pmSel&&(cm?convs.some(c=>c.s===S.pmSel):mine.some(m=>m.s===S.pmSel))?S.pmSel:null;
+ if(sec){pmWatchReplies(sec);setTimeout(()=>pmMarkSeen(sec),0);const cv=cm?convs.find(c=>c.s===sec):null,me=cm?null:mine.find(m=>m.s===sec);
+  const res=cm?!cv.open:Object.values(S.pmr[sec]||{}).filter(r=>r.sys).sort((a,b)=>b.at-a.at).map(r=>r.sys)[0]==='resolved';
+  const title=cm?cv.name:'Mamolema Committee',topic=cm?cv.topic:(me&&PMK[me.kind])||'';
+  const top=`<button class="link" type="button" data-pmsel="">\u2190 All private messages</button><div class="card pmh"><div><b>${esc(title)}</b><small>${esc(topic||'Private message')}${cm&&cv.phone?` \u00b7 <a href="tel:${esc(String(cv.phone).replace(/[^\d+]/g,''))}">${esc(cv.phone)}</a>`:''}</small></div><span class="pmst ${res?'res':''}">${res?'Resolved':'Open'}</span>${cm?`<button class="btn sm" type="button" data-pmres="${res?'open':'resolved'}">${res?'Reopen':'Mark resolved'}</button>`:''}</div>`;
+  const chat=`<section class="wa pma" aria-label="Private chat"><div class="wah"><img src="${esc((document.querySelector('img[alt="Mamolema Tournament logo"]')||{}).src||'')}" alt=""><div><b>${esc(title)}</b><small>\u{1F512} Only ${cm?'this person':'you'} and the committee can read this</small></div></div>
+  <div class="wmsgs" id="wmsgs" role="log" aria-live="polite">${pmMsgs()}</div>
+  <div class="wcomp">${S.fcRe?`<div class="wreb" style="--qc:${fcCol(S.fcRe.n)}"><div><b>Replying to ${esc(S.fcRe.n)}</b><span>${esc(S.fcRe.t)}</span></div><button type="button" data-fcrex aria-label="Cancel reply">\u00d7</button></div>`:''}
+  <form class="wform" id="pmf" autocomplete="off"><button type="button" class="wemb${S.fcEmo?' on':''}" data-emot aria-label="${S.fcEmo?'Close emojis':'Emojis'}" aria-expanded="${S.fcEmo}">\ud83d\ude0a</button><textarea id="fcmsg" rows="1" maxlength="900" placeholder="${cm?'Reply as the committee':'Message the committee'}" aria-label="Message">${esc(S.fcDraft)}</textarea><button class="wsend" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10.1 15 12 3.4 13.9z"/></svg></button></form>
+  ${S.fcEmo?`<div class="wemo" role="group" aria-label="Emojis">${EMO.map(e=>`<button type="button" data-emo="${e}">${e}</button>`).join('')}</div>`:''}
+  ${cm?`<small class="wme">Replying as <b>${esc(ccMe()||'Committee')}</b> \u00b7 marked Committee</small>`:''}</div></section>`;
+  return head+top+chat}
+ if(cm){const open=convs.filter(c=>c.open),done=convs.filter(c=>!c.open);
+  const row=c=>`<button type="button" class="pmrow${c.unread?' un':''}" data-pmsel="${esc(c.s)}"><span class="pmav" style="--qc:${fcCol(c.name)}">${esc(ini(c.name))}</span><span class="pmtx"><b>${esc(c.name)}${c.topic?`<small>${esc(c.topic)}</small>`:''}</b><span>${c.lw==='c'?'Committee: ':''}${esc(String(c.pv).slice(0,90))}</span></span><span class="pmtm">${esc(fcT(c.last))}${c.unread?'<i class="nb">New</i>':''}</span></button>`;
+  return head+`<div class="sec"><h2>Open <small>${open.length}</small></h2>${open.map(row).join('')||'<p class="hint">No open private chats.</p>'}</div>${done.length?`<div class="sec"><h2>Resolved <small>${done.length}</small></h2>${done.map(row).join('')}</div>`:''}${pmOldInbox()}`}
+ const rows=mine.map(m=>{const L=pmMsgList(m.s),l=L[L.length-1],un=Object.values(S.pmr[m.s]||{}).filter(r=>!r.bad&&!r.sys&&r.at>pmSeen(m.s)).length;
+  return `<button type="button" class="pmrow${un?' un':''}" data-pmsel="${esc(m.s)}"><span class="pmav">\u{1F512}</span><span class="pmtx"><b>Mamolema Committee<small>${esc(PMK[m.kind]||'Message')}</small></b><span>${l?(l.cm?'Committee: ':'You: ')+esc(String(l.text).slice(0,90)):''}</span></span><span class="pmtm">${l?esc(fcT(l.at)):''}${un?`<i class="nb">${un}</i>`:''}</span></button>`}).reverse();
+ return head+(rows.length?`<div class="sec"><h2>Your chats with the committee</h2>${rows.join('')}</div>`:'')+`<div class="sec">${rows.length&&!S.pmNew?`<button class="btn" type="button" data-pmnew>Start a new private message</button>`:pmForm()}</div>`}
+async function pmStart(f){const d=new FormData(f),name=String(d.get('name')||'').trim().slice(0,60),phone=String(d.get('phone')||'').trim().slice(0,20),msg=String(d.get('msg')||'').trim().slice(0,900),kind=PMK[d.get('kind')]?String(d.get('kind')):'question';
+ if(!name)return void toast('Add your name, so the committee knows who wrote.');if(!msg)return void toast('Write your message first.');
+ const btn=f.querySelector('button[type=submit]');if(btn)btn.disabled=true;try{localStorage.setItem('mml-chatname',name.slice(0,40))}catch(x){}
+ const sec=pmNewSec(),at=Date.now();
+ try{await S.db.collection('feedback').doc().set({name,phone,kind:'pm'+sec,msg:'\u{1F4DD} '+PMK[kind]+'\n'+msg,status:'new',at});
+  const a=pmMine();a.push({s:sec,at,name,phone,kind,sent:[{text:msg,at}]});pmSaveMine(a);S.pmSel=sec;S.pmNew=false;pmWatchReplies(sec);if(window.stOnce)stOnce('pm');toast('Sent. The committee\u2019s replies will show here.');render()}
+ catch(x){toast('Message not sent. Check the signal and try again.')}finally{if(btn)btn.disabled=false}}
+async function pmSend(){const sec=S.pmSel,cm=pmCm();if(!sec||!sharedDb())return;const ta=$('#fcmsg'),body=String((ta&&ta.value)||S.fcDraft||'').trim().slice(0,900);if(!body)return;
+ const last=Number(localStorage.getItem('mml-lastpm')||0);if(Date.now()-last<1000)return;try{localStorage.setItem('mml-lastpm',String(Date.now()))}catch(x){}
+ const at=Date.now(),re=S.fcRe?{n:String(S.fcRe.n).replace(/[\n:]/g,' ').slice(0,40),t:reSnip(S.fcRe.t).slice(0,120)}:null;
+ const keep={d:S.fcDraft,re:S.fcRe};S.fcDraft='';S.fcRe=null;S.fcSel=null;if(ta){ta.value='';ta.style.height=''}
+ const fail=()=>{S.fcDraft=keep.d||body;S.fcRe=keep.re;render()};
+ if(cm){const cv=pmConvs().find(c=>c.s===sec);if(!cv)return fail();const {c}=await pmKeys(sec);const e=await pmEnc(sec,{name:String(ccMe()||'Committee').slice(0,60),text:body,re,at});const r=S.db.collection('pmr').doc();
+  const ok=await W('pmr/'+r.id,()=>r.set({c,iv:e.iv,ct:e.ct,at}),'Reply not sent');if(!ok)return fail();
+  S.pmr={...S.pmr,[sec]:{...(S.pmr[sec]||{}),[r.id]:{name:ccMe()||'Committee',text:body,re,at,id:r.id,iv:e.iv}}};
+  for(const d of cv.docs)if((d.status||'new')==='new')W('feedback/'+d.id,()=>S.db.doc('feedback/'+d.id).update({status:'answered'}),'Not saved')}
+ else{const me=pmMine(),m=me.find(x=>x.s===sec);if(!m)return fail();
+  try{await S.db.collection('feedback').doc().set({name:String(m.name||'Fan').slice(0,60),phone:String(m.phone||'').slice(0,30),kind:'pm'+sec,msg:(re?`\u21AA ${re.n}: ${re.t}\n`:'')+body,status:'new',at})}catch(x){toast('Message not sent. Check the signal and try again.');return fail()}
+  m.sent=[...(m.sent||[]),{text:body,at,...(re?{re}:{})}].slice(-200);pmSaveMine(me)}
+ pmMarkSeen(sec);const a=document.activeElement;if(a&&a.blur)a.blur();render();const b=$('#wmsgs');if(b)b.scrollTop=b.scrollHeight}
+document.addEventListener('submit',e=>{const f=e.target;if(f.id==='pmf'){e.preventDefault();pmSend()}else if(f.id==='pmnew'){e.preventDefault();pmStart(f)}});
+document.addEventListener('click',async e=>{const s=e.target.closest('[data-pmsel]');if(s){S.pmSel=s.dataset.pmsel||null;S.fcRe=null;S.fcSel=null;S.fcDraft='';if(route()!=='pm')location.hash='pm';else{render();window.scrollTo(0,0)}return}
+ if(e.target.closest('[data-pmnew]')){S.pmNew=true;render();return}
+ const r=e.target.closest('[data-pmres]');if(r&&pmCm()&&S.pmSel){const v=r.dataset.pmres==='resolved'?'resolved':'answered',sec=S.pmSel,cv=pmConvs().find(c=>c.s===sec);if(!cv)return;
+  for(const d of cv.docs)W('feedback/'+d.id,()=>S.db.doc('feedback/'+d.id).update({status:v}),'Not saved');
+  try{const {c}=await pmKeys(sec),at=Date.now(),e2=await pmEnc(sec,{sys:v==='resolved'?'resolved':'open',at});const rr=S.db.collection('pmr').doc();W('pmr/'+rr.id,()=>rr.set({c,iv:e2.iv,ct:e2.ct,at}),'Not saved')}catch(x){}
+  toast(v==='resolved'?'Marked resolved':'Reopened');return}});
+
+/* engagement counts for the owner's report: numbers only, never names */
+const ST_R=['home','match','msheet','fixtures','table','stats','squads','reps','fans','gallery','awards','susp','rules','committee','docs','pm'];
+const ST_T=['mogobewamanong','mathasela','mountain','magothong','mathathai'];
+/* each count is its own small counter next to the daily phone count, so it works with the published rules */
+function stInc(k){if(!sharedDb()||!S.db||typeof firebase==='undefined'||!/^[a-z0-9_]{1,30}$/.test(k))return;try{S.db.doc('visits/'+bwToday()+'~'+k).set({n:firebase.firestore.FieldValue.increment(1)},{merge:true}).catch(()=>{})}catch(x){}}
+function stOnce(k){if(!sharedDb()||!S.db||typeof firebase==='undefined')return;const day=bwToday(),key='mml-st-'+day;let o={};try{o=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(x){}if(o[k])return;o[k]=1;try{localStorage.setItem(key,JSON.stringify(o));for(let i=localStorage.length-1;i>=0;i--){const n=localStorage.key(i);if(n&&n.startsWith('mml-st-')&&n!==key)localStorage.removeItem(n)}}catch(x){}stInc(k)}
+window.stOnce=stOnce;
+const myTeam=()=>{let t='';try{t=localStorage.getItem('mml-team')||''}catch(x){}if(!t&&typeof pushPrefs==='function'){const p=pushPrefs();t=p&&p.team||''}return ST_T.includes(t)?t:''};
+let stVis=0;
+function stTick(){if(!sharedDb()||!S.db)return;try{if(!localStorage.getItem('mml-first')){localStorage.setItem('mml-first',String(Date.now()));stOnce('n')}}catch(x){}const t=myTeam();if(t)stOnce('tm_'+t)}
+function stSession(){if(document.visibilityState==='visible'){if(!stVis)stVis=Date.now();return}if(!stVis)return;const s=(Date.now()-stVis)/1000;stVis=0;if(s<5)return;stInc(s<60?'t1':s<300?'t2':s<900?'t3':s<1800?'t4':'t5')}
+document.addEventListener('visibilitychange',stSession);window.addEventListener('pagehide',()=>{if(document.visibilityState==='visible'){const v=stVis;stVis=0;if(v){const s=(Date.now()-v)/1000;if(s>=5)stInc(s<60?'t1':s<300?'t2':s<900?'t3':s<1800?'t4':'t5')}}});
+setTimeout(()=>{if(document.visibilityState==='visible')stVis=Date.now()},0);
+document.addEventListener('play',e=>{if(e.target&&e.target.tagName==='VIDEO')stOnce('vp')},true);
+function teamAsk(){if(myTeam())return '';let no='';try{no=localStorage.getItem('mml-teamno')||''}catch(x){}if(no)return '';const L=ST_T.filter(t=>T(t));if(!L.length)return '';
+ return `<section class="tmask" aria-label="Which team do you support?"><b>Which team do you support?</b><div class="tmrow">${L.map(t=>`<button type="button" class="tmb" data-myteam="${esc(t)}">${crest(t,30)}<span>${esc(short(t))}</span></button>`).join('')}</div><button type="button" class="link" data-myteam="">Not now</button></section>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-myteam]');if(!b)return;const t=b.dataset.myteam;try{if(t&&ST_T.includes(t)){localStorage.setItem('mml-team',t);stOnce('tm_'+t);toast('Thanks! Go '+short(t)+'!')}else localStorage.setItem('mml-teamno','1')}catch(x){}render()});
+/* owner's report */
+function loadReport(){if(S.rep2==='loading'||!sharedDb()||!S.db)return;if(S.rep2&&Date.now()-S.rep2.at<60e3)return;S.rep2=S.rep2&&S.rep2.at?{...S.rep2,busy:1}:'loading';
+ const days=[...Array(14)].map((_,i)=>new Date(Date.now()+2*3600e3-i*864e5).toISOString().slice(0,10));
+ S.db.collection('visits').get().then(q=>{const by={};q.docs.forEach(d=>{const [dy,k]=d.id.split('~');const n=Number(d.data().n)||0;(by[dy]=by[dy]||{v:0,s:{}});if(k)by[dy].s[k]=n;else by[dy].v=n});
+  S.rep2={at:Date.now(),rows:days.map(dy=>({day:dy,v:(by[dy]||{}).v||0,s:(by[dy]||{}).s||{}}))};sched()}).catch(()=>{S.rep2={at:Date.now(),rows:days.map(dy=>({day:dy,v:0,s:{}}))};sched()})}
+function vReport(){const head=`<div class="pghead"><h1>Engagement <i>report</i></h1><p>How many phones use the app and what they do. Counts only: fans are never named.</p></div>`;
+ if(!(typeof isOwner==='function'&&isOwner()))return head+'<div class="sec"><p class="hint">Only the app owner can see this report. Sign in on the Admin page.</p></div>';
+ loadReport();need('fanchat');const R=S.rep2;if(!R||R==='loading'||!R.rows)return head+'<div class="sec"><p class="hint">Getting the numbers\u2026</p></div>';
+ const rows=R.rows,n=(r,k)=>Number((r.s||{})[k])||0,sum=(L,k)=>L.reduce((a,r)=>a+n(r,k),0),wk=rows.slice(0,7);
+ const posts={};for(const c of Object.values(S.fanchat||{})){const d=new Date((c.at||0)+2*3600e3).toISOString().slice(0,10);posts[d]=(posts[d]||0)+1}
+ const t=rows[0],y=rows[1]||{v:0,s:{}};const diff=t.v-y.v;
+ const big=(l,v,s)=>`<div class="rpbig"><small>${l}</small><b>${v}</b>${s?`<span>${s}</span>`:''}</div>`;
+ const top=`<div class="sec"><div class="rpgrid">${big('Phones today',t.v,y.v||t.v?`${diff>=0?'+':''}${diff} on yesterday`:'')}${big('Yesterday',y.v,'')}${big('Last 7 days',wk.reduce((a,r)=>a+r.v,0),'phone-days')}${big('Fans\u2019 chat today',posts[t.day]||0,'messages')}</div></div>`;
+ const lab={home:'Home',match:'Match centre',msheet:'Match sheets',fixtures:'Fixtures',table:'Table',stats:'Stats',squads:'Team lists',reps:'Team reps',fans:'Fans\u2019 corner',gallery:'Gallery',awards:'Awards',susp:'Suspended',rules:'Rules',committee:'Committee',docs:'Documents',pm:'Private messages'};
+ const sec=ST_R.map(k=>[lab[k],sum(wk,'r_'+k),n(t,'r_'+k)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...sec.map(x=>x[1]));
+ const bars=L=>L.map(([l,v,v2])=>`<div class="rpbar"><span>${esc(l)}</span><i style="--w:${Math.round(v/mx*100)}%"></i><b>${v}</b>${v2!=null?`<small>${v2} today</small>`:''}</div>`).join('');
+ const secs=`<div class="sec"><h2>What people open <small>phones per page, last 7 days</small></h2><div class="card">${sec.length?bars(sec):'<p class="hint">No page counts yet. They start from today.</p>'}</div></div>`;
+ const tms=ST_T.filter(x=>T(x)).map(x=>[short(x),sum(wk,'tm_'+x),n(t,'tm_'+x)]).sort((a,b)=>b[1]-a[1]),tmx=Math.max(1,...tms.map(x=>x[1]));
+ const teams=`<div class="sec"><h2>Fans by team <small>phones that picked a team, last 7 days</small></h2><div class="card">${tms.some(x=>x[1])?tms.map(([l,v,v2])=>`<div class="rpbar"><span>${esc(l)}</span><i style="--w:${Math.round(v/tmx*100)}%"></i><b>${v}</b><small>${v2} today</small></div>`).join(''):'<p class="hint">No team picks yet. Fans pick a team on the Home page or in their alert settings.</p>'}</div></div>`;
+ const tb=[['Under 1 min','t1'],['1 to 5 min','t2'],['5 to 15 min','t3'],['15 to 30 min','t4'],['Over 30 min','t5']],tt=tb.map(([l,k])=>[l,n(t,k),sum(wk,k)]),ttm=Math.max(1,...tt.map(x=>x[2]));
+ const time=`<div class="sec"><h2>Time spent <small>visits by length</small></h2><div class="card">${tt.some(x=>x[2])?tt.map(([l,v,w])=>`<div class="rpbar"><span>${l}</span><i style="--w:${Math.round(w/ttm*100)}%"></i><b>${w}</b><small>${v} today</small></div>`).join('')+'<p class="hint">Big number: last 7 days.</p>':'<p class="hint">No visits timed yet. They start from today.</p>'}</div></div>`;
+ const more=`<div class="sec"><h2>Other activity <small>last 7 days</small></h2><div class="card"><div class="rpgrid">${big('New phones',sum(wk,'n'),'first visit ever')}${big('Alerts turned on',sum(wk,'al'),'phones')}${big('Video plays',sum(wk,'vp'),'phones')}${big('Private messages',sum(wk,'pm'),'new chats')}</div></div></div>`;
+ const tab=`<div class="sec"><h2>Day by day</h2><div class="card rptab"><table><thead><tr><th>Day</th><th>Phones</th><th>New</th><th>Chat</th><th>Over 5 min</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(fdate(r.day))}</td><td>${r.v}</td><td>${n(r,'n')}</td><td>${posts[r.day]||0}</td><td>${n(r,'t3')+n(r,'t4')+n(r,'t5')}</td></tr>`).join('')}</tbody></table><p class="hint">Phones are counted once a day each. Page, team and time counts started on 23 Dec 2026.</p></div></div>`;
+ return head+top+secs+teams+time+more+tab+`<div class="sec"><button class="btn" type="button" data-rpre>Refresh</button></div>`}
+document.addEventListener('click',e=>{if(e.target.closest('[data-rpre]')){S.rep2=null;render()}});
+
 function vCChat(){const head=`<div class="pghead"><h1>Committee <i>chat</i></h1><p>A private space for committee members. Fans can\u2019t see this page or its messages.</p></div>${cmWa()?`<div class="wabar">${waBtn(cmWa(),'Open the committee WhatsApp group')}</div>`:''}`;
  if(!cchatOn())return head+`<div class="sec"><p class="hint">Only committee members who have signed in can open this chat. Sign in on the Admin page.</p></div>`;
  need('cchat');setTimeout(ccMarkSeen,0);const nm=ccMe(),ask=!nm||S.fcRen;
@@ -1596,7 +1763,7 @@ function sFind(q){let words=snorm(q).replace(/[?!.,]/g,' ').trim().split(/\s+/).
  const hit=(...f)=>{const t=snorm(f.join(' '));if(!words.every(w=>t.includes(w)))return 0;const a=snorm(f[0]);return a.startsWith(words[0])?3:a.split(/\s+/).some(x=>x.startsWith(words[0]))?2:1};
  const out=[],add=(g,s,o)=>{if(s)out.push({g,s,...o})};const r=route();
  const PK={msheet:'match sheet line-up lineup starting eleven reserves referee remarks print',squads:'players squad names',reps:'rep hand in list sheet',susp:'banned cards ban',setup:'admin settings sign in',table:'standings log points position',stats:'top scorers goals assists cards discipline',match:'live score results timeline',fixtures:'results dates kick off schedule',fans:'chat message whatsapp',gallery:'photos pictures',docs:'letters files documents',committee:'leaders members',awards:'winners hall of fame player of the tournament prize money',rules:'regulations fines charges prize money'};
- for(const[k,l]of ROUTES){if(k==='next'&&!drawOpen())continue;if(k==='cchat'&&!cchatOn())continue;add('Pages',hit(l,PK[k]||''),{t:l,d:'Open the '+l+' page',go:k})}
+ for(const[k,l]of ROUTES){if(k==='next'&&!drawOpen())continue;if(k==='cchat'&&!cchatOn())continue;if(k==='pm'&&!(pmCm()||pmMine().length))continue;if(k==='report'&&!(typeof isOwner==='function'&&isOwner()))continue;add('Pages',hit(l,PK[k]||''),{t:l,d:'Open the '+l+' page',go:k})}
  const tms=Object.values(S.teams);
  for(const t of tms){add('Teams',hit(t.name,t.short||''),{t:t.name,d:'Team list and fixtures',team:t.id});
   for(const p of squad(t.id))add('Players',hit(p.name,t.name,t.short||''),{t:p.name,d:[t.name,p.pos?POS[p.pos]:'',hasNum(p)?'No. '+p.num:'',p.nr?'New registration':''].filter(Boolean).join(' \u00b7 '),team:t.id,player:p.name})}
@@ -1815,10 +1982,10 @@ function checkUpdate(){if(!/^https?:$/.test(location.protocol)||BUILD.startsWith
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.build||j.build===BUILD)return;
   let n={};try{n=JSON.parse(sessionStorage.getItem('mml-upd')||'{}')}catch(x){}if(n[j.build])return;
   const a=document.activeElement;if((a&&a.matches&&a.matches('input,textarea,select'))||!$('#sheet').hidden){S.updLater=true;return}
-  n[j.build]=1;try{sessionStorage.setItem('mml-upd',JSON.stringify(n))}catch(x){}location.reload()}).catch(()=>{})}
+  n[j.build]=1;try{sessionStorage.setItem('mml-upd',JSON.stringify(n))}catch(x){}location.replace(location.pathname+'?v='+encodeURIComponent(j.build)+location.hash)}).catch(()=>{})}
 let lastChk=0;const maybeCheck=()=>{if(Date.now()-lastChk>20000){lastChk=Date.now();checkUpdate()}};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')maybeCheck()});
-window.addEventListener('focus',maybeCheck);setTimeout(maybeCheck,2000);setInterval(()=>{if(S.updLater){S.updLater=false;lastChk=0;maybeCheck()}},15000);
+window.addEventListener('focus',maybeCheck);setTimeout(maybeCheck,300);window.addEventListener('pageshow',e=>{if(e.persisted){lastChk=0;maybeCheck()}});setInterval(()=>{if(S.updLater){S.updLater=false;lastChk=0;maybeCheck()}},15000);
 /* ---------- committee sign in ---------- */
 const inApp=()=>/WhatsApp|FBAN|FBAV|Instagram|; wv\)/i.test(navigator.userAgent||'');
 const isOwner=()=>!!(S.admins&&S.meEmail&&S.admins.owner===S.meEmail);
@@ -1929,7 +2096,7 @@ async function pushSubscribe(p){const u=pushUrl();if(!u)return false;
  let r=await pushPost('/sub',{ep:sub.endpoint,...p,token,email});
  if(!r.ok){try{await sub.unsubscribe()}catch(x){}sub=await fresh();r=await pushPost('/sub',{ep:sub.endpoint,...p,token,email})}
  if(!r.ok)throw new Error('sub');const j=await r.json();
- localStorage.setItem('mml-push',JSON.stringify({chat:!!p.chat,goals:!!p.goals,remind:!!p.remind,cm:!!j.cm,rep:!!j.rep,team:String(j.team||'')}));await pushRemember();return true}
+ localStorage.setItem('mml-push',JSON.stringify({chat:!!p.chat,goals:!!p.goals,remind:!!p.remind,cm:!!j.cm,rep:!!j.rep,team:String(j.team||'')}));if(window.stOnce)stOnce('al');await pushRemember();return true}
 async function pushOff(){try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){await pushPost('/unsub',{ep:sub.endpoint}).catch(()=>{});await sub.unsubscribe()}}catch(x){}localStorage.removeItem('mml-push')}
 async function pushNotify(kind,id,x){const u=pushUrl();if(!u||!id)return;try{const token=kind==='fans'?'':await pushTok();let skip='';try{const reg=await navigator.serviceWorker.getRegistration(),s=reg&&await reg.pushManager.getSubscription();skip=s?s.endpoint:''}catch(e){}
  for(let page=0;page<60;page++){const r=await pushPost('/notify',{kind,id,page,token,skip,...(x||{})});if(!r.ok)break;const j=await r.json();if(!j.more)break}}catch(e){}}
@@ -1966,6 +2133,15 @@ document.addEventListener('submit',async e=>{const f=e.target;if(f.id==='pushf')
   try{if(await pushSubscribe(p)){S.pushOpen=false;toast(p.cm&&!pushPrefs().cm?'Alerts on. Committee alerts need you signed in as committee.':p.rep&&!pushPrefs().rep?'Alerts on. Match sheet alerts need you signed in as a team rep.':'Alerts are on for this phone');render()}}catch(x){toast('Alerts couldn\u2019t be turned on. Check the signal and try again.')}return}
  if(f.id==='pusha'){e.preventDefault();const url=String(new FormData(f).get('url')||'').trim().replace(/\/+$/,'');if(url&&!/^https:\/\/[a-z0-9.-]+(\/[\w-]*)?$/i.test(url))return void toast('Paste the full link, starting with https://');
   W('meta/push',()=>S.db.doc('meta/push').set({url,at:Date.now()}),'Not saved').then(ok=>{if(ok){toast(url?'Alerts sender saved':'Alerts sender removed');render()}})}});
+/* today's extra alerts (match day, 23 Dec 2026 only). Any signed-in committee phone with the app open sends each one once;
+   the alerts sender ignores repeats, so two phones can't send it twice. Late ones are skipped rather than sent late. */
+const ANN=[{id:'ann-20261223-1000',d:'2026-12-23',t:'10:00',title:'Match day at Agosi Grounds \u26BD',body:'Mogobe v Matlhasela at 14:00, then Mountain v Magothong at 16:00. Follow every game live in Mamolema Live.'},
+ {id:'ann-20261223-1530',d:'2026-12-23',t:'15:30',title:'Next game in 30 minutes',body:'Mountain v Magothong kicks off at 16:00 at Agosi Grounds. Tap to follow it live.',need:'m02'}];
+function annTick(){if(!canW()||!pushUrl())return;const now=Date.now();
+ for(const a of ANN){const at=Date.parse(`${a.d}T${a.t}:00+02:00`);if(now<at||now>at+30*60e3)continue;if(a.need){const m=S.matches[a.need];if(!m||phase(m)!=='pre')continue}
+  let done='';try{done=localStorage.getItem('mml-ann')||''}catch(x){}if(done.includes(a.id))continue;try{localStorage.setItem('mml-ann',(done+','+a.id).slice(-400))}catch(x){}
+  pushNotify('ko',a.id,{title:a.title,body:a.body})}}
+setInterval(()=>{try{annTick()}catch(x){}},60e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(()=>{try{annTick()}catch(x){}},3000)});setTimeout(()=>{try{annTick()}catch(x){}},12000);
 
 render();
 
