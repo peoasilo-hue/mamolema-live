@@ -465,6 +465,22 @@ html[data-theme="light"] .wq,html[data-theme="light"] .wreb,html[data-theme="lig
 html[data-theme="light"] .ko{text-shadow:none}
 html[data-theme="light"] .tklab{box-shadow:none}
 html[data-theme="light"] body::before{opacity:.35}
+
+/* food stalls */
+.foodcard{margin:12px 0}
+.foodgo{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:var(--r-lg);border:1px solid var(--gold-a35);background:var(--bg2);color:var(--ink);cursor:pointer;font:inherit}
+.foodgo .fci{font-size:30px;line-height:1}.foodgo .fct{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.foodgo b{font-size:17px}.foodgo small{color:var(--mut);font-size:13px}.foodgo .fca{font-size:24px;color:var(--gold)}
+.fsadd{margin:12px 0 4px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg2)}
+.fsadd summary{cursor:pointer;padding:12px 14px;font-weight:800;color:var(--gold);list-style:none}.fsadd summary::-webkit-details-marker{display:none}
+.fsf{display:flex;flex-direction:column;gap:10px;padding:0 14px 14px}
+.fsf input,.fsf textarea{font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px}
+.fsl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:8px}
+.fst{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--bg2);display:flex;flex-direction:column}
+.fsimg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--bg3)}
+.fsimg.ph{display:grid;place-items:center;font-size:40px;color:var(--mut);align-content:center;gap:4px}.fsimg.ph small{font-size:12px}
+.fsb{padding:12px 14px;display:flex;flex-direction:column;gap:6px}.fsb h3{margin:0;font-size:18px}.fsb p{margin:0;color:var(--ink)}
+.fsb dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:14px}.fsb dt{color:var(--mut)}.fsb dd{margin:0}.fsb a{color:var(--gold)}
+.fsme{align-self:flex-start;font-size:12px;font-weight:800;color:var(--gold);background:var(--gold-a15);border-radius:999px;padding:2px 8px}
 </style>
 </head>
 <body>
@@ -486,7 +502,7 @@ html[data-theme="light"] body::before{opacity:.35}
 /* ---------- shared live database ---------- */
 const SEED={"teams":{"magothong":{"color":"#2FD066","crest":"magothong","name":"Magothong","order":4,"short":"Magothong"},"mathasela":{"color":"#FF4A3D","crest":"mathasela","name":"Mathasela","order":2,"short":"Mathasela"},"mathathai":{"color":"#9BEF45","crest":"mathathai","name":"Mathathai","order":5,"short":"Mathathai"},"mogobewamanong":{"color":"#DCE6F2","crest":"mogobewamanong","name":"Mogobewamanong","order":1,"short":"Mogobe"},"mountain":{"color":"#4A9BFF","crest":"mountain","name":"Mountain","order":3,"short":"Mountain"}},"matches":{"m01":{"away":"mathasela","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-23","home":"mogobewamanong","stage":"group","time":"14:00","venue":""},"m02":{"away":"magothong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-23","home":"mountain","stage":"group","time":"16:00","venue":""},"m03":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-24","home":"mountain","stage":"group","time":"14:00","venue":""},"m04":{"away":"mogobewamanong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-24","home":"magothong","stage":"group","time":"16:00","venue":""},"m05":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-27","home":"mathasela","stage":"group","time":"16:00","venue":""},"m06":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-28","home":"mogobewamanong","stage":"group","time":"14:00","venue":""},"m07":{"away":"mountain","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-28","home":"mathasela","stage":"group","time":"16:00","venue":""},"m08":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-29","home":"magothong","stage":"group","time":"14:00","venue":""},"m09":{"away":"mountain","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-29","home":"mogobewamanong","stage":"group","time":"16:00","venue":""},"m10":{"away":"magothong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-30","home":"mathasela","stage":"group","time":"16:00","venue":""},"m11":{"away":"","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-31","home":"","stage":"third","time":"08:00","venue":""},"m12":{"away":"","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-31","home":"","stage":"final","time":"10:00","venue":"Agosi Grounds"}},"committee":{"c1":{"role":"Role to be confirmed","name":"Kabelo Tshekiso","phone":"","photo":"","order":1},"c2":{"role":"Role to be confirmed","name":"Otsogile Semadi","phone":"","photo":"","order":2},"c3":{"role":"Role to be confirmed","name":"Tshenolo Phillip","phone":"","photo":"","order":3},"c4":{"role":"Role to be confirmed","name":"Masilo Mashaba","phone":"","photo":"","order":4},"c5":{"role":"Role to be confirmed","name":"Kealeboga Molotlhanyi","phone":"","photo":"","order":5},"c6":{"role":"Role to be confirmed","name":"Peo Masilo","phone":"","photo":"","order":6},"c7":{"role":"Role to be confirmed","name":"Motlamedi Mooketsi","phone":"","photo":"","order":7},"c8":{"role":"Role to be confirmed","name":"Tshokolo Mmusi","phone":"","photo":"","order":8},"c9":{"role":"Role to be confirmed","name":"Koketso Marumo","phone":"","photo":"","order":9},"c10":{"role":"Role to be confirmed","name":"Letsweletse Stephen","phone":"","photo":"","order":10}},"events":{},"meta":{}};
 const FBCFG={"apiKey": "AIzaSyDpP3xYUYqIWAU2Lvl5FicjGsiNvbgIB9w", "authDomain": "mamolema-live.firebaseapp.com", "projectId": "mamolema-live", "storageBucket": "mamolema-live.firebasestorage.app", "messagingSenderId": "652926051487", "appId": "1:652926051487:web:d61fc740c9b47f58672eaa"};
-const BUILD="a77ab1d209e1";
+const BUILD="ac7f9f374904";
 const FANS_WA="https://chat.whatsapp.com/G7Bj2LX9cjQLBy7KBKpHCR";
 
 {
@@ -509,7 +525,7 @@ const TL={goal:'Goal',yellow:'Yellow card',red:'Red card',protest:'Protest'};
 const STG={group:'Round robin',third:'Losers Final',final:'Grand Final',ko:'Knockout'};
 const PH={pre:'Not started',h1:'1st half',ht:'Half time',h2:'2nd half',ft:'Full time'};
 const PST={lodged:'Lodged',upheld:'Upheld',dismissed:'Dismissed'};
-const ROUTES=[['home','Home'],['match','Match centre'],['msheet','Match sheets'],['fixtures','Fixtures'],['table','Table'],['stats','Stats'],['squads','Team lists'],['reps','Team reps'],['fans','Fans\u2019 corner'],['pm','Private messages'],['gallery','Gallery'],['awards','Awards'],['susp','Suspended'],['rules','Rules'],['committee','Committee'],['docs','Documents'],['next','Next year'],['cchat','Committee chat'],['report','Report'],['setup','Admin']];
+const ROUTES=[['home','Home'],['food','Food Stalls'],['match','Match centre'],['msheet','Match sheets'],['fixtures','Fixtures'],['table','Table'],['stats','Stats'],['squads','Team lists'],['reps','Team reps'],['fans','Fans\u2019 corner'],['pm','Private messages'],['gallery','Gallery'],['awards','Awards'],['susp','Suspended'],['rules','Rules'],['committee','Committee'],['docs','Documents'],['next','Next year'],['cchat','Committee chat'],['report','Report'],['setup','Admin']];
 const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const S={scrollChip:true,db:null,tried:false,teams:{},matches:{},events:[],committee:{},susp:{},players:{},officials:{},docs:{},repoDocs:null,feedback:{},gallery:{},repoGal:null,comments:{},fanchat:{},pubfiles:{},cfiles:{},gphotos:{},gBusy:'',docTab:'fans',cfOk:null,fileBusy:'',fcN:80,fcDraft:'',fcEmo:false,fcSel:null,fcRe:null,fcRen:false,fcPriv:false,sqTeam:null,settings:{},meta:{},sel:null,write:null,got:{},pend:0,slow:false,stale:false,dirty:false,cm:null};
 try{S.sel=localStorage.getItem('mml-sel')}catch(e){}
@@ -758,7 +774,7 @@ function render(){try{pmBoot();thmSync()}catch(x){}for(const k in TMFB){const t=
  else if(S.user&&S.write!==true&&!S.checking&&route()==='setup')note='This Google account isn’t on the committee list, so it can only view.';
  else if(S.stale)note='The saved match data can’t be reached yet, so what you see may be out of date.';
  const loading=!S.tried||(S.db&&!(S.got.t&&S.got.m)&&!S.stale);
- const views={home:vHome,match:vLive,msheet:vMSheet,fixtures:vFix,table:vTable,squads:vSquads,reps:vReps,stats:vStats,susp:vSusp,next:vNext,awards:vAwards,gallery:vGallery,cchat:vCChat,fans:vFans,pm:vPm,report:vReport,committee:vCommittee,docs:vDocs,rules:vRules,setup:vSetup};
+ const views={home:vHome,food:vFood,match:vLive,msheet:vMSheet,fixtures:vFix,table:vTable,squads:vSquads,reps:vReps,stats:vStats,susp:vSusp,next:vNext,awards:vAwards,gallery:vGallery,cchat:vCChat,fans:vFans,pm:vPm,report:vReport,committee:vCommittee,docs:vDocs,rules:vRules,setup:vSetup};
  const body=loading&&!Object.keys(S.matches).length?`<div class="empty"><h2>Loading</h2><p>Getting the match data…</p></div>`:views[r]();
  if(r==='match')cur()&&(S.cm=cur().id);
  {const t0=$('#ticker .tkin'),tsl=t0?t0.scrollLeft:0;$('#ticker').innerHTML=ticker();const t1=$('#ticker .tkin');if(t1&&tsl)t1.scrollLeft=tsl;setTimeout(tkArrows,0)}
@@ -795,7 +811,7 @@ function vHome(){
  const first=L[0],last=L[L.length-1];
  const kc=p==='pre'?kickoff(m):0,cdn=kc&&kc>Date.now()?`<div class="cdn" data-cdn="${esc(m.id)}">${cdnHtml(kc)}</div>`:'';
  const tdc=todayCard(L),heroOn=!tdc||!!live;
- return `${tdc}${teamAsk()}<section class="hero${heroOn?'':' hhide'}" aria-label="Featured match" style="--hc:${col(T(m.home)&&T(m.home).color)};--ac:${col(T(m.away)&&T(m.away).color)}"><div class="hl">${badge}<span>${esc([STG[st],p==='pre'?'':fdate(m.date)].filter(Boolean).join(' · '))}</span></div>
+ return `${tdc}${foodCard()}${teamAsk()}<section class="hero${heroOn?'':' hhide'}" aria-label="Featured match" style="--hc:${col(T(m.home)&&T(m.home).color)};--ac:${col(T(m.away)&&T(m.away).color)}"><div class="hl">${badge}<span>${esc([STG[st],p==='pre'?'':fdate(m.date)].filter(Boolean).join(' · '))}</span></div>
  <div class="hm">${ht(m.home)}${mid}${ht(m.away)}</div>${cdn}
  <div class="hf"><span>${esc(mvenue(m))}${p==='pre'?` · <b>${esc(countdown(m))}</b>`:''}</span><button class="btn pri" type="button" data-open="${esc(m.id)}">Match centre</button></div></section>
  <section class="fcpromo" aria-label="Fans’ corner"><div class="fcph"><small>New · Fans’ corner</small><b>Join the fans’ chat</b><span>Chat with other fans, ask questions and cheer your team, right here in the app. No sign in needed.</span><button type="button" class="btn pri fcgo" data-go="fans">Open the fans’ chat ›</button></div>
@@ -1046,6 +1062,59 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-fbst]');if
 /* Some lists load only when a page needs them, to keep data use low. */
 const LAZY={},NEED=new Set(),STARTED=new Set();
 function need(...ks){for(const k of ks){if(STARTED.has(k))continue;if(LAZY[k]){STARTED.add(k);try{LAZY[k]()}catch(x){}}else NEED.add(k)}}
+/* ---------- Food Stalls ----------
+   Works with the published rules, no changes needed:
+   - a stall's details are a public comment (where 'food'); anyone can post, everyone can read, committee can remove
+   - its photo goes in small pieces to the committee inbox (feedback, kind 'fimg'); any signed-in committee phone
+     joins the pieces and puts the photo in 'foodimg' (committee write, public read), then clears the pieces */
+const FOODK='mml-food';
+function foodMine(){try{const o=JSON.parse(localStorage.getItem(FOODK)||'{}');if(!o.o){o.o=Math.random().toString(36).slice(2,12);localStorage.setItem(FOODK,JSON.stringify(o))}o.posts=o.posts||[];return o}catch(x){return {o:'x',posts:[]}}}
+function foodSave(o){try{localStorage.setItem(FOODK,JSON.stringify(o))}catch(x){try{o.posts=o.posts.map(p=>({...p,img:''}));localStorage.setItem(FOODK,JSON.stringify(o))}catch(y){}}}
+function foodParse(c){try{const j=JSON.parse(c.text);if(!j||j.v!==1)return null;return {...j,id:c.id,name:c.name,at:c.at||0}}catch(x){return null}}
+function foodList(){const all=Object.values(S.comments||{}).filter(c=>c.where==='food').map(foodParse).filter(Boolean).sort((a,b)=>b.at-a.at);const seen=new Set(),out=[];for(const f of all){if(seen.has(f.o))continue;seen.add(f.o);out.push(f)}return out}
+const FIMG={};
+function foodImg(p){if(FIMG[p]!==undefined)return FIMG[p];const mine=foodMine().posts.find(x=>x.p===p);if(mine&&mine.img){FIMG[p]=mine.img;return mine.img}
+ try{const c=localStorage.getItem('mml-fi-'+p);if(c){FIMG[p]=c;return c}}catch(x){}
+ if(!(S.db&&sharedDb()))return null;FIMG[p]=null;S.db.doc('foodimg/'+p).get().then(d=>{if(d.exists&&d.data().d){FIMG[p]=d.data().d;try{localStorage.setItem('mml-fi-'+p,FIMG[p])}catch(x){}if(route()==='food'||route()==='home')render()}else{setTimeout(()=>{delete FIMG[p]},60000)}}).catch(()=>{setTimeout(()=>{delete FIMG[p]},60000)});return null}
+function foodCard(){const n=foodList().length;return `<section class="foodcard" aria-label="Food Stalls"><button type="button" class="foodgo" data-go="food"><span class="fci" aria-hidden="true">\u{1F372}</span><span class="fct"><b>Food Stalls</b><small>${n?`${n} stall${n===1?'':'s'} at the ground. See what\u2019s cooking and where to find it.`:'Selling food at the ground? Add your stall with a photo, free.'}</small></span><span class="fca" aria-hidden="true">\u203A</span></button></section>`}
+function vFood(){need('comments');const L=foodList(),me=foodMine(),cm=pmCm(),mine=L.find(f=>f.o===me.o);
+ const card=f=>{const im=f.i?foodImg(f.p):null;return `<article class="fst">${f.i?(im?`<img class="fsimg" src="${im.startsWith('data:image/jpeg')?im:''}" alt="Food from ${esc(f.name)}" loading="lazy">`:`<div class="fsimg ph" aria-hidden="true">\u{1F372}<small>Photo coming soon</small></div>`):''}<div class="fsb"><h3>${esc(f.name)}</h3>${f.w?`<p>${esc(f.w)}</p>`:''}<dl>${f.l?`<dt>Where</dt><dd>${esc(f.l)}</dd>`:''}${f.pr?`<dt>Prices</dt><dd>${esc(f.pr)}</dd>`:''}${f.c?`<dt>Phone</dt><dd><a href="tel:${esc(String(f.c).replace(/[^0-9+]/g,''))}">${esc(f.c)}</a></dd>`:''}</dl>${f.o===me.o?'<span class="fsme">Your stall</span>':''}${cm?`<button type="button" class="btn sm dan" data-fdel="${esc(f.id)}" data-fp="${esc(f.p)}">Remove</button>`:''}</div></article>`};
+ const form=`<details class="fsadd"${L.length?'':' open'}><summary>${mine?'Update your stall':'\u2795 Add your food stall'}</summary><form class="fsf" id="fsf"><p class="hint">Free for anyone selling food at the tournament. Fans see it straight away; a photo shows once a committee phone has it.</p>
+ <label class="f">Stall name<input name="name" maxlength="40" required placeholder="e.g. Mma Tebogo's Kitchen" value="${esc(mine?mine.name:'')}"></label>
+ <label class="f">What you are cooking<textarea name="w" maxlength="200" rows="2" required placeholder="e.g. Seswaa, pap and chakalaka, fat cakes, cold drinks">${esc(mine?mine.w:'')}</textarea></label>
+ <label class="f">Where you are at the ground<input name="l" maxlength="60" placeholder="e.g. Next to the main gate, under the big tree" value="${esc(mine?mine.l:'')}"></label>
+ <label class="f">Prices (optional)<input name="pr" maxlength="80" placeholder="e.g. Plate P35, fat cakes P2" value="${esc(mine?mine.pr:'')}"></label>
+ <label class="f">Phone for orders (optional, everyone will see it)<input name="c" maxlength="20" inputmode="tel" value="${esc(mine?mine.c:'')}"></label>
+ <label class="f">Photo of your food (optional)<input name="ph" type="file" accept="image/*"></label>
+ <button class="btn pri" type="submit">${mine?'Update my stall':'Post my stall'}</button></form></details>`;
+ return `<div class="pghead"><h1>Food <i>Stalls</i></h1><p>Food and drinks on sale at Agosi Grounds during the tournament.</p></div>${form}
+ <div class="sec"><h2>At the ground <small>${L.length}</small></h2>${L.length?`<div class="fsl">${L.map(card).join('')}</div>`:'<p class="hint">No stalls yet. Be the first to add yours.</p>'}</div>`}
+function foodChunks(u){const out=[];for(let i=0;i<u.length;i+=1000)out.push(u.slice(i,i+1000));return out}
+async function foodPhoto(file){let r=await gFit(file,420,0.6);let u=r.url;for(const[m,q]of[[420,0.45],[360,0.4],[300,0.35],[240,0.3]]){if(u.length<=36000)break;u=(await gFit(file,m,q)).url}return u.length<=36000?u:''}
+document.addEventListener('submit',async e=>{const f=e.target;if(!f||f.id!=='fsf')return;e.preventDefault();if(!sharedDb()||!S.db){toast('Not connected yet. Check the signal and try again.');return}
+ const me=foodMine();try{const last=+localStorage.getItem('mml-foodpost')||0;if(Date.now()-last<60000){toast('Please wait a minute before posting again.');return}}catch(x){}
+ const d=new FormData(f),cut=(k,n)=>String(d.get(k)||'').trim().slice(0,n);const name=cut('name',40),w=cut('w',200),l=cut('l',60),pr=cut('pr',80),c=cut('c',20);if(!name||!w){toast('Add your stall name and what you are cooking.');return}
+ const file=d.get('ph');const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Posting\u2026';
+ let img='';if(file&&file.size){try{img=await foodPhoto(file)}catch(x){img=''}if(!img)toast('That photo could not be used, so the stall is posted without it.')}
+ const prev=me.posts.length?me.posts[me.posts.length-1]:null;const keep=!img&&prev&&prev.img;const p=keep?prev.p:Math.random().toString(36).slice(2,12);
+ const j={v:1,o:me.o,p,w,l,pr,c,i:(img||keep)?1:0};let text=JSON.stringify(j);if(text.length>500){j.w=w.slice(0,120);text=JSON.stringify(j)}
+ try{await S.db.collection('comments').doc().set({where:'food',name,text,at:Date.now()});
+  if(img){const ch=foodChunks(img),at=Date.now();for(let i=0;i<ch.length;i++)await S.db.collection('feedback').doc().set({name:p+'|'+i+'|'+ch.length,phone:'',kind:'fimg',msg:ch[i],status:'new',at})}
+  if(img){me.posts.push({p,img});FIMG[p]=img}else if(!keep)me.posts.push({p,img:''});foodSave(me);try{localStorage.setItem('mml-foodpost',String(Date.now()))}catch(x){}
+  toast('Your stall is posted. Thank you!');try{stOnce&&stOnce('food')}catch(x){}render()}catch(x){toast('Not posted. Check the signal and try again.')}
+ finally{btn.disabled=false}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-fdel]');if(!b||!$('#view').contains(b))return;if(!await ask('Remove this food stall from the app?'))return;
+ const id=b.dataset.fdel,p=b.dataset.fp;const all=Object.values(S.comments||{}).filter(c=>c.where==='food').map(foodParse).filter(Boolean),f=all.find(x=>x.id===id);
+ const ids=f?all.filter(x=>x.o===f.o).map(x=>x.id):[id];for(const k of ids)await W('comments/'+k,()=>S.db.doc('comments/'+k).delete(),'Not removed');
+ if(p)W('foodimg/'+p,()=>S.db.doc('foodimg/'+p).delete(),'Photo not removed');toast('Stall removed')});
+/* committee phones put waiting photos together and publish them */
+let foodPubBusy=false;
+async function foodPublish(){if(foodPubBusy||!pmCm()||!S.db||document.visibilityState==='hidden')return;foodPubBusy=true;
+ try{const s=await S.db.collection('feedback').where('kind','==','fimg').get();const g={};for(const d of s.docs){const x=d.data(),[p,i,n]=String(x.name||'').split('|');if(!p)continue;(g[p]=g[p]||{n:+n||0,parts:{},ids:[],at:x.at||0}).parts[+i]=String(x.msg||'');g[p].ids.push(d.id)}
+  for(const p in g){const o=g[p];const have=Object.keys(o.parts).length;if(o.n&&have>=o.n){const u=Array.from({length:o.n},(_,i)=>o.parts[i]||'').join('');if(u.startsWith('data:image/jpeg')){await S.db.doc('foodimg/'+p).set({d:u,at:Date.now()})}for(const id of o.ids)await S.db.doc('feedback/'+id).delete()}
+   else if(Date.now()-o.at>86400000){for(const id of o.ids)await S.db.doc('feedback/'+id).delete()}}}catch(x){}finally{foodPubBusy=false}}
+setInterval(foodPublish,45000);setTimeout(foodPublish,8000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(foodPublish,2000)});
+
 /* ---------- public comments ---------- */
 /* Anyone can comment once the shared database is on; committee members can delete. Not shown on a phone-only copy, so nobody posts a comment that others can't see. */
 function commentsBlock(where){if(!sharedDb())return `<div class="sec"><h2>Comments</h2><p class="hint">Comments open once the app\u2019s shared database is switched on, so everyone sees the same comments.</p></div>`;
@@ -2259,7 +2328,7 @@ try{(function(){const n=document.getElementById('nav'),L=document.getElementById
  LAZY.players=()=>db.collection('players').onSnapshot(s=>{S.players=objOf(s);sched()},()=>{});
  /* committee-only lists start after sign in and stop at sign out */
  const UNS={};
- const priv=(k)=>()=>{if(S.write!==true){STARTED.delete(k);return}if(UNS[k])UNS[k]();let first=true;UNS[k]=db.collection(k).onSnapshot(s=>{const prev=S[k]||{};S[k]=objOf(s);
+ const priv=(k)=>()=>{if(S.write!==true){STARTED.delete(k);return}if(UNS[k])UNS[k]();let first=true;UNS[k]=db.collection(k).onSnapshot(s=>{const prev=S[k]||{};S[k]=objOf(s);if(k==='feedback'){const o={};for(const i in S[k])if(S[k][i].kind!=='fimg')o[i]=S[k][i];S[k]=o}
    if(k==='cchat'&&!first)for(const ch of s.docChanges())if(ch.type==='added'&&!prev[ch.doc.id]){const c=ch.doc.data();if(!ccMine(c)&&(c.at||0)>ccSeen())ccAlert(c)}
    first=false;if(k==='cchat'&&route()==='cchat'&&document.visibilityState==='visible')ccMarkSeen();sched()},()=>{STARTED.delete(k)})};
  LAZY.feedback=priv('feedback');LAZY.cchat=priv('cchat');
