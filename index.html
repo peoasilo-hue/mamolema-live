@@ -595,6 +595,14 @@ form[data-type=sub] .row2 input[name=minute]{max-width:140px}
 .msnewrow{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px}
 .msnewrow input{font:inherit;font-size:15px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-width:0;box-sizing:border-box;width:100%}
 .msnewbtn{display:flex;gap:8px;flex-wrap:wrap}
+
+/* private protests */
+.prsec h2{display:flex;align-items:center;gap:8px}
+.prr{padding:12px;border:1px solid var(--line);border-radius:12px;display:grid;gap:6px;margin-bottom:10px}
+.prh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.prh .tag{margin-left:auto}
+.prm{font-size:12.5px;opacity:.75}.prp,.prn{font-size:14px;overflow-wrap:anywhere}
+.pra{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.prd{display:flex;align-items:center;gap:6px;font-size:13px}.prd select{min-height:38px;font-size:14px}
 </style>
 </head>
 <body>
@@ -616,7 +624,7 @@ form[data-type=sub] .row2 input[name=minute]{max-width:140px}
 /* ---------- shared live database ---------- */
 const SEED={"teams":{"magothong":{"color":"#2FD066","crest":"magothong","name":"Magothong","order":4,"short":"Magothong"},"mathasela":{"color":"#FF4A3D","crest":"mathasela","name":"Mathasela","order":2,"short":"Mathasela"},"mathathai":{"color":"#9BEF45","crest":"mathathai","name":"Mathathai","order":5,"short":"Mathathai"},"mogobewamanong":{"color":"#DCE6F2","crest":"mogobewamanong","name":"Mogobe wa Manong","order":1,"short":"Mogobe"},"mountain":{"color":"#4A9BFF","crest":"mountain","name":"Mountain","order":3,"short":"Mountain"}},"matches":{"m01":{"away":"mathasela","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-23","home":"mogobewamanong","stage":"group","time":"14:00","venue":""},"m02":{"away":"magothong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-23","home":"mountain","stage":"group","time":"16:00","venue":""},"m03":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-24","home":"mountain","stage":"group","time":"14:00","venue":""},"m04":{"away":"mogobewamanong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-24","home":"magothong","stage":"group","time":"16:00","venue":""},"m05":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-27","home":"mathasela","stage":"group","time":"16:00","venue":""},"m06":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-28","home":"mogobewamanong","stage":"group","time":"14:00","venue":""},"m07":{"away":"mountain","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-28","home":"mathasela","stage":"group","time":"16:00","venue":""},"m08":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-29","home":"magothong","stage":"group","time":"14:00","venue":""},"m09":{"away":"mountain","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-29","home":"mogobewamanong","stage":"group","time":"16:00","venue":""},"m10":{"away":"magothong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-30","home":"mathasela","stage":"group","time":"16:00","venue":""},"m11":{"away":"","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-31","home":"","stage":"third","time":"08:00","venue":""},"m12":{"away":"","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-31","home":"","stage":"final","time":"10:00","venue":"Agosi Grounds"}},"committee":{"c1":{"role":"Role to be confirmed","name":"Kabelo Tshekiso","phone":"","photo":"","order":1},"c2":{"role":"Role to be confirmed","name":"Otsogile Semadi","phone":"","photo":"","order":2},"c3":{"role":"Role to be confirmed","name":"Tshenolo Phillip","phone":"","photo":"","order":3},"c4":{"role":"Role to be confirmed","name":"Masilo Mashaba","phone":"","photo":"","order":4},"c5":{"role":"Role to be confirmed","name":"Kealeboga Molotlhanyi","phone":"","photo":"","order":5},"c6":{"role":"Role to be confirmed","name":"Peo Masilo","phone":"","photo":"","order":6},"c7":{"role":"Role to be confirmed","name":"Motlamedi Mooketsi","phone":"","photo":"","order":7},"c8":{"role":"Role to be confirmed","name":"Tshokolo Mmusi","phone":"","photo":"","order":8},"c9":{"role":"Role to be confirmed","name":"Koketso Marumo","phone":"","photo":"","order":9},"c10":{"role":"Role to be confirmed","name":"Letsweletse Stephen","phone":"","photo":"","order":10}},"events":{},"meta":{}};
 const FBCFG={"apiKey": "AIzaSyDpP3xYUYqIWAU2Lvl5FicjGsiNvbgIB9w", "authDomain": "mamolema-live.firebaseapp.com", "projectId": "mamolema-live", "storageBucket": "mamolema-live.firebasestorage.app", "messagingSenderId": "652926051487", "appId": "1:652926051487:web:d61fc740c9b47f58672eaa"};
-const BUILD="840c9940a900";
+const BUILD="8f0fba54b764";
 const FANS_WA="https://chat.whatsapp.com/G7Bj2LX9cjQLBy7KBKpHCR";
 
 {
@@ -1813,7 +1821,7 @@ function vDocs(){need('docs');if(fileUp())need('pubfiles');loadRepoDocs();const 
  const groups=DCAT.map(c=>[c,all.filter(d=>d.cat===c)]).filter(x=>x[1].length);
  const row=d=>`<div class="doc"><span class="dic" aria-hidden="true">\u{1F4C4}</span><span class="dn"><b>${esc(d.title)}</b><small>${esc([d.year,d.note].filter(Boolean).join(' \u00b7 '))}</small></span><a class="btn sm" href="${esc(d.url)}" target="_blank" rel="noopener">Open</a>${adm&&!d.repo?`<button class="btn sm" type="button" data-deldoc="${esc(d.id)}">Remove</button>`:''}</div>`;
  const byNew=o=>Object.values(o||{}).filter(f=>f&&f.name&&f.year!==0).sort((a,b)=>(b.at||0)-(a.at||0));
- const pub=byNew(S.pubfiles),conf=byNew(S.cfiles);
+ const pub=byNew(S.pubfiles),conf=byNew(S.cfiles).filter(f=>!/^[PS]\|/.test(String(f.name||'')));
  const tabs=cmOn?`<div class="dtabs" role="tablist"><button type="button" role="tab" aria-selected="${tab==='fans'}" class="${tab==='fans'?'on':''}" data-dtab="fans">For fans <small>${pub.length+all.length}</small></button><button type="button" role="tab" aria-selected="${tab==='cm'}" class="${tab==='cm'?'on':''}" data-dtab="cm">\u{1F512} Committee only${S.cfOk===true?` <small>${conf.length}</small>`:''}</button></div>`:'';
  const cfReady=S.cfOk===true;
  const up=cmOn?`<div class="sec"><h2>Attach a document</h2><form class="card" id="upf" autocomplete="off"><label class="f">File<input type="file" name="file" accept=".pdf,image/*,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt"></label><div class="row2b"><label class="f">Title<input name="title" maxlength="80" placeholder="e.g. Match sheet, Mogobe v Mathasela"></label><label class="f">Year<input name="year" inputmode="numeric" maxlength="4" value="${y}"></label></div>
@@ -1856,6 +1864,44 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-fdl]
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-fdel]');if(!b||!$('#view').contains(b))return;const[coll,id]=b.dataset.fdel.split('/');const m=(coll==='cfiles'?S.cfiles:S.pubfiles)[id];if(!m)return;
  if(!await ask('Remove this document?',`${m.title||m.name} will be removed for everyone.`,'Remove'))return;const cc=coll==='cfiles'?'cchunks':'pubchunks';
  W(coll+'/'+id,async()=>{await S.db.doc(coll+'/'+id).delete();for(let i=0;i<(Number(m.chunks)||0);i++)await S.db.doc(`${cc}/${id}_${i}`).delete().catch(()=>{})},'Not removed').then(ok=>{if(ok)toast('Removed')})});
+
+/* ---------- private protests: committee only, kept in the committee-only files store (cfiles), never in public events ---------- */
+const prOn=()=>canW()&&fileUp()&&S.cfOk===true;
+const prWake=()=>{if(canW()&&fileUp()){if(S.cfOk===null&&window.cfCheck)cfCheck();if(S.cfOk===true)need('cfiles')}};
+const prAll=()=>Object.values(S.cfiles||{}).filter(f=>String(f.name||'').startsWith('P|'));
+const prStat=id=>{const L=Object.values(S.cfiles||{}).filter(f=>String(f.name||'').startsWith('S|'+id+'|')).sort((a,b)=>(b.at||0)-(a.at||0));const v=L.length?String(L[0].name).split('|')[2]:'lodged';return PST[v]?v:'lodged'};
+const prOf=f=>{const p=String(f.name).split('|');return{id:f.id,mid:p[1]||'',team:p[2]||'',player:p.slice(3).join('|'),note:f.title&&f.title!=='Protest'?f.title:'',file:Number(f.chunks)>0,at:f.at||0,status:prStat(f.id)}};
+const prMname=id=>{const m=S.matches[id];return m?`${short(m.home)} v ${short(m.away)}, ${fdate(m.date)}`:'Match removed'};
+function prRow(x,withMatch){return `<div class="prr"><div class="prh">${crest(x.team,22)}<b>${esc(tname(x.team))}</b><span class="tag ${esc(x.status)}">${esc(PST[x.status])}</span></div>${withMatch?`<div class="prm">${esc(prMname(x.mid))}</div>`:''}${x.player?`<div class="prp">Against: <b>${esc(x.player)}</b></div>`:''}${x.note?`<div class="prn">${esc(x.note)}</div>`:''}<div class="pra">${x.file?`<button class="btn sm" type="button" data-fopen="cfiles/${esc(x.id)}">Open letter</button>`:''}<label class="prd">Decision<select data-prst="${esc(x.id)}">${Object.entries(PST).map(([v,l])=>`<option value="${v}" ${x.status===v?'selected':''}>${l}</option>`).join('')}</select></label><button class="btn sm" type="button" data-fdel="cfiles/${esc(x.id)}">Remove</button></div></div>`}
+function prBlock(m){if(!canW()||!m||!T(m.home)||!T(m.away))return '';prWake();
+ const head=`<h2>\u{1F512} Protests <small>Committee only</small></h2>`;
+ if(!prOn())return S.cfOk===false?`<div class="sec prsec">${head}<p class="hint">Private protests open once the updated security rules are published.</p></div>`:'';
+ const L=prAll().map(prOf).filter(x=>x.mid===m.id).sort((a,b)=>b.at-a.at);
+ return `<div class="sec prsec">${head}<p class="hint">Fans can\u2019t see protests or know they\u2019re there.</p>${L.length?`<div class="rowl">${L.map(x=>prRow(x,false)).join('')}</div>`:'<p class="hint">No protests for this match.</p>'}<div class="adds"><button class="btn sm pri" type="button" data-prnew="${esc(m.id)}">Lodge a protest</button></div></div>`}
+function prStats(){if(!canW())return '';prWake();if(!prOn())return '';const L=prAll().map(prOf).sort((a,b)=>b.at-a.at);
+ return `<div class="sec prsec"><h2>\u{1F512} Protests <small>Committee only \u00b7 ${L.length}</small></h2>${L.length?`<div class="rowl">${L.map(x=>prRow(x,true)).join('')}</div>`:'<p class="hint">No protests lodged.</p>'}</div>`}
+function prOpen(mid,team){const m=S.matches[mid];if(!m||!canW())return;prWake();
+ if(!prOn()){toast(S.cfOk===false?'Private protests open once the updated security rules are published.':'Checking that protests stay private\u2026 try again in a moment.');return}
+ team=[m.home,m.away].includes(team)?team:m.home;const opp=team===m.home?m.away:m.home;
+ openSheet(`<h2>\u{1F512} Lodge a protest</h2><form id="prf" data-match="${esc(m.id)}" autocomplete="off"><p class="hint">Only committee members can see this. Fans can\u2019t see protests or know they\u2019re there.</p>
+ <div class="seg" role="radiogroup" aria-label="Team lodging the protest">${[m.home,m.away].map(id=>`<label><input type="radio" name="team" value="${esc(id)}" ${id===team?'checked':''}><span>${esc(short(id))}</span></label>`).join('')}</div>
+ <label class="f">Against (player or official, optional)<input name="player" list="prpl" maxlength="60" placeholder="Name"></label><datalist id="prpl">${[m.home,m.away].flatMap(t=>squad(t)).map(p=>`<option value="${esc(p.name)}"></option>`).join('')}</datalist>
+ <label class="f">What is it about? (short)<input name="note" maxlength="80" placeholder="e.g. Defaulter, player not registered"></label>
+ <label class="f">Photo of the letter (optional)<input type="file" name="file" accept="image/*,application/pdf"></label>
+ <div class="acts"><button class="btn pri" type="submit">Save privately</button><button class="btn" type="button" data-cancel>Cancel</button></div></form>`)}
+document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='prf')return;e.preventDefault();if(!prOn()||S.fileBusy)return;
+ const d=new FormData(f),mid=f.dataset.match,team=String(d.get('team')||''),player=String(d.get('player')||'').trim().slice(0,60),note=String(d.get('note')||'').trim().slice(0,80),file=d.get('file');
+ if(!S.matches[mid]||!T(team))return;if(file&&file.size>FMAX)return void toast('That file is '+fsize(file.size)+'. Files can be up to 5 MB.');
+ const fid='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const btn=f.querySelector('[type=submit]');if(btn){btn.disabled=true;btn.textContent='Saving\u2026'}
+ try{let n=0,type='text/plain',size=0;if(file&&file.size){const data=await b64(file);n=Math.ceil(data.length/FCH);type=String(file.type||'application/octet-stream').slice(0,100);size=file.size;
+   for(let i=0;i<n;i++)await S.db.doc(`cchunks/${fid}_${i}`).set({f:fid,i,d:data.slice(i*FCH,(i+1)*FCH)})}
+  await S.db.doc('cfiles/'+fid).set({name:('P|'+mid+'|'+team+'|'+player).slice(0,120),title:note||'Protest',type,size,chunks:n,year:tyear(),at:Date.now(),by:S.meEmail||''});
+  closeSheet();toast('Protest saved for the committee only');render()}
+ catch(x){if(btn){btn.disabled=false;btn.textContent='Save privately'}toast('The protest wasn\u2019t saved. Check the signal and try again.')}});
+document.addEventListener('change',e=>{const el=e.target;if(!el.dataset||!el.dataset.prst||!prOn())return;const id=el.dataset.prst,v=el.value;if(!PST[v])return;
+ const r='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ W('cfiles/'+r,()=>S.db.doc('cfiles/'+r).set({name:'S|'+id+'|'+v,title:'Protest decision',type:'text/plain',size:0,chunks:0,year:tyear(),at:Date.now(),by:S.meEmail||''}),'Decision not saved').then(ok=>{if(ok)toast('Decision saved: '+PST[v])})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-prnew]');if(!b)return;prOpen(b.dataset.prnew,b.dataset.prteam||'')});
 /* ---------- team lists (squads) ---------- */
 /* Players stay on their team list year after year. Once the committee verifies a player, they stay verified, so each year only new players need checking. */
 const hasNum=p=>p.num!==''&&p.num!=null;
@@ -2151,7 +2197,7 @@ function vLive(){need('comments','officials','players');
  const ready=T(m.home)&&T(m.away);
  const colh=id=>`<div class="col" style="--c:${col(T(id).color)}"><div class="ch">${crest(id,28)}<span>${esc(short(id))}</span></div>${['goal','yellow','red','sub','protest'].map(k=>`<button type="button" class="act ${k}" data-log="${k}" data-team="${esc(id)}">${IC[k]}${k==='goal'?'Goal':k==='yellow'?'Yellow':k==='red'?'Red':k==='sub'?'Sub':'Protest'}</button>`).join('')}</div>`;
  const pad=!ready?`<div class="note">Pick the two teams for this match in Setup before logging it.</div>`:canW()?`<div class="pad">${colh(m.home)}${colh(m.away)}</div>`:'';
- const evs=S.events.filter(e=>e.match===m.id).sort((x,y)=>mkey(y)-mkey(x)||(y.at||0)-(x.at||0));
+ const evs=S.events.filter(e=>e.match===m.id&&e.type!=='protest').sort((x,y)=>mkey(y)-mkey(x)||(y.at||0)-(x.at||0));
  const tl=evs.length?evs.map(evRow).join(''):`<p class="hint">${canW()?'Nothing logged yet. Tap a button above when something happens.':'Nothing has happened yet. Goals and cards show here as they happen.'}</p>`;
  return `<section class="board" aria-label="Scoreboard"><div class="meta">${meta}</div>
  <div class="sb">${tm(m.home)}<div><div class="sc">${h}<span>–</span>${a}</div>${pens}</div>${tm(m.away)}</div>
@@ -2160,7 +2206,7 @@ function vLive(){need('comments','officials','players');
  ${susNote(m)}${pad}
  ${p==='pre'?luBlock(m):''}${motmBlock(m)}${offBlock(m)}
  <div class="sec"><h2>Match timeline <small>${evs.length} ${evs.length===1?'event':'events'}${canW()&&evs.length?' · tap one to fix it':''}</small></h2><div class="tl">${tl}</div></div>
- ${p!=='pre'?luBlock(m):''}${commentsBlock(m.id)}`;
+ ${p!=='pre'?luBlock(m):''}${prBlock(m)}${commentsBlock(m.id)}`;
 }
 function subSheet(mid,team,off,on,min,offNo,onNo){if(!S.db||!min)return;const sq=squad(team),idOf=n=>{const p=sq.find(x=>String(x.name).trim().toLowerCase()===String(n).trim().toLowerCase());return p&&p.id};const a=idOf(off),b=idOf(on);if(!a&&!b)return;S.db.doc('msheets/'+mid).get().then(r=>{if(!r.exists)return;const L=r.data()['L_'+team]||{},o={};if(a)o[a]={...(L[a]||{}),o:String(min),...(offNo&&!(L[a]||{}).n?{n:offNo}:{})};if(b)o[b]={...(L[b]||{}),i:String(min),...(onNo&&!(L[b]||{}).n?{n:onNo}:{})};return S.db.doc('msheets/'+mid).set({['L_'+team]:o},{merge:true})}).catch(()=>{})}
 function evRow(e){
@@ -2212,9 +2258,9 @@ function vStats(){
  const flag=x=>{const two=Object.values(x.ym).some(v=>v>=2);if(x.r||two)return `<span class="flag">${x.r?'Sent off':''}${x.r&&two?' · ':''}${two?'Two yellows in one match':''}: check suspension</span>`;if(x.y>=2)return `<span class="flag">Two yellows in the tournament: check the rules</span>`;return ''};
  const mname=id=>{const m=S.matches[id];return m?`${short(m.home)} v ${short(m.away)}, ${fdate(m.date)}`:'Match removed'};
  pros.sort((a,b)=>(b.at||0)-(a.at||0));
- return `<div class="pghead"><h1>Player <i>stats</i></h1><p>Top scorers, cards and protests across the tournament.</p></div><div class="sec"><h2>Top scorers <small>${S1.length?'':'No named goals yet'}</small></h2><div class="rowl">${S1.map((x,i)=>`<div class="sr"><span class="em" style="font-size:18px">${i+1}</span><span class="n">${esc(x.n)}<small>${esc(tname(x.t))}</small><span class="barl" style="width:${Math.round(x.g/mx*100)}%;background:${col(T(x.t)&&T(x.t).color)}"></span></span><span class="v">${x.g}</span></div>`).join('')}</div>${unnamed?`<p class="hint">${unnamed} ${unnamed===1?'goal has':'goals have'} no scorer’s name yet. Tap the goal in its match timeline to add one.</p>`:''}</div>
+ return `<div class="pghead"><h1>Player <i>stats</i></h1><p>Top scorers and cards across the tournament.</p></div><div class="sec"><h2>Top scorers <small>${S1.length?'':'No named goals yet'}</small></h2><div class="rowl">${S1.map((x,i)=>`<div class="sr"><span class="em" style="font-size:18px">${i+1}</span><span class="n">${esc(x.n)}<small>${esc(tname(x.t))}</small><span class="barl" style="width:${Math.round(x.g/mx*100)}%;background:${col(T(x.t)&&T(x.t).color)}"></span></span><span class="v">${x.g}</span></div>`).join('')}</div>${unnamed?`<p class="hint">${unnamed} ${unnamed===1?'goal has':'goals have'} no scorer’s name yet. Tap the goal in its match timeline to add one.</p>`:''}</div>
  <div class="sec"><h2>Discipline <small>${D.length?'Cards by player':'No named cards yet'}</small></h2><div class="rowl">${D.map(x=>`<div class="sr dr"><span class="n">${esc(x.n)}<small>${esc(tname(x.t))}</small>${flag(x)}</span><span class="cards" aria-label="${x.y} yellow, ${x.r} red">${'<i class="cd1 y"></i>'.repeat(Math.min(x.y,6))}${'<i class="cd1 r"></i>'.repeat(Math.min(x.r,4))}</span></div>`).join('')}</div></div>
- <div class="sec"><h2>Protests <small>${pros.length} logged</small></h2><div class="rowl">${pros.map(e=>`<div class="pr"><div class="h">${esc(tname(e.team))}${e.minute?` · ${esc(e.minute)}’`:''}<small>${esc(mname(e.match))}</small></div>${e.note?`<div>${esc(e.note)}</div>`:''}${canW()?`<label class="f">Decision<select data-pst="${esc(e.id)}">${Object.entries(PST).map(([v,l])=>`<option value="${v}" ${(e.status||'lodged')===v?'selected':''}>${l}</option>`).join('')}</select></label>`:`<span class="tag ${esc(e.status||'lodged')}">${esc(PST[e.status]||'Lodged')}</span>`}</div>`).join('')}</div></div>`;
+ ${prStats()}`;
 }
 
 function repsAdmin(ts){
@@ -2370,7 +2416,7 @@ function openEv(o){
  const m=S.matches[e?e.match:o.match];if(!m)return;
  const team=e?e.team:o.team,type=e?e.type:o.type,minute=e?(e.minute||''):minLabel(m);
  const sqn=new Set(squad(team).map(p=>p.name.trim())),names=[...new Set(S.events.filter(x=>x.team===team&&String(x.player||'').trim()).map(x=>x.player.trim()))].filter(n=>!sqn.has(n)).sort();
- const segT=Object.keys(TL).map(k=>`<label><input type="radio" name="type" value="${k}" ${k===type?'checked':''}><span>${TL[k].replace(' card','')}</span></label>`).join('');
+ const segT=Object.keys(TL).filter(k=>k!=='protest'||type==='protest').map(k=>`<label><input type="radio" name="type" value="${k}" ${k===type?'checked':''}><span>${TL[k].replace(' card','')}</span></label>`).join('');
  const segTm=[m.home,m.away].map(id=>`<label><input type="radio" name="team" value="${esc(id)}" ${id===team?'checked':''}><span>${esc(short(id))}</span></label>`).join('');
  openSheet(`<h2>${crest(team,34)}<span id="sht">${esc(TL[type])} · ${esc(short(team))}</span></h2>
  <form id="evf" data-type="${esc(type)}" data-id="${e?esc(e.id):''}" data-match="${esc(m.id)}" autocomplete="off">
@@ -2417,7 +2463,7 @@ document.addEventListener('click',async e=>{
  const ds=t.dataset;
  if(ds.go){if(location.hash.slice(1)!==ds.go)location.hash=ds.go;else render();window.scrollTo(0,0);return}
  if(ds.pick||ds.open){S.sel=ds.pick||ds.open;try{localStorage.setItem('mml-sel',S.sel)}catch(x){}S.scrollChip=true;if(route()!=='match'){location.hash='match';window.scrollTo(0,0)}else render();return}
- if(ds.log){openEv({match:S.cm,team:ds.team,type:ds.log});return}
+ if(ds.log){if(ds.log==='protest'){prOpen(S.cm,ds.team);return}openEv({match:S.cm,team:ds.team,type:ds.log});return}
  if(ds.ev){openEv({id:ds.ev});return}
  if(ds.delev){const ev=S.events.find(x=>x.id===ds.delev);closeSheet();if(!ev)return;const ok=await ask('Delete this event?',`${TL[ev.type]}${ev.player?' by '+ev.player:''} for ${tname(ev.team)} will be removed from the log.`,'Delete');if(ok)W('events/'+ev.id,()=>S.db.doc('events/'+ev.id).delete(),'Not deleted').then(k=>{if(k)toast('Event deleted')});return}
  if(ds.clk){const m=S.matches[S.cm];if(!m)return;const c={phase:phase(m),startedAt:(m.clock&&m.clock.startedAt)||null,adj:(m.clock&&m.clock.adj)||0};const a=ds.clk;
