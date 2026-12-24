@@ -535,6 +535,21 @@ form[data-type=sub] .plr{display:none}
 .wakey input{font:inherit;font-size:26px;text-align:center;padding:10px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .wakgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.wakgrid button{min-height:56px;font-size:24px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}
 .wakgo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* scores strip: label row above the slider */
+.ticker .tkwrap{flex-direction:column;align-items:stretch}
+.ticker .tklab{padding:8px 14px 0;box-shadow:none;justify-content:flex-start}
+.ticker .tkin{padding:6px 14px 10px 14px}
+.ticker .tka{top:6px;bottom:10px}
+/* top bar: more breathing room between logo, name, buttons and the section tabs */
+.hdr .hbar{padding:10px 14px 6px;gap:10px}
+.hdr .brand{gap:10px}
+.hdr .logo{width:38px;height:38px}
+.hdr .wmk b{font-size:19px;letter-spacing:.6px}
+.hdr .navw{margin-top:2px}
+.hdr .nav{padding:0 8px;gap:2px}
+.hdr .nav button{font-size:12.5px;letter-spacing:.6px;padding:0 11px;min-height:40px}
+@media (max-width:400px){.hdr .wmk b{font-size:17px}.hdr .hbar{gap:8px;padding:9px 12px 5px}}
+@media (min-width:700px){.ticker .tklab{padding:10px 24px 0}.ticker .tkin{padding:8px 24px 12px}.ticker .tka{top:8px;bottom:12px}}
 </style>
 </head>
 <body>
@@ -556,7 +571,7 @@ form[data-type=sub] .plr{display:none}
 /* ---------- shared live database ---------- */
 const SEED={"teams":{"magothong":{"color":"#2FD066","crest":"magothong","name":"Magothong","order":4,"short":"Magothong"},"mathasela":{"color":"#FF4A3D","crest":"mathasela","name":"Mathasela","order":2,"short":"Mathasela"},"mathathai":{"color":"#9BEF45","crest":"mathathai","name":"Mathathai","order":5,"short":"Mathathai"},"mogobewamanong":{"color":"#DCE6F2","crest":"mogobewamanong","name":"Mogobe wa Manong","order":1,"short":"Mogobe"},"mountain":{"color":"#4A9BFF","crest":"mountain","name":"Mountain","order":3,"short":"Mountain"}},"matches":{"m01":{"away":"mathasela","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-23","home":"mogobewamanong","stage":"group","time":"14:00","venue":""},"m02":{"away":"magothong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-23","home":"mountain","stage":"group","time":"16:00","venue":""},"m03":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-24","home":"mountain","stage":"group","time":"14:00","venue":""},"m04":{"away":"mogobewamanong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-24","home":"magothong","stage":"group","time":"16:00","venue":""},"m05":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-27","home":"mathasela","stage":"group","time":"16:00","venue":""},"m06":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-28","home":"mogobewamanong","stage":"group","time":"14:00","venue":""},"m07":{"away":"mountain","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-28","home":"mathasela","stage":"group","time":"16:00","venue":""},"m08":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-29","home":"magothong","stage":"group","time":"14:00","venue":""},"m09":{"away":"mountain","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-29","home":"mogobewamanong","stage":"group","time":"16:00","venue":""},"m10":{"away":"magothong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-30","home":"mathasela","stage":"group","time":"16:00","venue":""},"m11":{"away":"","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-31","home":"","stage":"third","time":"08:00","venue":""},"m12":{"away":"","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-31","home":"","stage":"final","time":"10:00","venue":"Agosi Grounds"}},"committee":{"c1":{"role":"Role to be confirmed","name":"Kabelo Tshekiso","phone":"","photo":"","order":1},"c2":{"role":"Role to be confirmed","name":"Otsogile Semadi","phone":"","photo":"","order":2},"c3":{"role":"Role to be confirmed","name":"Tshenolo Phillip","phone":"","photo":"","order":3},"c4":{"role":"Role to be confirmed","name":"Masilo Mashaba","phone":"","photo":"","order":4},"c5":{"role":"Role to be confirmed","name":"Kealeboga Molotlhanyi","phone":"","photo":"","order":5},"c6":{"role":"Role to be confirmed","name":"Peo Masilo","phone":"","photo":"","order":6},"c7":{"role":"Role to be confirmed","name":"Motlamedi Mooketsi","phone":"","photo":"","order":7},"c8":{"role":"Role to be confirmed","name":"Tshokolo Mmusi","phone":"","photo":"","order":8},"c9":{"role":"Role to be confirmed","name":"Koketso Marumo","phone":"","photo":"","order":9},"c10":{"role":"Role to be confirmed","name":"Letsweletse Stephen","phone":"","photo":"","order":10}},"events":{},"meta":{}};
 const FBCFG={"apiKey": "AIzaSyDpP3xYUYqIWAU2Lvl5FicjGsiNvbgIB9w", "authDomain": "mamolema-live.firebaseapp.com", "projectId": "mamolema-live", "storageBucket": "mamolema-live.firebasestorage.app", "messagingSenderId": "652926051487", "appId": "1:652926051487:web:d61fc740c9b47f58672eaa"};
-const BUILD="4a44a010a264";
+const BUILD="486687c2f953";
 const FANS_WA="https://chat.whatsapp.com/G7Bj2LX9cjQLBy7KBKpHCR";
 
 {
@@ -793,22 +808,7 @@ function msPrint(mid){const m=S.matches[mid];if(!m)return;const d=msDoc(mid),t=d
   <div class="rm"><b>MATCH OFFICIAL REMARKS (IF ANY)</b><p>${esc(d.mr||'')}</p></div><div class="g2">${f('NAME',d.mn)}${f('SIGNATURE','')}</div>
   <footer>Completed match sheets must be handed to the Mamolema Tournament Committee immediately after the match, or not later than 1 week after the game. Match sheets that are not signed are NOT VALID.</footer></section>`};
  const css=`@page{size:A4;margin:10mm}body{font:11px/1.3 Arial,Helvetica,sans-serif;color:#111;margin:0}.pg{page-break-after:always}.pg:last-child{page-break-after:auto}header{background:#0B3D22;color:#fff;padding:10px 14px;border-bottom:4px solid #F7C53A;-webkit-print-color-adjust:exact;print-color-adjust:exact}h1{margin:0;font-size:22px;letter-spacing:.5px}h2{margin:2px 0 0;font-size:14px;color:#F7C53A}.g2,.g3{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin:10px 0}.g3{grid-template-columns:2fr 2fr 1fr}.fl{display:flex;gap:6px;align-items:flex-end}.fl b{white-space:nowrap;font-size:10px}.fl span{flex:1;border-bottom:1px solid #999;min-height:15px;padding:0 2px}.fl.wide{margin:10px 0}table{width:100%;border-collapse:collapse;margin-top:6px}th{background:#0B3D22;color:#fff;font-size:9.5px;padding:5px 3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}td{border:1px solid #999;height:17px;text-align:center;padding:0 3px}td.l{text-align:left}tr.res td{background:#F7C53A;font-weight:bold;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rm{margin-top:10px}.rm p{border-bottom:1px solid #999;min-height:30px;margin:4px 0 0;white-space:pre-wrap}footer{margin-top:12px;font-weight:bold;font-size:9.5px;text-align:center}`;
- const html=`<!doctype html><html><head><meta charset="utf-8"><title>Mamolema Tournament Match Sheet \u00b7 ${esc(short(m.home))} v ${esc(short(m.away))}</title><style>${css}/* scores strip: label row above the slider */
-.ticker .tkwrap{flex-direction:column;align-items:stretch}
-.ticker .tklab{padding:8px 14px 0;box-shadow:none;justify-content:flex-start}
-.ticker .tkin{padding:6px 14px 10px 14px}
-.ticker .tka{top:6px;bottom:10px}
-/* top bar: more breathing room between logo, name, buttons and the section tabs */
-.hdr .hbar{padding:10px 14px 6px;gap:10px}
-.hdr .brand{gap:10px}
-.hdr .logo{width:38px;height:38px}
-.hdr .wmk b{font-size:19px;letter-spacing:.6px}
-.hdr .navw{margin-top:2px}
-.hdr .nav{padding:0 8px;gap:2px}
-.hdr .nav button{font-size:12.5px;letter-spacing:.6px;padding:0 11px;min-height:40px}
-@media (max-width:400px){.hdr .wmk b{font-size:17px}.hdr .hbar{gap:8px;padding:9px 12px 5px}}
-@media (min-width:700px){.ticker .tklab{padding:10px 24px 0}.ticker .tkin{padding:8px 24px 12px}.ticker .tka{top:8px;bottom:12px}}
-</style></head><body>${page(m.home,'Team A')}${page(m.away,'Team B')}<script>setTimeout(function(){window.print()},300)<\/script></body></html>`;
+ const html=`<!doctype html><html><head><meta charset="utf-8"><title>Mamolema Tournament Match Sheet \u00b7 ${esc(short(m.home))} v ${esc(short(m.away))}</title><style>${css}</style></head><body>${page(m.home,'Team A')}${page(m.away,'Team B')}<script>setTimeout(function(){window.print()},300)<\/script></body></html>`;
  const w=window.open('','_blank');if(!w){toast('Allow pop-ups for this site to print the sheet.');return}w.document.open();w.document.write(html);w.document.close()}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-mssel],[data-msside],[data-msst],[data-msok],[data-msnow],[data-mslog],[data-msprint]');if(!b||!$('#view').contains(b))return;const ds=b.dataset,mid=S.msSel;
  if('mssel'in ds){S.msSel=ds.mssel||null;render();window.scrollTo(0,0);return}
