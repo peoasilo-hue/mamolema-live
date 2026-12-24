@@ -499,6 +499,41 @@ form[data-type=sub] .plr{display:none}
 .watabs button{flex:1 0 auto;background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);font:inherit;font-weight:800;font-size:14px;padding:10px 12px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;white-space:nowrap}
 .watabs button.on{color:var(--gold);border-bottom-color:var(--gold)}
 .watn{font-style:normal;background:var(--grn);color:#fff;border-radius:999px;padding:0 6px;font-size:11px}
+
+/* WhatsApp-style chat home */
+.wachips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px}
+.wachips button{flex:none;border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.wachips button.on{background:var(--grn-a20);border-color:var(--grn);color:var(--grn-text)}
+.walist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--bg2)}
+.warow{display:flex;align-items:center;border-bottom:1px solid var(--line)}.warow:last-child{border-bottom:0}
+.wargo{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:12px;background:none;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.waav{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--bg3);overflow:hidden}.waav.big{width:56px;height:56px}.waav img{width:100%;height:100%;object-fit:cover;background:#fff}
+.wamid{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.wamid b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wamid small{color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.walock{font-style:normal;font-size:12px}
+.waend{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}.waend small{color:var(--mut);font-size:12px}
+.waacts{flex:none;display:flex;gap:2px;padding-right:6px}.waacts button,.waacts a{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:0;background:none;color:var(--mut);font-size:18px;text-decoration:none;cursor:pointer}.waacts .on{color:var(--gold)}
+.wanew{margin-top:12px;width:100%}
+.wastrip{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.wast{flex:none;width:120px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;cursor:pointer;text-align:center}
+.wast .wasr{display:flex;padding:3px;border-radius:999px;border:3px solid var(--grn)}.wast.seen .wasr{border-color:var(--line)}.wast.live .wasr{border-color:var(--red)}
+.wast b{font-size:13px}.wast small{font-size:12px;color:var(--mut)}
+.wacom{border:1px solid var(--line);border-radius:var(--r-lg);padding:12px;background:var(--bg2)}.wacomh{display:flex;align-items:center;gap:12px;margin-bottom:10px}.wacomh b{display:block;font-size:17px}.wacomh small{color:var(--mut)}
+.wacom .walist{border:0;background:none}
+.wacalls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.wacalls button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}.wacalls button span{font-size:22px}.wacalls button.on{border-color:var(--grn);background:var(--grn-a20)}
+.wacalls button small{font-size:11px;font-weight:600;color:var(--mut)}.wacalls button[disabled]{opacity:.6;cursor:default}
+.wform{background:var(--bg4);border-radius:28px;padding:3px;align-items:center;gap:2px}
+.wform textarea{order:1;flex:1;min-width:0;background:transparent!important;border:0!important;padding:12px 6px!important;font-size:16px}
+.wform .wemb{width:40px;height:40px;background:transparent;font-size:21px}
+.wform .watt,.wform .wcam,.wform [data-vidpick]{order:2}.wform .wmic{order:3;background:var(--wa);color:#fff;width:46px;height:46px}.wform .wsend{order:4}
+.wform:has(textarea:not(:placeholder-shown)) .wcam,.wform:has(textarea:not(:placeholder-shown)) .wmic{display:none}
+.wform:has(.wmic):has(textarea:placeholder-shown) .wsend{display:none}
+.recbar{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:70;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:28px;background:var(--bg3);border:1px solid var(--line);box-shadow:var(--sh-3);color:var(--ink)}.recbar[hidden]{display:none}.recbar b{font-variant-numeric:tabular-nums}.recdot{width:10px;height:10px;border-radius:50%;background:var(--red);animation:recp 1s infinite}.rechint{flex:1;color:var(--mut);font-size:13px}.reclock{font-size:14px;text-align:center;line-height:1;color:var(--mut)}.recsend{width:46px;height:46px;border-radius:50%;border:0;background:var(--wa);color:#fff;display:grid;place-items:center;cursor:pointer}.recdel{width:40px;height:40px;border:0;background:none;font-size:20px;cursor:pointer}
+.wmic{touch-action:none}.wmic.rec{background:var(--red)!important;color:#fff;animation:recp 1s infinite}@keyframes recp{50%{opacity:.6}}
+.wakey{display:flex;flex-direction:column;gap:10px;max-width:340px;margin:0 auto 10px}
+.wakey input{font:inherit;font-size:26px;text-align:center;padding:10px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.wakgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.wakgrid button{min-height:56px;font-size:24px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}
+.wakgo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 </style>
 </head>
 <body>
@@ -520,7 +555,7 @@ form[data-type=sub] .plr{display:none}
 /* ---------- shared live database ---------- */
 const SEED={"teams":{"magothong":{"color":"#2FD066","crest":"magothong","name":"Magothong","order":4,"short":"Magothong"},"mathasela":{"color":"#FF4A3D","crest":"mathasela","name":"Mathasela","order":2,"short":"Mathasela"},"mathathai":{"color":"#9BEF45","crest":"mathathai","name":"Mathathai","order":5,"short":"Mathathai"},"mogobewamanong":{"color":"#DCE6F2","crest":"mogobewamanong","name":"Mogobewamanong","order":1,"short":"Mogobe"},"mountain":{"color":"#4A9BFF","crest":"mountain","name":"Mountain","order":3,"short":"Mountain"}},"matches":{"m01":{"away":"mathasela","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-23","home":"mogobewamanong","stage":"group","time":"14:00","venue":""},"m02":{"away":"magothong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-23","home":"mountain","stage":"group","time":"16:00","venue":""},"m03":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-24","home":"mountain","stage":"group","time":"14:00","venue":""},"m04":{"away":"mogobewamanong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-24","home":"magothong","stage":"group","time":"16:00","venue":""},"m05":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-27","home":"mathasela","stage":"group","time":"16:00","venue":""},"m06":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-28","home":"mogobewamanong","stage":"group","time":"14:00","venue":""},"m07":{"away":"mountain","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-28","home":"mathasela","stage":"group","time":"16:00","venue":""},"m08":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-29","home":"magothong","stage":"group","time":"14:00","venue":""},"m09":{"away":"mountain","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-29","home":"mogobewamanong","stage":"group","time":"16:00","venue":""},"m10":{"away":"magothong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-30","home":"mathasela","stage":"group","time":"16:00","venue":""},"m11":{"away":"","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-31","home":"","stage":"third","time":"08:00","venue":""},"m12":{"away":"","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-31","home":"","stage":"final","time":"10:00","venue":"Agosi Grounds"}},"committee":{"c1":{"role":"Role to be confirmed","name":"Kabelo Tshekiso","phone":"","photo":"","order":1},"c2":{"role":"Role to be confirmed","name":"Otsogile Semadi","phone":"","photo":"","order":2},"c3":{"role":"Role to be confirmed","name":"Tshenolo Phillip","phone":"","photo":"","order":3},"c4":{"role":"Role to be confirmed","name":"Masilo Mashaba","phone":"","photo":"","order":4},"c5":{"role":"Role to be confirmed","name":"Kealeboga Molotlhanyi","phone":"","photo":"","order":5},"c6":{"role":"Role to be confirmed","name":"Peo Masilo","phone":"","photo":"","order":6},"c7":{"role":"Role to be confirmed","name":"Motlamedi Mooketsi","phone":"","photo":"","order":7},"c8":{"role":"Role to be confirmed","name":"Tshokolo Mmusi","phone":"","photo":"","order":8},"c9":{"role":"Role to be confirmed","name":"Koketso Marumo","phone":"","photo":"","order":9},"c10":{"role":"Role to be confirmed","name":"Letsweletse Stephen","phone":"","photo":"","order":10}},"events":{},"meta":{}};
 const FBCFG={"apiKey": "AIzaSyDpP3xYUYqIWAU2Lvl5FicjGsiNvbgIB9w", "authDomain": "mamolema-live.firebaseapp.com", "projectId": "mamolema-live", "storageBucket": "mamolema-live.firebasestorage.app", "messagingSenderId": "652926051487", "appId": "1:652926051487:web:d61fc740c9b47f58672eaa"};
-const BUILD="55e3d3e98e33";
+const BUILD="2e1c68ae64bd";
 const FANS_WA="https://chat.whatsapp.com/G7Bj2LX9cjQLBy7KBKpHCR";
 
 {
@@ -544,7 +579,7 @@ IC.sub='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill=
 const STG={group:'Round robin',third:'Losers Final',final:'Grand Final',ko:'Knockout'};
 const PH={pre:'Not started',h1:'1st half',ht:'Half time',h2:'2nd half',ft:'Full time'};
 const PST={lodged:'Lodged',upheld:'Upheld',dismissed:'Dismissed'};
-const ROUTES=[['home','Home'],['food','Food Stalls'],['match','Match centre'],['msheet','Match sheets'],['fixtures','Fixtures'],['table','Table'],['stats','Stats'],['squads','Team lists'],['reps','Team reps'],['fans','Fans\u2019 corner'],['pm','Private messages'],['gallery','Gallery'],['awards','Awards'],['susp','Suspended'],['rules','Rules'],['committee','Committee'],['docs','Documents'],['next','Next year'],['cchat','Committee chat'],['report','Report'],['setup','Admin']];
+const ROUTES=[['chats','Chats'],['updates','Updates'],['communities','Communities'],['calls','Calls'],['home','Home'],['food','Food Stalls'],['match','Match centre'],['msheet','Match sheets'],['fixtures','Fixtures'],['table','Table'],['stats','Stats'],['squads','Team lists'],['reps','Team reps'],['fans','Fans\u2019 corner'],['pm','Private messages'],['gallery','Gallery'],['awards','Awards'],['susp','Suspended'],['rules','Rules'],['committee','Committee'],['docs','Documents'],['next','Next year'],['cchat','Committee chat'],['report','Report'],['setup','Admin']];
 const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const S={scrollChip:true,db:null,tried:false,teams:{},matches:{},events:[],committee:{},susp:{},players:{},officials:{},docs:{},repoDocs:null,feedback:{},gallery:{},repoGal:null,comments:{},fanchat:{},pubfiles:{},cfiles:{},gphotos:{},gBusy:'',docTab:'fans',cfOk:null,fileBusy:'',fcN:80,fcDraft:'',fcEmo:false,fcSel:null,fcRe:null,fcRen:false,fcPriv:false,sqTeam:null,settings:{},meta:{},sel:null,write:null,got:{},pend:0,slow:false,stale:false,dirty:false,cm:null};
 try{S.sel=localStorage.getItem('mml-sel')}catch(e){}
@@ -567,7 +602,7 @@ function secs(m){const c=m.clock||{},H=halfLen()*60;if((c.phase==='h1'||c.phase=
 function minLabel(m){const p=phase(m),H=halfLen();if(p==='pre')return '';if(p==='ht')return String(H);if(p==='ft')return String(2*H);const mi=Math.floor(secs(m)/60)+1,cap=p==='h1'?H:2*H;return mi>cap?`${cap}+${mi-cap}`:String(mi)}
 function clockText(m){const s=Math.floor(secs(m));return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
 const mkey=e=>{const m=/^(\d+)(?:\s*\+\s*(\d+))?/.exec(String(e.minute||''));return m?(+m[1])+(m[2]?(+m[2])/100:0):-1};
-const route=()=>{const h=location.hash.slice(1);if(h==='live')return 'match';if(h==='chat')return 'fans';return ROUTES.some(r=>r[0]===h)?h:'home'};
+const route=()=>{const h=location.hash.slice(1);if(h==='live')return 'match';if(h==='chat'||h==='pm')return 'fans';return ROUTES.some(r=>r[0]===h)?h:'home'};
 const canW=()=>!!S.db&&S.write!==false;
 
 /* ---------- toast & dialogs ---------- */
@@ -787,19 +822,19 @@ function render(){try{pmBoot()}catch(x){}try{for(const[pid,ev]of EVFB)if(fbOn(pi
  if(a&&$('#view').contains(a)&&a.matches('input,select,textarea')){S.dirty=true;if(route()==='fans'||route()==='cchat'||route()==='pm')fcPaint();return}
  S.dirty=false;
  const r=route();
- $('#nav').innerHTML=ROUTES.filter(([k])=>(k!=='next'||k===r||drawOpen())&&(k!=='cchat'||k===r||cchatOn())&&(k!=='pm'||k===r||pmCm()||pmMine().length>0)&&(k!=='report'||k===r||(typeof isOwner==='function'&&isOwner()))).map(([k,l])=>`<button type="button" data-go="${k}" class="${k===r?'on':''}" ${k===r?'aria-current="page"':''}>${l}${k==='cchat'&&ccUnread()?`<span class="nb">${ccUnread()}</span>`:''}${k==='pm'&&pmUnread()?`<span class="nb">${pmUnread()}</span>`:''}${k==='fans'&&k!==r&&!fcVisited()?'<span class="nb nw">New</span>':''}</button>`).join('');if(S.navR!==r){if(S.navR&&(['fans','cchat','pm'].includes(S.navR)||['fans','cchat','pm'].includes(r))){S.fcRe=null;S.fcSel=null;S.fcDraft=''}if(['fans','cchat','pm'].includes(r))S.chatJump=1;S.navR=r;if(window.navShow)setTimeout(navShow,0)}
+ $('#nav').innerHTML=ROUTES.filter(([k])=>!['chats','updates','communities','calls','pm'].includes(k)&&(k!=='next'||k===r||drawOpen())&&(k!=='cchat'||k===r||cchatOn())&&(k!=='pm'||k===r||pmCm()||pmMine().length>0)&&(k!=='report'||k===r||(typeof isOwner==='function'&&isOwner()))).map(([k,l])=>`<button type="button" data-go="${k}" class="${k===r?'on':''}" ${k===r?'aria-current="page"':''}>${l}${k==='cchat'&&ccUnread()?`<span class="nb">${ccUnread()}</span>`:''}${k==='pm'&&pmUnread()?`<span class="nb">${pmUnread()}</span>`:''}${k==='fans'&&k!==r&&!fcVisited()?'<span class="nb nw">New</span>':''}</button>`).join('');if(S.navR!==r){if(S.navR&&(['fans','cchat','pm'].includes(S.navR)||['fans','cchat','pm'].includes(r))){S.fcRe=null;S.fcSel=null;S.fcDraft=''}if(['fans','cchat','pm'].includes(r))S.chatJump=1;S.navR=r;if(window.navShow)setTimeout(navShow,0)}
  try{const dk=r+bwToday();S.stDone=S.stDone||{};if(ST_R.includes(r)&&!S.stDone[dk]&&sharedDb()&&S.db){S.stDone[dk]=1;stOnce('r_'+r);stTick()}}catch(x){}
  let note='';
  if(S.tried&&!S.db)note='The live scores can’t be reached right now, so you’re seeing the fixtures only. Check the signal and reload.';
  else if(S.user&&S.write!==true&&!S.checking&&route()==='setup')note='This Google account isn’t on the committee list, so it can only view.';
  else if(S.stale)note='The saved match data can’t be reached yet, so what you see may be out of date.';
  const loading=!S.tried||(S.db&&!(S.got.t&&S.got.m)&&!S.stale);
- const views={home:vHome,food:vFood,match:vLive,msheet:vMSheet,fixtures:vFix,table:vTable,squads:vSquads,reps:vReps,stats:vStats,susp:vSusp,next:vNext,awards:vAwards,gallery:vGallery,cchat:vCChat,fans:vFans,pm:vPm,report:vReport,committee:vCommittee,docs:vDocs,rules:vRules,setup:vSetup};
+ const views={chats:vChats,updates:vUpdates,communities:vCommunities,calls:vCalls,home:vHome,food:vFood,match:vLive,msheet:vMSheet,fixtures:vFix,table:vTable,squads:vSquads,reps:vReps,stats:vStats,susp:vSusp,next:vNext,awards:vAwards,gallery:vGallery,cchat:vCChat,fans:vFans,pm:vPm,report:vReport,committee:vCommittee,docs:vDocs,rules:vRules,setup:vSetup};
  const body=loading&&!Object.keys(S.matches).length?`<div class="empty"><h2>Loading</h2><p>Getting the match data…</p></div>`:views[r]();
  if(r==='match')cur()&&(S.cm=cur().id);
  {const t0=$('#ticker .tkin'),tsl=t0?t0.scrollLeft:0;$('#ticker').innerHTML=ticker();const t1=$('#ticker .tkin');if(t1&&tsl)t1.scrollLeft=tsl;setTimeout(tkArrows,0)}
  const ob=$('#wmsgs'),os=ob?{t:ob.scrollTop,b:ob.scrollHeight-ob.scrollTop-ob.clientHeight<90}:null;
- $('#view').innerHTML=(note?`<div class="note">${esc(note)}</div>`:'')+(['fans','pm','cchat'].includes(r)&&typeof waTabs==='function'?waTabs(r):'')+body;{const t=$('#view > .watabs'),w2=$('#view .wa');if(t&&w2&&w2.previousElementSibling!==t)w2.parentNode.insertBefore(t,w2)}
+ $('#view').innerHTML=(note?`<div class="note">${esc(note)}</div>`:'')+(['fans','pm','cchat','chats','updates','communities','calls'].includes(r)&&typeof waTabs==='function'?waTabs(r):'')+body;{const t=$('#view > .watabs'),w2=$('#view .wa');if(t&&w2&&w2.previousElementSibling!==t)w2.parentNode.insertBefore(t,w2)}
  {const nb=$('#wmsgs');if(nb){nb.scrollTop=!os||os.b?nb.scrollHeight:os.t;if(!os||os.b)for(const ms of[200,800,2000])setTimeout(()=>{const b=$('#wmsgs');if(b&&b.dataset.up!=='1')b.scrollTop=b.scrollHeight},ms)}}
  if(S.chatJump&&$('#view .wa #wmsgs')){S.chatJump=0;setTimeout(chatJump,40);setTimeout(chatJump,400)}
  $('#fv').textContent=venue();setTimeout(maybeRoll,0);$('#hy').textContent='Football Tournament \u00b7 '+tyear();$('#fd').textContent=spanText(mlist());
@@ -926,7 +961,7 @@ const AQ=[
  {q:1,m:[/\b(scores?|results?|who is winning|who'?s winning|live|full ?time|half ?time|maduo)\b/],a:()=>'The live score, scorers and cards are in the '+aL('match','Match centre')+'.'},
  {q:1,m:[/\b(squads?|team lists?|players (of|for|in)|line.?ups?|roster|who plays for|list of players|batshameki)\b/],a:()=>'Each team\u2019s players are on the '+aL('squads','Team lists page')+'.'},
  {m:[/\b(who can play|who is allowed to play|allowed to play|eligib\w*|qualif\w*|requirements? to play)\b/],a:()=>'Local players must belong to one of the five Mamolema teams by birth or through parents who are active members, and their parents must live in that team\u2019s area. A player registers with one team only. The full article is on the '+aL('rules','Rules page')+'.'},
- {m:[/\b(speak|talk|contact|reach|call|message|whatsapp|phone number|number)\b/,/\b(committee|someone|person|organi[sz]ers?|admin|chairman|chairperson|komiti)\b/],a:()=>'Send the committee a private message from this page, or post here and a committee member will reply, marked Committee.'},
+ {m:[/\b(speak|talk|contact|reach|call|message|whatsapp|phone number|number)\b/,/\b(committee|someone|person|organi[sz]ers?|admin|chairman|chairperson|komiti)\b/],a:()=>'Post here and a committee member will reply, marked Committee.'},
  {q:1,m:[/\b(who runs|who organi[sz]es|committee|organi[sz]ers?|komiti|chairman|chairperson)\b/],a:()=>'The Mamolema Committee runs the tournament. You can see its members on the '+aL('committee','Committee page')+'.'},
  {q:1,m:[/\b(since|how long|how many years|history|founded|how old|first tournament)\b/],a:()=>'The Mamolema Football Tournament has been played since 2000.'},
  {q:1,m:[/\b(chat|talk to (other )?fans)\b/],a:()=>'You\u2019re in it! Type your name once and chat here. Committee replies are marked Committee.'},
@@ -1019,7 +1054,7 @@ function featCard(){const F=FEAT;if(!F||!F.title)return '';const P=F.paras.map(t
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('featm'))S.featOpen=d.open},true);
 function featSlim(){const F=FEAT;if(!F||!F.title)return '';return `<details class="featd"${S.featdOpen?' open':''}><summary><span>\u{1F4CC} Featured</span><b>${esc(F.title.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,'').trim().slice(0,60))}</b><small>by ${esc(F.by)}</small></summary>${featCard()}</details>`}
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('featd'))S.featdOpen=d.open},true);
-function vFans(){try{localStorage.setItem('mml-fcvisit','1')}catch(x){}need('fanchat','feedback','pubfiles');if(!fcMoved())need('comments');
+function vFans(){try{localStorage.setItem('mml-fcvisit','1');const L=fcList(),mx=L.length?Math.max(...L.map(c=>c.at||0)):Date.now();if(mx>Number(localStorage.getItem('mml-fcseen')||0))localStorage.setItem('mml-fcseen',String(mx))}catch(x){}need('fanchat','feedback','pubfiles');if(!fcMoved())need('comments');
  const sh=sharedDb(),adm=canW(),wa=waNum(),em=fanMail(),can=sh||wa||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);
  const head=`<div class="pghead slim"><h1>Fans\u2019 <i>corner</i></h1><p>Chat with other fans. Committee replies are marked Committee.</p></div>`,below=featSlim()+(typeof pushBar==='function'?pushBar():'');
  const form=`<form class="card" id="fanf" autocomplete="off"><div class="seg" role="radiogroup" aria-label="What is it about">${Object.entries(FT).map(([k,l],i)=>`<label><input type="radio" name="kind" value="${k}" ${i===0?'checked':''}><span>${l}</span></label>`).join('')}</div>
@@ -1040,8 +1075,8 @@ function vFans(){try{localStorage.setItem('mml-fcvisit','1')}catch(x){}need('fan
  <form class="wform" id="fcf" autocomplete="off"><button type="button" class="wemb${S.fcEmo?' on':''}" data-emot aria-label="${S.fcEmo?'Close emojis':'Emojis'}" aria-expanded="${S.fcEmo}">\ud83d\ude0a</button>${canW()?'<button type="button" class="wemb" data-vidpick aria-label="Post a video">\ud83c\udfac</button>':''}${attBtn()}<textarea id="fcmsg" rows="1" maxlength="500" placeholder="Message" aria-label="Message">${esc(S.fcDraft)}</textarea><button class="wsend" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10.1 15 12 3.4 13.9z"/></svg></button></form>
  ${S.fcEmo?`<div class="wemo" role="group" aria-label="Emojis">${EMO.map(e=>`<button type="button" data-emo="${e}">${e}</button>`).join('')}</div>`:''}
  ${!ask?`<small class="wme">Chatting as <b>${esc(nm)}</b>${cm?' \u00b7 your messages show as Committee':''}${cm&&myCm()?'':` \u00b7 <button class="link" type="button" data-fcrn>Change name</button>`}</small>`:''}</div></section>`;
- const pmc=adm?(()=>{const C=pmConvs(),u=C.filter(c=>c.unread).length,o=C.filter(c=>c.open).length;return `<div class="sec"><div class="card pmcard"><div><b>Private messages</b><small>${u?u+' new \u00b7 ':''}${o} open chat${o===1?'':'s'}</small></div><button class="btn pri sm" type="button" data-go="pm">Open</button></div></div>`})():'';
- const priv2=`<div class="sec"><button class="btn" type="button" data-go="pm">${pmMine().length?'Your private chat with the committee':'Send the committee a private message'}</button></div>`;
+ const pmc=adm?(()=>{const C=pmConvs(),u=C.filter(c=>c.unread).length,o=C.filter(c=>c.open).length;return `<div class="sec" hidden><div class="card pmcard"><div><b>Private messages</b><small>${u?u+' new \u00b7 ':''}${o} open chat${o===1?'':'s'}</small></div><button class="btn pri sm" type="button" data-go="pm">Open</button></div></div>`})():'';
+ const priv2='';
  return head+chat+below+(pmCanCrypto()?priv2:priv)+waB+pmc}
 /* new messages show straight away, even while someone is typing */
 function fcSend(){if(route()==='cchat')return ccSend();if(route()==='pm')return pmSend();if(!sharedDb())return;const ni=$('#fcname'),ta=$('#fcmsg');let name=ni?String(ni.value||'').trim().slice(0,40):fcName();const text=String((ta&&ta.value)||S.fcDraft||'').trim().slice(0,500);
@@ -1164,7 +1199,25 @@ async function attHydrate(){for(const el of document.querySelectorAll('[data-att
 new MutationObserver(()=>{clearTimeout(window.__attT);window.__attT=setTimeout(attHydrate,60)}).observe(document.documentElement,{childList:true,subtree:true});
 /* who may attach where */
 function attCan(){const r=route();if(!sharedDb())return false;if(r==='fans')return true;if(r==='cchat')return cchatOn()&&S.cfOk===true;if(r==='pm')return pmCm()&&!!S.pmSel&&pmCanCrypto();return false}
-function attBtn(){return attCan()?'<button type="button" class="wemb" data-attmenu aria-label="Attach a photo, audio, file or location">\u{1F4CE}</button>':''}
+function attBtn(){return attCan()?'<button type="button" class="wemb watt" data-attmenu aria-label="Attach a photo, audio, file or location">\u{1F4CE}</button><button type="button" class="wemb wcam" data-attcam aria-label="Take a photo">\u{1F4F7}</button><button type="button" class="wemb wmic" data-attmic aria-label="Hold to record a voice note">\u{1F3A4}</button>':''}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-attcam]')||!attCan())return;const i=document.createElement('input');i.type='file';i.accept='image/*';i.setAttribute('capture','environment');i.onchange=()=>{const f=i.files&&i.files[0];if(f)attSend(f)};i.click()});
+let REC=null;
+async function recStart(btn){if(REC||!attCan())return;if(!navigator.mediaDevices||!window.MediaRecorder)return toast('This phone\u2019s browser can\u2019t record voice notes.');
+ let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(x){return toast('Allow the microphone for this site to record a voice note.')}
+ const fan=route()==='fans'&&!canW();const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
+ const max=fan?(/mp4/.test(mt)||!mt?30000:60000):180000;const mr=new MediaRecorder(st,{...(mt?{mimeType:mt}:{}),audioBitsPerSecond:16000}),ch=[];REC={mr,st,t0:Date.now(),btn};mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+ mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());const dur=Date.now()-REC.t0,cancel=REC.cancel;btn.classList.remove('rec');clearTimeout(REC.tm);clearInterval(REC.tick);REC=null;recPaint();if(cancel)return;if(dur<700)return toast('Hold the microphone to record, then let go to send.');
+  const type=(mr.mimeType||'audio/webm').split(';')[0],ext=/mp4/.test(type)?'m4a':'webm';attSend(new File(ch,'Voice note.'+ext,{type}))};
+ mr.start(250);btn.classList.add('rec');toast(fan?`Let go to send, slide up to lock (up to ${max/1000} seconds)`:'Let go to send, slide up to lock');REC.tm=setTimeout(()=>{if(REC)REC.mr.stop()},max)}
+function recStop(cancel){if(!REC)return;REC.cancel=!!cancel;try{REC.mr.stop()}catch(x){}}
+function recBar(){let b=$('#recbar');if(!b){b=document.createElement('div');b.id='recbar';b.className='recbar';document.body.appendChild(b)}return b}
+function recPaint(){const b=recBar();if(!REC){b.hidden=true;b.innerHTML='';return}const sec=Math.floor((Date.now()-REC.t0)/1000),t=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');b.hidden=false;
+ b.innerHTML=REC.locked?`<button type="button" class="recdel" data-recx aria-label="Delete the recording">\u{1F5D1}\uFE0F</button><span class="recdot"></span><b>${t}</b><span class="rechint">Recording</span><button type="button" class="recsend" data-recsend aria-label="Send the voice note"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10.1 15 12 3.4 13.9z"/></svg></button>`:`<span class="recdot"></span><b>${t}</b><span class="rechint">\u2039 Slide left to cancel</span><span class="reclock">\u{1F512}<br>\u2303</span>`}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-attmic]');if(!b)return;e.preventDefault();recStart(b).then(()=>{if(REC){REC.x0=e.clientX;REC.y0=e.clientY;recPaint();REC.tick=setInterval(recPaint,500)}})});
+document.addEventListener('pointermove',e=>{if(!REC||REC.locked||REC.x0==null)return;const dx=e.clientX-REC.x0,dy=e.clientY-REC.y0;if(dy<-60){REC.locked=true;recPaint();toast('Recording locked. Tap the arrow to send.')}else if(dx<-90){recStop(true);toast('Voice note cancelled')}});
+document.addEventListener('pointerup',()=>{if(REC&&!REC.locked)recStop(false)});document.addEventListener('pointercancel',()=>{if(REC&&!REC.locked)recStop(true)});
+document.addEventListener('click',e=>{if(e.target.closest('[data-recsend]'))recStop(false);else if(e.target.closest('[data-recx]')){recStop(true);toast('Voice note deleted')}});
+document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-attmic]'))e.preventDefault()});
 document.addEventListener('click',e=>{if(e.target.closest('[data-attmenu]')){if(!attCan())return;
   openSheet(`<h2>Attach</h2><div class="attmenu"><button type="button" class="btn" data-attpick="image/*">\u{1F4F7} Photo</button><button type="button" class="btn" data-attpick="audio/*">\u{1F3B5} Music or voice note</button><button type="button" class="btn" data-attpick="*/*">\u{1F4C4} Document or file</button><button type="button" class="btn" data-attloc>\u{1F4CD} My location</button></div><p class="hint">${route()==='fans'&&!canW()?'Photos are made smaller to send quickly. Music, voice notes and files can be up to 150 KB, about a 1-minute voice note. For longer songs, share a link instead.':route()==='pm'?'Files can be up to 450 KB in private messages.':'Files can be up to 5 MB.'}</p>`);return}
  const p=e.target.closest('[data-attpick]');if(p){const i=document.createElement('input');i.type='file';i.accept=p.dataset.attpick==='*/*'?'':p.dataset.attpick;i.onchange=()=>{const f=i.files&&i.files[0];closeSheet();if(f)attSend(f)};i.click();return}
@@ -1192,7 +1245,7 @@ async function attSend(file){const r=route(),cm=r!=='fans'||canW();let type=Stri
  catch(x){toast('Not sent. Check the signal and try again.')}}
 /* committee phones join fans' attachments and publish them */
 let attPubBusy=false;
-async function attPublish(){if(attPubBusy||!pmCm()||!S.db||document.visibilityState==='hidden')return;attPubBusy=true;
+async function attPublish(){if(attPubBusy||!pmCm()||!S.db)return;attPubBusy=true;
  try{const s=await S.db.collection('feedback').where('kind','==','cmed').get();const g={};for(const d of s.docs){const x=d.data(),[id,i,n]=String(x.name||'').split('|');if(!id||!/^[A-Za-z0-9]{4,24}$/.test(id))continue;(g[id]=g[id]||{n:+n||0,t:String(x.phone||''),parts:{},ids:[],at:x.at||0}).parts[+i]=String(x.msg||'');g[id].ids.push(d.id)}
   for(const id in g){const o=g[id];if(o.n&&Object.keys(o.parts).length>=o.n){const data=Array.from({length:o.n},(_,i)=>o.parts[i]||'').join(''),CH=700000,n=Math.ceil(data.length/CH),t=o.t||'application/octet-stream';
     const ex=await S.db.doc('pubfiles/'+id).get();if(!ex.exists){for(let i=0;i<n;i++)await S.db.doc(`pubchunks/${id}_${i}`).set({f:id,i,d:data.slice(i*CH,(i+1)*CH)});
@@ -1200,9 +1253,54 @@ async function attPublish(){if(attPubBusy||!pmCm()||!S.db||document.visibilitySt
     for(const x of o.ids)await S.db.doc('feedback/'+x).delete()}
    else if(Date.now()-o.at>86400000)for(const x of o.ids)await S.db.doc('feedback/'+x).delete()}}catch(x){}finally{attPubBusy=false}}
 setInterval(attPublish,30000);setTimeout(attPublish,6000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(attPublish,1500)});
-/* WhatsApp-style tabs across the chat pages */
-function waTabs(r){const pmN=typeof pmUnread==='function'?pmUnread():0;const T=[['fans','\u{1F4AC}','Chats'],['pm','\u{1F512}','Private'+(pmN?` <i class="watn">${pmN}</i>`:'')]];if(cchatOn())T.push(['cchat','\u{1F465}','Committee']);T.push(['match','\u26BD','Live'],['food','\u{1F372}','Food']);
- return `<nav class="watabs" aria-label="Chats">${T.map(([k,i,l])=>`<button type="button" data-go="${k}" class="${k===r?'on':''}"><span aria-hidden="true">${i}</span>${l}</button>`).join('')}</nav>`}
+
+/* ---------- WhatsApp-style chat home: Chats (with filters), Updates, Communities, Calls ---------- */
+const WAR=['chats','updates','communities','calls'];
+const waGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(x){return []}},waSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(x){}};
+const fcSeenAt=()=>Number(localStorage.getItem('mml-fcseen')||0);
+function fcUnread(){const me=String(localStorage.getItem('mml-chatname')||'').trim().toLowerCase(),s=fcSeenAt();if(!s)return 0;return fcList().filter(c=>(c.at||0)>s&&String(c.name||'').trim().toLowerCase()!==me).length}
+function waPrev(t){return reSnip(String(t||'').replace(/\u27e6a:[pcqe]:[A-Za-z0-9]{4,24}\u27e7/g,'\u{1F4CE}')).slice(0,60)}
+function waTabs(r){const cur=['fans','pm','cchat','chats'].includes(r)?'chats':r;const un=waRows().reduce((n,x)=>n+(x.un||0),0);
+ const T=[['chats','\u{1F4AC}','Chats',un],['updates','\u2B55','Updates',0],['communities','\u{1F465}','Communities',0],['calls','\u{1F4DE}','Calls',0]];
+ return `<nav class="watabs" aria-label="Chats">${T.map(([k,i,l,n])=>`<button type="button" data-go="${k}" class="${k===cur?'on':''}"><span aria-hidden="true">${i}</span>${l}${n?` <i class="watn">${n}</i>`:''}</button>`).join('')}</nav>`}
+function waRows(){const R=[];if(!S||!S.db&&!S.fanchat)return R;
+ try{need('fanchat')}catch(x){}
+ const F=fcList(),lf=F[F.length-1];R.push({k:'fans',go:'fans',ic:'\u26BD',t:'Mamolema Fans',sub:lf?`${lf.name?esc(lf.name)+': ':''}${esc(waPrev(lf.text))}`:'Chat with other fans',at:lf?lf.at:0,un:fcUnread(),grp:1});
+ if(typeof cchatOn==='function'&&cchatOn()){const C=ccList(),lc=C[C.length-1];R.push({k:'cchat',go:'cchat',ic:'\u{1F465}',t:'Committee chat',sub:lc?`${esc(lc.name||'')}: ${esc(waPrev(lc.text))}`:'Committee members only',at:lc?lc.at:0,un:typeof ccUnread==='function'?ccUnread():0,grp:1,lock:1})}
+ return R}
+function vChats(){const f=S.waF||'all',fav=waGet('mml-wafav'),arc=waGet('mml-waarc');let R=waRows();
+ const C=[['all','All'],['unread','Unread'],['fav','Favourites'],['groups','Groups'],['locked','Locked chats'],['arch','Archived'+(R.filter(x=>arc.includes(x.k)).length?` (${R.filter(x=>arc.includes(x.k)).length})`:'')]];
+ R=R.filter(x=>f==='arch'?arc.includes(x.k):!arc.includes(x.k));
+ if(f==='unread')R=R.filter(x=>x.un>0);if(f==='fav')R=R.filter(x=>fav.includes(x.k));if(f==='groups')R=R.filter(x=>x.grp);if(f==='locked')R=R.filter(x=>x.lock);
+ R.sort((a,b)=>(fav.includes(b.k)-fav.includes(a.k))||(b.at-a.at));
+ const row=x=>`<div class="warow"><button type="button" class="wargo" ${x.pm?`data-pmsel="${esc(x.pm)}"`:`data-go="${x.go}"`}><span class="waav" aria-hidden="true">${x.ic}</span><span class="wamid"><b>${esc(x.t)}${x.lock?' <i class="walock" aria-label="Locked">\u{1F512}</i>':''}</b><small>${x.sub||''}</small></span><span class="waend"><small>${x.at?esc(fcT(x.at)):''}</small>${x.un?`<i class="watn">${x.un}</i>`:''}</span></button><span class="waacts"><button type="button" data-wafav="${esc(x.k)}" aria-label="${fav.includes(x.k)?'Remove from favourites':'Add to favourites'}" class="${fav.includes(x.k)?'on':''}">${fav.includes(x.k)?'\u2605':'\u2606'}</button><button type="button" data-waarc="${esc(x.k)}" aria-label="${arc.includes(x.k)?'Unarchive':'Archive'}">${arc.includes(x.k)?'\u21A9':'\u{1F5C4}'}</button></span></div>`;
+ const empty={unread:'No unread chats.',fav:'No favourites yet. Tap \u2606 on a chat to add it.',groups:'No groups.',locked:'No locked chats. The committee chat shows here for committee members.',arch:'No archived chats.'}[f]||'No chats yet.';
+ const start='';
+ return `<div class="pghead"><h1>Fans\u2019 <i>corner</i></h1></div><div class="wachips" role="tablist">${C.map(([k,l])=>`<button type="button" role="tab" aria-selected="${k===f}" class="${k===f?'on':''}" data-waf="${k}">${l}</button>`).join('')}</div>
+ <div class="walist">${R.length?R.map(row).join(''):`<p class="hint">${empty}</p>`}</div>${f==='all'?start:''}`}
+function vUpdates(){const L=mlist(),live=L.filter(isLive),ft=L.filter(m=>phase(m)==='ft').slice(-6).reverse(),today=new Date(Date.now()+2*3600e3).toISOString().slice(0,10),td=L.filter(m=>m.date===today&&phase(m)==='pre');
+ const st=(m,lab,cls)=>{const[h,a]=score(m);return `<button type="button" class="wast ${cls}" data-open="${esc(m.id)}"><span class="wasr">${crest(m.home,30)}${crest(m.away,30)}</span><b>${esc(short(m.home))} ${phase(m)==='pre'?'v':h+'\u2013'+a} ${esc(short(m.away))}</b><small>${lab}</small></button>`};
+ const items=[...live.map(m=>st(m,'Live now','live')),...td.map(m=>st(m,'Today '+esc(m.time||''),'')),...ft.map(m=>st(m,'Full time','seen'))];
+ const ch=[['fans','\u{1F4CC}','Teff\u2019s predictions','Team-by-team analysis, pinned in Fans\u2019 corner','data-featopen'],['food','\u{1F372}','Food Stalls',`${typeof foodList==='function'?foodList().length:0} stalls at the ground`,''],['match','\u26BD','Match centre','Live scores, goals and cards',''],['awards','\u{1F3C6}','Awards and prize money','P6,500 in prizes',''],['gallery','\u{1F4F7}','Gallery','Tournament photos','']];
+ return `<div class="pghead"><h1><i>Updates</i></h1></div><div class="sec"><h2>Status</h2>${items.length?`<div class="wastrip">${items.join('')}</div>`:'<p class="hint">Live games, today\u2019s games and results show here.</p>'}</div>
+ <div class="sec"><h2>Channels</h2><div class="walist">${ch.map(([g,i,t,s,x])=>`<div class="warow"><button type="button" class="wargo" data-go="${g}" ${x}><span class="waav" aria-hidden="true">${i}</span><span class="wamid"><b>${t}</b><small>${s}</small></span></button></div>`).join('')}</div></div>`}
+function vCommunities(){const T=Object.values(S.teams||{}).sort((a,b)=>String(a.name).localeCompare(String(b.name)));const wa=typeof fansWa==='function'?fansWa():'';
+ const g=(go,i,t,s,x)=>`<div class="warow"><button type="button" class="wargo" data-go="${go}" ${x||''}><span class="waav" aria-hidden="true">${i}</span><span class="wamid"><b>${t}</b><small>${s}</small></span></button></div>`;
+ return `<div class="pghead"><h1><i>Communities</i></h1></div><div class="wacom"><div class="wacomh"><span class="waav big" aria-hidden="true"><img src="${'crests/'+'logo.webp'}" alt=""></span><div><b>Mamolema Tournament</b><small>Everyone in the app</small></div></div>
+ <div class="walist">${g('fans','\u{1F4E2}','Announcements and fans','Mamolema Fans group chat')}${typeof cchatOn==='function'&&cchatOn()?g('cchat','\u{1F512}','Committee','Committee members only'):''}${T.map(t=>g('squads','\u26BD',esc(t.name||t.id),'Team list and players',`data-sqteam="${esc(t.id)}"`)).join('')}${g('food','\u{1F372}','Food Stalls','Sellers at the ground')}</div>
+ ${wa?`<div class="wabar" style="margin-top:12px">${waBtn(wa,'Join the fans\u2019 WhatsApp group')}</div>`:''}</div>`}
+function vCalls(){const acts=[['\u{1F4DE}','Call'],['\u{1F4C5}','Schedule'],['\u{1F522}','Keypad'],['\u2B50','Favourites']];
+ return `<div class="pghead"><h1><i>Calls</i></h1></div><div class="wacalls">${acts.map(([i,l])=>`<button type="button" disabled aria-disabled="true"><span aria-hidden="true">${i}</span>${l}<small>Coming soon</small></button>`).join('')}</div>
+ <div class="sec"><h2>Recent</h2><div class="note">Calls are coming soon. Voice and video calls between fans will be added in a later update. Until then, swipe back to Chats to talk to everyone.</div></div>`}
+/* swipe between Chats, Updates, Communities and Calls */
+(()=>{let x0=0,y0=0,t0=0;document.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
+ document.addEventListener('touchend',e=>{const r=route(),cur=['chats','updates','communities','calls'].indexOf(r);if(cur<0)return;if(e.target.closest&&e.target.closest('input,textarea,select,.wastrip,.wachips,.wacalls,.wakey'))return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Date.now()-t0>700||Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*0.6)return;
+  const nx=cur+(dx<0?1:-1);if(nx<0||nx>3)return;location.hash=['chats','updates','communities','calls'][nx]},{passive:true})})();
+document.addEventListener('click',e=>{const c=e.target.closest('[data-waf]');if(c){S.waF=c.dataset.waf;render();return}
+ const f=e.target.closest('[data-wafav]');if(f){const k=f.dataset.wafav,a=waGet('mml-wafav');waSet('mml-wafav',a.includes(k)?a.filter(x=>x!==k):[...a,k]);toast(a.includes(k)?'Removed from favourites':'Added to favourites');render();return}
+ const a=e.target.closest('[data-waarc]');if(a){const k=a.dataset.waarc,v=waGet('mml-waarc');waSet('mml-waarc',v.includes(k)?v.filter(x=>x!==k):[...v,k]);toast(v.includes(k)?'Chat unarchived':'Chat archived. Find it under Archived.');render();return}
+ if(e.target.closest('[data-featopen]'))S.featdOpen=true;
+ const t=e.target.closest('[data-sqteam]');if(t)S.sqTeam=t.dataset.sqteam});
 
 /* ---------- public comments ---------- */
 /* Anyone can comment once the shared database is on; committee members can delete. Not shown on a phone-only copy, so nobody posts a comment that others can't see. */
@@ -1990,7 +2088,7 @@ function sFind(q){let words=snorm(q).replace(/[?!.,]/g,' ').trim().split(/\s+/).
  const hit=(...f)=>{const t=snorm(f.join(' '));if(!words.every(w=>t.includes(w)))return 0;const a=snorm(f[0]);return a.startsWith(words[0])?3:a.split(/\s+/).some(x=>x.startsWith(words[0]))?2:1};
  const out=[],add=(g,s,o)=>{if(s)out.push({g,s,...o})};const r=route();
  const PK={msheet:'match sheet line-up lineup starting eleven reserves referee remarks print',squads:'players squad names',reps:'rep hand in list sheet',susp:'banned cards ban',setup:'admin settings sign in',table:'standings log points position',stats:'top scorers goals assists cards discipline',match:'live score results timeline',fixtures:'results dates kick off schedule',fans:'chat message whatsapp',gallery:'photos pictures',docs:'letters files documents',committee:'leaders members',awards:'winners hall of fame player of the tournament prize money',rules:'regulations fines charges prize money'};
- for(const[k,l]of ROUTES){if(k==='next'&&!drawOpen())continue;if(k==='cchat'&&!cchatOn())continue;if(k==='pm'&&!(pmCm()||pmMine().length))continue;if(k==='report'&&!(typeof isOwner==='function'&&isOwner()))continue;add('Pages',hit(l,PK[k]||''),{t:l,d:'Open the '+l+' page',go:k})}
+ for(const[k,l]of ROUTES){if(['chats','updates','communities','calls','pm'].includes(k))continue;if(k==='next'&&!drawOpen())continue;if(k==='cchat'&&!cchatOn())continue;if(k==='pm'&&!(pmCm()||pmMine().length))continue;if(k==='report'&&!(typeof isOwner==='function'&&isOwner()))continue;add('Pages',hit(l,PK[k]||''),{t:l,d:'Open the '+l+' page',go:k})}
  const tms=Object.values(S.teams);
  for(const t of tms){add('Teams',hit(t.name,t.short||''),{t:t.name,d:'Team list and fixtures',team:t.id});
   for(const p of squad(t.id))add('Players',hit(p.name,t.name,t.short||''),{t:p.name,d:[t.name,p.pos?POS[p.pos]:'',hasNum(p)?'No. '+p.num:'',p.nr?'New registration':''].filter(Boolean).join(' \u00b7 '),team:t.id,player:p.name})}
