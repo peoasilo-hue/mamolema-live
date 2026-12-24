@@ -579,6 +579,22 @@ form[data-type=sub] .row2 input[name=minute]{max-width:140px}
 .subbox input[name$=T]{min-height:44px;padding:10px 12px}
 .subno{display:grid;grid-template-columns:1fr 96px;align-items:center;gap:10px;font-size:14px;margin-top:2px}
 .subno input{width:100%!important;min-height:44px;text-align:center;font-weight:700}
+
+/* Man of the Match picker */
+.motm2{display:grid;gap:12px}
+.motm2 select{width:100%;min-height:46px;font-size:15px}
+.motmnow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;border:1px solid var(--gold);font-size:15px}
+.motmnow .awi{color:var(--gold);font-size:18px}.motmnow small{width:100%;opacity:.75;font-size:12.5px;padding-left:26px;margin-top:-4px}
+.motmx summary{cursor:pointer;font-size:13.5px;opacity:.85;padding:4px 0}
+.motmrow{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:10px;margin-top:8px}
+@media (max-width:380px){.motmrow{grid-template-columns:minmax(0,1fr)}}
+
+/* new name on today's match sheet */
+.msnew{margin-top:14px;padding:12px;border:1px dashed var(--line);border-radius:12px;display:grid;gap:8px}
+.msnew b{font-size:14.5px}.msnew .hint{margin:0;font-size:12.5px}
+.msnewrow{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px}
+.msnewrow input{font:inherit;font-size:15px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-width:0;box-sizing:border-box;width:100%}
+.msnewbtn{display:flex;gap:8px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -600,7 +616,7 @@ form[data-type=sub] .row2 input[name=minute]{max-width:140px}
 /* ---------- shared live database ---------- */
 const SEED={"teams":{"magothong":{"color":"#2FD066","crest":"magothong","name":"Magothong","order":4,"short":"Magothong"},"mathasela":{"color":"#FF4A3D","crest":"mathasela","name":"Mathasela","order":2,"short":"Mathasela"},"mathathai":{"color":"#9BEF45","crest":"mathathai","name":"Mathathai","order":5,"short":"Mathathai"},"mogobewamanong":{"color":"#DCE6F2","crest":"mogobewamanong","name":"Mogobe wa Manong","order":1,"short":"Mogobe"},"mountain":{"color":"#4A9BFF","crest":"mountain","name":"Mountain","order":3,"short":"Mountain"}},"matches":{"m01":{"away":"mathasela","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-23","home":"mogobewamanong","stage":"group","time":"14:00","venue":""},"m02":{"away":"magothong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-23","home":"mountain","stage":"group","time":"16:00","venue":""},"m03":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-24","home":"mountain","stage":"group","time":"14:00","venue":""},"m04":{"away":"mogobewamanong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-24","home":"magothong","stage":"group","time":"16:00","venue":""},"m05":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-27","home":"mathasela","stage":"group","time":"16:00","venue":""},"m06":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-28","home":"mogobewamanong","stage":"group","time":"14:00","venue":""},"m07":{"away":"mountain","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-28","home":"mathasela","stage":"group","time":"16:00","venue":""},"m08":{"away":"mathathai","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-29","home":"magothong","stage":"group","time":"14:00","venue":""},"m09":{"away":"mountain","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-29","home":"mogobewamanong","stage":"group","time":"16:00","venue":""},"m10":{"away":"magothong","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-30","home":"mathasela","stage":"group","time":"16:00","venue":""},"m11":{"away":"","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-31","home":"","stage":"third","time":"08:00","venue":""},"m12":{"away":"","clock":{"adj":0,"phase":"pre","startedAt":null},"date":"2026-12-31","home":"","stage":"final","time":"10:00","venue":"Agosi Grounds"}},"committee":{"c1":{"role":"Role to be confirmed","name":"Kabelo Tshekiso","phone":"","photo":"","order":1},"c2":{"role":"Role to be confirmed","name":"Otsogile Semadi","phone":"","photo":"","order":2},"c3":{"role":"Role to be confirmed","name":"Tshenolo Phillip","phone":"","photo":"","order":3},"c4":{"role":"Role to be confirmed","name":"Masilo Mashaba","phone":"","photo":"","order":4},"c5":{"role":"Role to be confirmed","name":"Kealeboga Molotlhanyi","phone":"","photo":"","order":5},"c6":{"role":"Role to be confirmed","name":"Peo Masilo","phone":"","photo":"","order":6},"c7":{"role":"Role to be confirmed","name":"Motlamedi Mooketsi","phone":"","photo":"","order":7},"c8":{"role":"Role to be confirmed","name":"Tshokolo Mmusi","phone":"","photo":"","order":8},"c9":{"role":"Role to be confirmed","name":"Koketso Marumo","phone":"","photo":"","order":9},"c10":{"role":"Role to be confirmed","name":"Letsweletse Stephen","phone":"","photo":"","order":10}},"events":{},"meta":{}};
 const FBCFG={"apiKey": "AIzaSyDpP3xYUYqIWAU2Lvl5FicjGsiNvbgIB9w", "authDomain": "mamolema-live.firebaseapp.com", "projectId": "mamolema-live", "storageBucket": "mamolema-live.firebasestorage.app", "messagingSenderId": "652926051487", "appId": "1:652926051487:web:d61fc740c9b47f58672eaa"};
-const BUILD="522c93471154";
+const BUILD="b2debec1d479";
 const FANS_WA="https://chat.whatsapp.com/G7Bj2LX9cjQLBy7KBKpHCR";
 
 {
@@ -677,10 +693,10 @@ function W(path,fn,what){
 }
 function sync(){const el=$('#sync');let t='All saved',c='ok';
  if(!S.db){t=S.tried?'Offline':'Connecting…';c='mut'}
- else if(S.write!==true){t=S.stale?'Not reached yet':S.user?'Signed in · view only':'Live';c=S.stale?'amb':'ok'}
+ else if(S.write!==true){t=S.stale?'Updating…':S.user?'Signed in · view only':'Live';c=S.stale?'mut':'ok'}
  else if(!S.pend&&!S.stale){t='Committee · saved';c='ok'}
  else if(S.pend){t=S.slow?'Waiting for signal…':'Saving…';c='amb'}
- else if(S.stale){t='Not reached yet';c='amb'}
+ else if(S.stale){t='Updating…';c='mut'}
  el.textContent=t;el.className='sync '+c}
 
 
@@ -754,14 +770,15 @@ function msRow(m,t,p,mine){const d=msPl(m.id,t)[p.id]||{},st=d.st||'',num=d.n!=n
  const io=st&&msCm()?`<span class="msio"><label>In<input data-msio="i" data-p="${esc(p.id)}" inputmode="numeric" maxlength="6" value="${esc(d.i||'')}" placeholder="min"></label><label>Out<input data-msio="o" data-p="${esc(p.id)}" inputmode="numeric" maxlength="6" value="${esc(d.o||'')}" placeholder="min"></label></span>`:'';
  const log=st&&msCm()?`<span class="mslog"><button type="button" data-mslog="goal" data-p="${esc(p.id)}" aria-label="Goal by ${esc(p.name)}">${IC.goal}</button><button type="button" data-mslog="yellow" data-p="${esc(p.id)}" aria-label="Yellow card for ${esc(p.name)}">${IC.yellow}</button><button type="button" data-mslog="red" data-p="${esc(p.id)}" aria-label="Red card for ${esc(p.name)}">${IC.red}</button></span>`:'';
  return `<div class="msr${st?' in':''}"><input class="msn" data-msn="${esc(p.id)}" inputmode="numeric" maxlength="3" value="${esc(num)}" aria-label="Jersey number for ${esc(p.name)}" placeholder="#" ${mine?'':'disabled'}><span class="msnm">${esc(p.name)}${isVer(p)?'':'<small>Not verified yet</small>'}${badges}</span>${seg}${io}${log}</div>`}
-function msTeamBlock(m,t){const mine=msMine(t),L=msTeam(m.id,t),c=msCount(m.id,t),sq=squad(t),ver=sq.filter(isVer),oth=sq.filter(p=>!isVer(p)),P=msPl(m.id,t);
+function msTeamBlock(m,t){const mine=msMine(t),L=msTeam(m.id,t),c=msCount(m.id,t),sq=squad(t),P=msPl(m.id,t),ver=sq.filter(p=>isVer(p)||(P[p.id]&&P[p.id].st)),oth=sq.filter(p=>!isVer(p)&&!(P[p.id]&&P[p.id].st));
  const picked=sq.filter(p=>P[p.id]&&P[p.id].st);
  const cnt=`<div class="mscnt"><span class="${c.s>11?'bad':c.s===11?'ok':''}">Starting <b>${c.s}</b>/11</span><span class="${c.r>7?'bad':''}">Reserves <b>${c.r}</b>/7</span>${L.ok?`<span class="ok">\u2713 Line-up confirmed${L.okBy?' by '+esc(L.okBy):''}</span>`:''}</div>`;
  const warn=c.s>11||c.r>7?`<p class="hint bad">The paper sheet has room for 11 starters and 7 reserves.</p>`:'';
  const top=`<div class="row2b"><label class="f">Club official 1<input data-msf="o1" value="${esc(L.o1||'')}" maxlength="60" ${mine?'':'disabled'}></label><label class="f">Club official 2<input data-msf="o2" value="${esc(L.o2||'')}" maxlength="60" ${mine?'':'disabled'}></label><label class="f">Team captain<select data-msf="cap" ${mine?'':'disabled'}><option value="">Pick the captain</option>${picked.map(p=>`<option value="${esc(p.id)}" ${L.cap===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label></div>`;
  const list=`${ver.map(p=>msRow(m,t,p,mine)).join('')||'<p class="hint">No verified players for this team yet. Verify them on Team lists.</p>'}${oth.length?`<details class="msoth"><summary>Not verified yet (${oth.length})</summary>${oth.map(p=>msRow(m,t,p,mine)).join('')}</details>`:''}`;
+ const addNew=mine?`<form class="msnew" data-msnew="${esc(t)}" autocomplete="off"><b>New name on today’s sheet?</b><p class="hint">Add a player who isn’t on the team list yet. They join the team list and this line-up, then show everywhere in the app.</p><div class="msnewrow"><input name="num" inputmode="numeric" maxlength="3" placeholder="No." aria-label="Shirt number"><input name="name" maxlength="60" placeholder="Player name" aria-label="Player name"></div><div class="msnewbtn"><button class="btn sm pri" type="submit" name="st" value="s">Add as Start</button><button class="btn sm" type="submit" name="st" value="r">Add as Reserve</button></div></form>`:'';
  const conf=mine&&S.rep&&!msCm()?`<div class="adds"><button class="btn pri" type="button" data-msok="${esc(t)}">${L.ok?'Line-up confirmed \u2713':'Confirm line-up'}</button></div>`:'';
- return `<div class="sec"><h2>${crest(t,26)} ${esc(tname(t))} <small>${msCm()?'Tap Start or Reserve for each player':'Your team'}</small></h2><div class="card">${cnt}${top}${warn}<div class="msl">${list}</div>${conf}</div></div>`}
+ return `<div class="sec"><h2>${crest(t,26)} ${esc(tname(t))} <small>${msCm()?'Tap Start or Reserve for each player':'Your team'}</small></h2><div class="card">${cnt}${top}${warn}<div class="msl">${list}</div>${addNew}${conf}</div></div>`}
 const msCanon=v=>v&&typeof v==='object'?Array.isArray(v)?'['+v.map(msCanon).join(',')+']':'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+msCanon(v[k])).join(',')+'}':JSON.stringify(v);
 function msPubOf(mid){const m=S.matches[mid];if(!m)return null;const d=msDoc(mid),L={};for(const t of [m.home,m.away]){if(!t)continue;const x=msTeam(mid,t),P=x.p&&typeof x.p==='object'?x.p:{},p={};for(const k in P){const v=P[k];if(v&&(v.st==='s'||v.st==='r')){const o={st:v.st};if(v.n!=null&&v.n!=='')o.n=String(v.n).slice(0,3);p[k]=o}}L[t]={p,cap:typeof x.cap==='string'?x.cap:'',ok:!!x.ok}}
  const t={};for(const k of ['ko','ht','sh','ft'])if(d.t&&d.t[k])t[k]=String(d.t[k]).slice(0,5);return{L,t}}
@@ -897,7 +914,7 @@ function render(){try{pmBoot()}catch(x){}try{for(const[pid,ev]of EVFB)if(fbOn(pi
  let note='';
  if(S.tried&&!S.db)note='The live scores can’t be reached right now, so you’re seeing the fixtures only. Check the signal and reload.';
  else if(S.user&&S.write!==true&&!S.checking&&route()==='setup')note='This Google account isn’t on the committee list, so it can only view.';
- else if(S.stale)note='The saved match data can’t be reached yet, so what you see may be out of date.';
+ /* slow first connection: no banner for fans; the small chip in the top bar shows it */
  const loading=!S.tried||(S.db&&!(S.got.t&&S.got.m)&&!S.stale);
  const views={chats:vChats,updates:vUpdates,communities:vCommunities,calls:vCalls,home:vHome,food:vFood,match:vLive,msheet:vMSheet,fixtures:vFix,table:vTable,squads:vSquads,reps:vReps,stats:vStats,susp:vSusp,next:vNext,awards:vAwards,gallery:vGallery,cchat:vCChat,fans:vFans,pm:vPm,report:vReport,committee:vCommittee,docs:vDocs,rules:vRules,setup:vSetup};
  const body=loading&&!Object.keys(S.matches).length?`<div class="empty"><h2>Loading</h2><p>Getting the match data…</p></div>`:views[r]();
@@ -1714,12 +1731,21 @@ function suggest(auto){
  if(auto==='refs'){const c={};for(const m of mlist()){const r=m.officials&&String(m.officials.ref||'').trim();if(r&&phase(m)==='ft')c[r]=(c[r]||0)+1}const L=Object.entries(c).sort((a,b)=>b[1]-a[1]);return L.length?{name:L[0][0],team:'',why:`refereed ${L[0][1]} ${L[0][1]===1?'match':'matches'}`,tie:L.filter(x=>x[1]===L[0][1]).length>1}:null}
  if(auto==='fair'){const played=new Set(),pts={};for(const m of mlist())if(phase(m)==='ft'){played.add(m.home);played.add(m.away)}if(!played.size)return null;for(const id of played)pts[id]=0;for(const e of S.events){if(!(e.team in pts))continue;if(e.type==='yellow')pts[e.team]+=1;if(e.type==='red')pts[e.team]+=3}const L=Object.entries(pts).filter(([id])=>T(id)).sort((a,b)=>a[1]-b[1]);return L.length?{name:tname(L[0][0]),team:L[0][0],why:`${L[0][1]} card ${L[0][1]===1?'point':'points'}`,tie:L.filter(x=>x[1]===L[0][1]).length>1}:null}
  return null}
-function motmBlock(m){const w=m.motm||{},nm=String(w.name||'').trim(),opts=[m.home,m.away].filter(T).map(id=>squad(id).map(p=>`<option value="${esc(p.name)}">${esc(short(id))}${p.num!==''&&p.num!=null?' #'+esc(p.num):''}</option>`).join('')).join('');
- if(canW()&&T(m.home)&&T(m.away))return `<div class="sec"><h2>Man of the Match</h2><div class="card motm"><label class="f">Player<input data-motm="name" data-mid="${esc(m.id)}" list="motml" value="${esc(nm)}" maxlength="60" placeholder="Name"></label><label class="f">Team<select data-motm="team" data-mid="${esc(m.id)}"><option value="">Team</option>${[m.home,m.away].map(id=>`<option value="${esc(id)}" ${w.team===id?'selected':''}>${esc(short(id))}</option>`).join('')}</select></label><datalist id="motml">${opts}</datalist></div></div>`;
+function motmBlock(m){const w=m.motm||{},nm=String(w.name||'').trim();
+ if(canW()&&T(m.home)&&T(m.away)){
+  const grp=id=>{const sq=squad(id),lu=(()=>{try{return luRows(m,id)}catch(x){return{s:[],r:[]}}})(),num=p=>hasNum(p)?String(p.num):'';
+   const seen=new Set(),o=(p,n)=>{seen.add(p.id);const val=id+'|'+String(p.name).trim(),on=nm&&w.team===id&&luNm(p.name)===luNm(nm);return `<option value="${esc(val)}" ${on?'selected':''}>${n?'No. '+esc(n)+' \u00b7 ':''}${esc(p.name)}</option>`};
+   const a=lu.s.concat(lu.r).map(([p,n])=>o(p,n)).join(''),rest=sq.filter(p=>!seen.has(p.id)).sort((x,y)=>String(x.name).localeCompare(String(y.name))).map(p=>o(p,num(p))).join('');
+   const tn=esc(tname(id));return a?`<optgroup label="${tn} \u00b7 line-up">${a}</optgroup>${rest?`<optgroup label="${tn} \u00b7 rest of the team">${rest}</optgroup>`:""}`:`<optgroup label="${tn}">${rest}</optgroup>`};
+  const inList=nm&&w.team&&squad(w.team).some(p=>luNm(p.name)===luNm(nm));
+  const cur=nm&&!inList?`<option value="${esc((w.team||'')+'|'+nm)}" selected>${esc(nm)}${w.team?' ('+esc(short(w.team))+')':''}</option>`:'';
+  const chosen=nm?`<div class="motmnow"><span class="awi" aria-hidden="true">\u2605</span><b>${esc(nm)}</b><small>${esc(w.team?tname(w.team):'')}</small></div>`:'';
+  return `<div class="sec"><h2>Man of the Match</h2><div class="card motm2">${chosen}<label class="f">Pick the player<select data-motm="pick" data-mid="${esc(m.id)}"><option value="">${nm?'Change the player':'Tap to choose a player'}</option>${cur}${grp(m.home)}${grp(m.away)}</select></label>
+  <details class="motmx"><summary>Not on the list? Type the name</summary><div class="motmrow"><label class="f">Player<input data-motm="name" data-mid="${esc(m.id)}" value="${esc(nm)}" maxlength="60" placeholder="Name"></label><label class="f">Team<select data-motm="team" data-mid="${esc(m.id)}"><option value="">Team</option>${[m.home,m.away].map(id=>`<option value="${esc(id)}" ${w.team===id?'selected':''}>${esc(short(id))}</option>`).join('')}</select></label></div></details></div></div>`}
  return nm?`<div class="sec"><h2>Man of the Match</h2><div class="aw on"><span class="awi" aria-hidden="true">\u2605</span><span class="n"><b>${esc(nm)}</b><small>${esc(w.team?tname(w.team):'')}</small></span></div></div>`:''}
-document.addEventListener('change',e=>{const el=e.target;if(!el.dataset||el.dataset.motm===undefined||!$('#view').contains(el))return;const m=S.matches[el.dataset.mid];if(!m)return;const cur={...(m.motm||{})};const v=String(el.value||'').trim().slice(0,60);cur[el.dataset.motm]=v;
+document.addEventListener('change',e=>{const el=e.target;if(!el.dataset||el.dataset.motm===undefined||!$('#view').contains(el))return;const m=S.matches[el.dataset.mid];if(!m)return;const cur={...(m.motm||{})};const v=String(el.value||'').trim().slice(0,100);if(el.dataset.motm==='pick'){if(!v)return;const k=v.indexOf('|');cur.team=v.slice(0,k);cur.name=v.slice(k+1).slice(0,60)}else cur[el.dataset.motm]=v.slice(0,60);
  if(el.dataset.motm==='name'&&v&&!cur.team){const hit=Object.values(S.players).find(p=>(p.team===m.home||p.team===m.away)&&String(p.name).trim().toLowerCase()===v.toLowerCase());if(hit)cur.team=hit.team}
- W('matches/'+m.id,()=>S.db.doc('matches/'+m.id).update({motm:cur}),'Not saved')});
+ W('matches/'+m.id,()=>S.db.doc('matches/'+m.id).update({motm:cur}),'Not saved');if(el.dataset.motm!=='pick'&&cur.name&&cur.team)setTimeout(()=>autoAddPlayer(cur.team,cur.name,''),300)});
 function setWinner(y,cid,val){const cat=acats().find(c=>c.id===cid);const cur={...awardsOf(y)};if(val&&String(val.name||'').trim())cur[cid]={...val,cat:cat?cat.name:cid,kind:cat?cat.kind:'player'};else delete cur[cid];return W('meta/awards-'+y,()=>S.db.doc('meta/awards-'+y).set({year:y,winners:cur}),'Award not saved')}
 function vAwards(){need('players','officials');const y=tyear(),adm=canW(),win=awardsOf(y),cats=acats();
  const tms=Object.values(S.teams).sort((a,b)=>(a.order??99)-(b.order??99));
@@ -1915,6 +1941,16 @@ document.addEventListener('click',async e=>{const o=e.target.closest('[data-shop
   if(win&&!win.closed)win.location.href=url;else{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}}
  catch(x){S.shBusy='';render();if(win)try{win.close()}catch(y){}toast('The team sheet couldn\u2019t be opened. Check the signal and try again.')}});
 const numTaken=(team,num,not)=>num!==''&&squad(team).find(p=>p.id!==not&&String(p.num)===String(num));
+/* ---------- names from today's match sheet: a name typed anywhere joins that team's list once ---------- */
+function autoAddPlayer(team,name,num){name=String(name||'').trim().slice(0,60);num=String(num||'').trim();
+ if(!S.db||!T(team)||!name||/^\d{1,3}$/.test(name))return Promise.resolve(null);
+ const mayAdd=canW()||(S.rep&&S.rep.team===team);if(!mayAdd)return Promise.resolve(null);
+ const have=squad(team).find(p=>String(p.name).trim().toLowerCase()===name.toLowerCase());if(have)return Promise.resolve(have.id);
+ if(!/^\d{1,3}$/.test(num)||numTaken(team,num))num='';
+ const r=S.db.collection('players').doc(),doc={team,name,num,pos:'',nr:false,vy:'',vby:'',added:tyear(),at:Date.now(),by:S.meEmail||''};
+ S.players={...S.players,[r.id]:{...doc,id:r.id}};
+ return W(r.path,()=>r.set(doc),'New player not added to the team list').then(ok=>{if(ok)toast(name+' added to '+short(team)+'\u2019s team list');return ok?r.id:null})}
+
 document.addEventListener('submit',e=>{const f=e.target;if(!f.classList||!f.classList.contains('sqf'))return;e.preventDefault();const d=new FormData(f),team=f.dataset.team,name=String(d.get('name')||'').trim().slice(0,60),num=String(d.get('num')||'').trim(),pos=String(d.get('pos')||'');
  if(!T(team))return;if(!name)return void toast('Add the player\u2019s name.');if(!numOk(num))return void toast('Use a shirt number from 0 to 999.');const tk=numTaken(team,num);if(tk)return void toast(`Number ${num} is already ${tk.name}\u2019s.`);
  if(squad(team).some(p=>p.name.trim().toLowerCase()===name.toLowerCase()))return void toast(name+' is already on this list.');
@@ -2354,6 +2390,7 @@ $('#panel').addEventListener('submit',ev=>{
  const d={match:mid,team,type,player:pn,assist:an,minute:String(fd.get('minute')||'').trim().slice(0,8),note:String(fd.get('note')||'').trim().slice(0,300),og:type==='goal'&&!!fd.get('og'),status:type==='protest'?(fd.get('status')||'lodged'):null,off:type==='sub'?String(String(fd.get('offT')||'').trim()||fd.get('off')||'').slice(0,60):''};
  if(type==='sub'){d.player=String(String(fd.get('onT')||'').trim()||fd.get('on')||'').slice(0,60);d.offNo=String(fd.get('offNo')||'').trim().slice(0,3);d.onNo=String(fd.get('onNo')||'').trim().slice(0,3);if(!d.player||!d.off){toast('Choose the player going off and the player coming on.');return}if(d.player===d.off){toast('Choose two different players.');return}subSheet(mid,team,d.off,d.player,d.minute,d.offNo,d.onNo)}
  closeSheet();
+ if(canW()&&!(type==='protest')){const add=[];if(type==='sub'){add.push([d.off,d.offNo],[d.player,d.onNo])}else{if(d.player&&!d.og)add.push([d.player,''])}if(d.assist)add.push([d.assist,'']);setTimeout(()=>{add.reduce((pr,[n,no])=>pr.then(()=>autoAddPlayer(team,n,no)),Promise.resolve())},300)}
  if(id){W('events/'+id,()=>S.db.doc('events/'+id).update(d),'Change not saved').then(ok=>{if(ok)toast(TL[type]+' updated')});return}
  d.at=Date.now();
  const prevY=type==='yellow'&&d.player?S.events.find(x=>x.match===mid&&x.team===team&&x.type==='yellow'&&String(x.player||'').trim().toLowerCase()===d.player.toLowerCase()):null;
@@ -2365,6 +2402,11 @@ $('#panel').addEventListener('submit',ev=>{
  });
 });
 
+
+document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset||f.dataset.msnew===undefined)return;e.preventDefault();const t=f.dataset.msnew,mid=S.msSel,m=mid&&S.matches[mid];if(!m||!msMine(t))return;
+ const st=(e.submitter&&e.submitter.value)||'s',fd=new FormData(f),name=String(fd.get('name')||'').trim().slice(0,60),num=String(fd.get('num')||'').trim();
+ if(!name)return void toast('Type the player\u2019s name.');if(num&&!/^\d{1,3}$/.test(num))return void toast('Use a shirt number from 0 to 999.');
+ autoAddPlayer(t,name,num).then(pid=>{if(!pid)return;msTeamSet(mid,t,L=>{L.p[pid]={...(L.p[pid]||{}),st,...(num?{n:num}:{})}});f.reset();render()})});
 /* ---------- clicks ---------- */
 document.addEventListener('click',async e=>{
  const t=e.target.closest('button');if(!t||t.closest('#toast'))return;
@@ -2633,7 +2675,7 @@ try{(function(){const n=document.getElementById('nav'),L=document.getElementById
  S.tried=true;S.db=db;S.write=false;S.empty={};sync();
  const fallback=()=>{if(!Object.keys(S.teams).length)S.teams=keyed(SEED.teams);if(!Object.keys(S.matches).length)S.matches=keyed(SEED.matches);if(!Object.keys(S.committee).length)S.committee=keyed(SEED.committee)};
  const timer=setTimeout(()=>{if(!(S.got.t&&S.got.m&&S.got.e)){S.stale=true;fallback();sync();render()}},10000);
- const ok=(k,snap)=>{if(!snap.metadata.fromCache){S.got[k]=1;if(S.got.t&&S.got.m&&S.got.e&&S.stale){S.stale=false;sync()}if(S.got.t&&S.got.m&&S.got.e)clearTimeout(timer)}};
+ const ok=(k,snap)=>{if(!snap.metadata.fromCache){S.got[k]=1;if(S.got.t&&S.got.m&&S.got.e&&S.stale){S.stale=false;sync();render()}if(S.got.t&&S.got.m&&S.got.e)clearTimeout(timer)}};
  const fail=()=>{clearTimeout(timer);S.stale=true;fallback();sync();render()};
  const objOf=s=>{const o={};s.docs.forEach(d=>{o[d.id]={...d.data(),id:d.id}});return o};
  const withSeed=(name,s)=>{if(s.empty&&!s.metadata.fromCache){S.empty[name]=true;return keyed(SEED[name])}if(!s.empty)S.empty[name]=false;return s.empty?keyed(SEED[name]):objOf(s)};
