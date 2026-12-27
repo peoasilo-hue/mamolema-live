@@ -1,5 +1,18 @@
 {
  "documents": [
-  {"title": "Mamolema Tournament Match Sheet (blank, to print)", "category": "Forms", "year": 2026, "file": "files/Mamolema-Tournament-Match-Sheet.pdf", "note": "One sheet per team for each match. Hand it to the committee after the match."}
+  {
+   "title": "Official Play Rules and Regulations 2026",
+   "category": "Rules",
+   "year": 2026,
+   "file": "files/Mamolema-Tournament-2026-Rules.pdf",
+   "note": "The full tournament rules: registration, discipline, fines, protests, the format, the schedule and the finals."
+  },
+  {
+   "title": "Mamolema Tournament Match Sheet (blank, to print)",
+   "category": "Forms",
+   "year": 2026,
+   "file": "files/Mamolema-Tournament-Match-Sheet.pdf",
+   "note": "One sheet per team for each match. Hand it to the committee after the match."
+  }
  ]
 }
